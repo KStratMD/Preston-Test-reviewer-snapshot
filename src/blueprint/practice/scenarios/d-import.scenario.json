@@ -1,0 +1,893 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-import",
+  "version": 1,
+  "title": "Import, repair and disposition a raw v1 original (synthetic)",
+  "synopsis": "Open a bundled invalid v1 Blueprint, repair its repeated ownership and golden-case names through ordinary forms, disposition the historical import findings, and inspect how the repaired projection differs from the preserved original.",
+  "path": "technical",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "T4"
+  ],
+  "sourceIds": [
+    "v1-import",
+    "technical-contract",
+    "v1-projection"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "bundled_v1",
+    "assetId": "import-original",
+    "sha256": "180464ff4c84e6fb60fbf610f475c2ed6d548b516e41434e55be5f8759b099b9"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-technical",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit",
+      "testMappings",
+      "v1Projection",
+      "legacyExports"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "update_record",
+    "retire_record",
+    "disposition_import_findings"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d7000001",
+    "revision": {
+      "number": 1,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-import-ref",
+      "title": "Synthetic import practice",
+      "purpose": "",
+      "profile": "integration_design",
+      "responsibleStaffRole": "",
+      "deliveryProcess": "",
+      "currentProcess": ""
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_d7000002",
+          "status": "active",
+          "legacy": {
+            "alias": "store",
+            "index": 0,
+            "refs": {}
+          },
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_d7000003",
+          "status": "active",
+          "legacy": {
+            "alias": "erp",
+            "index": 1,
+            "refs": {}
+          },
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "authModel": "oauth2_m2m",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_d7000004",
+          "status": "active",
+          "legacy": {
+            "alias": "p1",
+            "index": 0,
+            "refs": {
+              "from": "store",
+              "to": "erp"
+            }
+          },
+          "fromSystemId": "sys_d7000002",
+          "toSystemId": "sys_d7000003",
+          "owner": "existing_vendor_connector",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_d7000005",
+          "status": "active",
+          "legacy": {
+            "alias": "order",
+            "index": 0,
+            "refs": {
+              "system": "store"
+            }
+          },
+          "systemId": "sys_d7000002",
+          "apiObject": "Order",
+          "keyFields": [
+            "id"
+          ]
+        },
+        {
+          "id": "obj_d7000006",
+          "status": "active",
+          "legacy": {
+            "alias": "salesorder",
+            "index": 1,
+            "refs": {
+              "system": "erp"
+            }
+          },
+          "systemId": "sys_d7000003",
+          "apiObject": "salesorder",
+          "keyFields": [
+            "externalId"
+          ]
+        }
+      ],
+      "ownership": [
+        {
+          "id": "own_d7000007",
+          "status": "active",
+          "legacy": {
+            "alias": "salesorder",
+            "index": 0,
+            "refs": {
+              "entity": "salesorder",
+              "owner": "erp",
+              "consumers": [
+                "store"
+              ]
+            },
+            "originalConsumerIds": [
+              "sys_d7000002"
+            ]
+          },
+          "objectId": "obj_d7000006",
+          "ownerSystemId": "sys_d7000003",
+          "consumerSystemIds": [
+            "sys_d7000002"
+          ],
+          "conflictPolicy": "source_wins",
+          "fieldOverrides": []
+        },
+        {
+          "id": "own_d7000008",
+          "status": "active",
+          "legacy": {
+            "alias": "salesorder",
+            "index": 1,
+            "refs": {
+              "entity": "salesorder",
+              "owner": "erp",
+              "consumers": []
+            },
+            "originalConsumerIds": []
+          },
+          "objectId": "obj_d7000006",
+          "ownerSystemId": "sys_d7000003",
+          "consumerSystemIds": [],
+          "conflictPolicy": "queue_for_human",
+          "fieldOverrides": []
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map_d7000009",
+          "status": "active",
+          "legacy": {
+            "alias": "m_order",
+            "index": 0,
+            "refs": {
+              "sourceObject": "order",
+              "targetObject": "salesorder"
+            }
+          },
+          "sourceObjectId": "obj_d7000005",
+          "targetObjectId": "obj_d7000006",
+          "fieldMappings": [
+            {
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order key",
+              "input": {
+                "fields": {
+                  "name": "#2001"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#2001"
+                }
+              }
+            },
+            {
+              "name": "order key",
+              "input": {
+                "fields": {
+                  "name": "#2002"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#2002"
+                }
+              }
+            }
+          ],
+          "selectedForDelivery": false,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "Observe and propose",
+        "diagramText": "graph LR; store-->erp"
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {
+          "id": "bp-practice-import",
+          "name": "Synthetic import practice",
+          "version": "1.0.0",
+          "customerRef": "synthetic-import-ref",
+          "author": "practice-fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "evidenceLevel": "discovery"
+        },
+        "goals": [
+          {
+            "id": "g1",
+            "statement": "Paid orders reach the ERP",
+            "successCriteria": [
+              "No missing paid order at close"
+            ],
+            "measurable": true
+          }
+        ],
+        "exceptions": [],
+        "approvals": {
+          "separationOfDuties": true,
+          "requiredApprovers": 1,
+          "roles": [
+            "finance_lead"
+          ]
+        },
+        "dlp": {
+          "posture": "autoRedact",
+          "sensitiveFields": [],
+          "allowPII": false
+        },
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [
+            "Paid orders tie out"
+          ],
+          "tolerances": {
+            "amountMinorUnits": 0
+          }
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "proposalInputs": {
+          "phases": [
+            "discovery"
+          ],
+          "pricingPlaceholder": "TBD",
+          "sowSections": [
+            "scope"
+          ]
+        },
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": [
+      {
+        "id": "att_d700000a",
+        "kind": "raw_v1_import",
+        "importedAt": "2026-09-16T12:00:00.000Z",
+        "sha256": "180464ff4c84e6fb60fbf610f475c2ed6d548b516e41434e55be5f8759b099b9",
+        "document": {
+          "adapterRequirements": [],
+          "approvals": {
+            "requiredApprovers": 1,
+            "roles": [
+              "finance_lead"
+            ],
+            "separationOfDuties": true
+          },
+          "architecture": {
+            "diagramMermaid": "graph LR; store-->erp",
+            "summary": "Observe and propose"
+          },
+          "backlog": [],
+          "blockers": [],
+          "dlp": {
+            "allowPII": false,
+            "posture": "autoRedact",
+            "sensitiveFields": []
+          },
+          "exceptions": [],
+          "exclusions": [],
+          "goals": [
+            {
+              "id": "g1",
+              "measurable": true,
+              "statement": "Paid orders reach the ERP",
+              "successCriteria": [
+                "No missing paid order at close"
+              ]
+            }
+          ],
+          "integrationPaths": [
+            {
+              "from": "store",
+              "id": "p1",
+              "owner": "existing_vendor_connector",
+              "squireRole": "observe_and_propose",
+              "to": "erp"
+            }
+          ],
+          "mappings": [
+            {
+              "fieldMappings": [
+                {
+                  "isRequired": true,
+                  "sourceField": "name",
+                  "targetField": "externalId",
+                  "transformationType": "direct"
+                }
+              ],
+              "goldenCases": [
+                {
+                  "expected": {
+                    "fields": {
+                      "externalId": "#2001"
+                    }
+                  },
+                  "input": {
+                    "fields": {
+                      "name": "#2001"
+                    },
+                    "metadata": {}
+                  },
+                  "name": "order key"
+                },
+                {
+                  "expected": {
+                    "fields": {
+                      "externalId": "#2002"
+                    }
+                  },
+                  "input": {
+                    "fields": {
+                      "name": "#2002"
+                    },
+                    "metadata": {}
+                  },
+                  "name": "order key"
+                }
+              ],
+              "id": "m_order",
+              "sourceObject": "order",
+              "targetObject": "salesorder"
+            }
+          ],
+          "metadata": {
+            "author": "practice-fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "customerRef": "synthetic-import-ref",
+            "evidenceLevel": "discovery",
+            "id": "bp-practice-import",
+            "name": "Synthetic import practice",
+            "version": "1.0.0"
+          },
+          "objects": [
+            {
+              "apiObject": "Order",
+              "id": "order",
+              "keyFields": [
+                "id"
+              ],
+              "system": "store"
+            },
+            {
+              "apiObject": "salesorder",
+              "id": "salesorder",
+              "keyFields": [
+                "externalId"
+              ],
+              "system": "erp"
+            }
+          ],
+          "openQuestions": [],
+          "outcomes": [],
+          "ownership": [
+            {
+              "conflictPolicy": "source_wins",
+              "consumers": [
+                "store"
+              ],
+              "entity": "salesorder",
+              "fieldOverrides": [],
+              "owner": "erp"
+            },
+            {
+              "conflictPolicy": "queue_for_human",
+              "consumers": [],
+              "entity": "salesorder",
+              "fieldOverrides": [],
+              "owner": "erp"
+            }
+          ],
+          "proposalInputs": {
+            "phases": [
+              "discovery"
+            ],
+            "pricingPlaceholder": "TBD",
+            "sowSections": [
+              "scope"
+            ]
+          },
+          "risks": [],
+          "schemaVersion": 1,
+          "systems": [
+            {
+              "authModel": "oauth",
+              "evidenceLevel": 1,
+              "id": "store",
+              "role": "commerce",
+              "vendor": "Storefront (synthetic)"
+            },
+            {
+              "authModel": "oauth2_m2m",
+              "evidenceLevel": 1,
+              "id": "erp",
+              "role": "erp",
+              "vendor": "ERP (synthetic)"
+            }
+          ],
+          "testPlan": {
+            "acceptance": [
+              "Paid orders tie out"
+            ],
+            "fixtureSets": [],
+            "goldenRecords": [],
+            "tolerances": {
+              "amountMinorUnits": 0
+            }
+          },
+          "transformations": []
+        },
+        "findings": [
+          "ownership: repeated entity salesorder",
+          "mapping m_order: repeated golden case name \"order key\""
+        ]
+      }
+    ]
+  },
+  "anchors": [
+    {
+      "id": "import-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d7000009",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "name": "#2001"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "#2001"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "name": "#2002"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "#2002"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inspect-original",
+      "kind": "reasoning_only",
+      "title": "Inspect the original",
+      "objective": "Read the import findings and tell the preserved original apart from current repairs and from a verification envelope.",
+      "instructions": [
+        "Open Technical and read the imported original findings: a repeated ownership entity and a repeated golden-case name.",
+        "The parsed original is kept immutable with its content hash and findings (not its file formatting); repairs change only the current design.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "t4-original",
+          "kind": "reason",
+          "prompt": "You repair the repeated ownership rule. What happens to the imported original?",
+          "choices": [
+            {
+              "id": "preserved",
+              "text": "It stays as the immutable parsed original, with its content hash and findings"
+            },
+            {
+              "id": "rewritten",
+              "text": "It is rewritten to match the repair"
+            },
+            {
+              "id": "deleted",
+              "text": "It is deleted once repaired"
+            }
+          ],
+          "correctChoiceId": "preserved"
+        },
+        {
+          "id": "t4-envelope",
+          "kind": "record",
+          "prompt": "Which file can this exercise import?",
+          "choices": [
+            {
+              "id": "bundled-v1",
+              "text": "Only the bundled raw v1 original named by the scenario"
+            },
+            {
+              "id": "envelope",
+              "text": "A blueprint.export.json verification envelope"
+            },
+            {
+              "id": "any-path",
+              "text": "Any file path you choose"
+            }
+          ],
+          "correctChoiceId": "bundled-v1"
+        }
+      ],
+      "hints": [
+        "Findings describe the original, not the current design.",
+        "Verification envelopes are export evidence, never import input.",
+        "Only the scenario's bundled original is accepted."
+      ],
+      "solution": [
+        "The parsed original is preserved immutably with its hash and findings; repairs are current-design edits.",
+        "Only the bundled raw v1 original enters this exercise."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "import-inputs"
+      ]
+    },
+    {
+      "id": "repair",
+      "kind": "artifact",
+      "title": "Repair the current design",
+      "objective": "Retire the duplicate ownership rule, rename the repeated golden case, select the mapping for delivery and validate.",
+      "instructions": [
+        "Retire the second salesorder ownership rule (queue_for_human) with a reason.",
+        "Rename the second golden case so the names are unique; keep its input and expected result, which are the canonical output for this exercise.",
+        "Select the mapping for delivery and run Test mappings.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t4-selected",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "mapping",
+                  "id": "map_d7000009"
+                },
+                "obligations": [
+                  "selected_tests_applicable"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4-contract",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d7000009"
+            ]
+          }
+        },
+        {
+          "id": "t4-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "import-inputs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "t4-ack",
+          "kind": "reason",
+          "prompt": "Could a disposition statement alone clear the repeated ownership finding?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: the current contract must be repaired"
+            },
+            {
+              "id": "yes",
+              "text": "Yes: acknowledging the finding clears it"
+            }
+          ],
+          "correctChoiceId": "no"
+        }
+      ],
+      "hints": [
+        "Two findings, two form edits.",
+        "Semantic contract findings only appear once a mapping is selected.",
+        "Retire the queue_for_human ownership, rename the second golden case, select the mapping, run Test mappings."
+      ],
+      "solution": [
+        "Retire the duplicate ownership rule; rename the second golden case.",
+        "Select the mapping for delivery and run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "disposition",
+      "kind": "artifact",
+      "title": "Disposition the findings",
+      "objective": "Record the disposition of the historical import findings after repair.",
+      "instructions": [
+        "Record a disposition statement for the imported original findings: what was repaired and why.",
+        "A repair alone still leaves the historical findings undispositioned.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t4-import",
+          "kind": "import_repaired_and_dispositioned",
+          "args": {
+            "attachmentId": "att_d700000a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t4-both",
+          "kind": "reason",
+          "prompt": "Which state clears both import findings?",
+          "choices": [
+            {
+              "id": "both",
+              "text": "A repaired current design and a recorded disposition"
+            },
+            {
+              "id": "repair",
+              "text": "The repair alone"
+            },
+            {
+              "id": "disposition",
+              "text": "The disposition alone"
+            }
+          ],
+          "correctChoiceId": "both"
+        }
+      ],
+      "hints": [
+        "Two findings: contract_semantic_issue and imported_findings_undispositioned.",
+        "The disposition is recorded once per original.",
+        "Record the disposition with a statement."
+      ],
+      "solution": [
+        "Disposition the imported findings with a statement."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "import-inputs"
+      ]
+    },
+    {
+      "id": "projection",
+      "kind": "artifact",
+      "title": "Inspect the round trip",
+      "objective": "Run the v1 projection and inspect how the repaired design differs from the preserved original.",
+      "instructions": [
+        "Run the v1 projection. It succeeds because the imported metadata is complete.",
+        "Compare it with the original: the retired ownership rule and the renamed golden case appear as differences.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "repair"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t4-roundtrip",
+          "kind": "projection_state",
+          "args": {
+            "state": "roundtrip_changed"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t4-differences",
+          "kind": "reason",
+          "prompt": "The projection differs from the original. What does that mean?",
+          "choices": [
+            {
+              "id": "repairs",
+              "text": "The current design carries your repairs; the original is unchanged"
+            },
+            {
+              "id": "corrupt",
+              "text": "The original was corrupted"
+            },
+            {
+              "id": "failed",
+              "text": "The projection failed"
+            }
+          ],
+          "correctChoiceId": "repairs"
+        }
+      ],
+      "hints": [
+        "Differences are expected after repair.",
+        "The original hash is unchanged.",
+        "Run the v1 projection after the repair."
+      ],
+      "solution": [
+        "Run the v1 projection and inspect the ownership and golden-case differences."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "import-inputs"
+      ]
+    },
+    {
+      "id": "exports",
+      "kind": "artifact",
+      "title": "Produce and inspect five legacy exports",
+      "objective": "Export the current repaired document through the lossless v1 route and inspect all five artifacts.",
+      "instructions": [
+        "Choose Produce five legacy exports. The server projects only the current document; no uploaded bytes or missing declarations are substituted.",
+        "Inspect blueprint.export.json, proposal.md, backlog.md, control-matrix.md and test-plan.md as text. Empty source lists remain empty: the export invents no backlog, controls or tests.",
+        "Downloads have opaque names; use the displayed artifact labels to identify them. Export does not approve execution.",
+        "After any covered edit the result is stale. Regenerate and inspect all five again before checking this task."
+      ],
+      "prerequisites": [
+        "repair",
+        "projection"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t4-exports",
+          "kind": "legacy_exports_current",
+          "args": {}
+        }
+      ],
+      "questions": [
+        {
+          "id": "t4-export-boundary",
+          "kind": "reason",
+          "prompt": "What does producing these five artifacts authorize?",
+          "choices": [
+            {
+              "id": "review-only",
+              "text": "Inspection only; export does not approve execution and edits require regeneration"
+            },
+            {
+              "id": "execute",
+              "text": "Execution is approved"
+            },
+            {
+              "id": "forever",
+              "text": "The downloaded bytes stay current after edits"
+            }
+          ],
+          "correctChoiceId": "review-only"
+        }
+      ],
+      "hints": [
+        "A projection preview alone is not a five-artifact export.",
+        "Every artifact must be inspected for the same revision and covered digest. Like the CLI, each downloaded artifact appends one newline; the text preview stays unchanged.",
+        "Produce the five exports, inspect each text preview, then answer inspection only and check."
+      ],
+      "solution": [
+        "Produce five legacy exports from the repaired current document.",
+        "Inspect all five text previews. Export does not approve execution; regenerate and reinspect after an edit."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "import-inputs"
+      ]
+    }
+  ]
+}

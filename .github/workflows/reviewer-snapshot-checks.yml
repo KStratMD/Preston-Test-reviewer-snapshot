@@ -1,0 +1,76 @@
+name: Reviewer snapshot checks
+
+# Runs only in the public reviewer snapshot (KStratMD/Preston-Test-reviewer-snapshot).
+# ci-minimal.yml ships there too, but its jobs are guarded to the private
+# repository because most of its gates need tooling the snapshot excludes on
+# purpose. These are the checks the snapshot can run honestly on its own:
+# a clean install with lifecycle hooks enabled, a typecheck, the static
+# reproducibility gate, and the mirror-shipped test set plus audit recipes.
+# The private reviewer-mirror.yml runs the same steps on the staged snapshot
+# before it publishes. See docs/operations/REVIEWER-MIRROR.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewer-snapshot-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snapshot-checks:
+    name: Reviewer snapshot checks
+    if: github.repository == 'KStratMD/Preston-Test-reviewer-snapshot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:15-alpine@sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: preston_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d preston_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      # HUSKY is unset so the prepare and postinstall scripts run as they do
+      # for a reviewer who clones the snapshot. The prepare script itself
+      # ignores git errors, so this proves the scripts load and exit cleanly,
+      # not that git hooks were configured.
+      - name: Clean install with lifecycle hooks
+        run: env -u HUSKY npm ci --no-audit
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Reproducibility gate
+        run: node scripts/check-mirror-reproducibility.mjs
+
+      - name: Mirror test set and audit recipes
+        env:
+          MIRROR_POSTGRES_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/preston_test
+        run: |
+          set -euo pipefail
+          node scripts/check-mirror-reproducibility.mjs --list > "$RUNNER_TEMP/repro-tests.txt"
+          node scripts/run-reviewer-mirror-tests.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/repro-tests.txt" scripts/reviewer-mirror.test-manifest.json | tee "$RUNNER_TEMP/repro-output.txt"
+          grep -Fxq MIRROR_VALIDATION_COMPLETE "$RUNNER_TEMP/repro-output.txt"

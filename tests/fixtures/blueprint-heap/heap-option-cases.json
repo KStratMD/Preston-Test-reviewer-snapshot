@@ -1,0 +1,187 @@
+{
+  "_comment": "Shared by tests/unit/blueprint/runtime/workerHeapPolicy.test.ts and tests/scripts/run-coverage-profiles.node-test.mjs so both heap-option parsers agree. 'override' spellings were observed applied by real Node 22.23.1 (Windows) and 24.22.3 (Linux) on 2026-11-17; 'refused' forms are ones Node will not apply cleanly. Values Node applies but this parser treats as malformed (newline, space or plus before the number) are in refused, which still refuses them.",
+  "override": [
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old-space-size=512"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max_old_space_size=512"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old_space-size=512"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-semi-space-size=64"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max_semi_space_size=64"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-heap-size=1024"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max_heap_size=1024"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old-space-size-percentage=50"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "\"--max-old-space-size=512\""
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--inspect=0 --max-old-space-size=512"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--require ./x.js   --max-semi-space-size=64"
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size=512"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max_old_space_size=512"
+      ]
+    },
+    {
+      "execArgv": [
+        "-max-old-space-size=512"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max-heap-size=1024"
+      ]
+    },
+    {
+      "execArgv": [
+        "-max-heap-size=1024"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size-percentage=50"
+      ]
+    },
+    {
+      "execArgv": [
+        "--expose-gc",
+        "--max-semi-space-size=64"
+      ]
+    }
+  ],
+  "none": [
+    {
+      "execArgv": []
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": ""
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "   "
+    },
+    {
+      "execArgv": [
+        "--enable-source-maps"
+      ],
+      "nodeOptions": "--max-http-header-size=16384"
+    },
+    {
+      "execArgv": [
+        "--stack-size=900"
+      ],
+      "nodeOptions": "--inspect=0"
+    },
+    {
+      "execArgv": [
+        "-r",
+        "ts-node/register"
+      ],
+      "nodeOptions": "--require ./max-old-space-size.js"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--title=--max-old-space-size=512x"
+    },
+    {
+      "execArgv": [
+        "--max-old-space-sizes=1"
+      ]
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--MAX-OLD-SPACE-SIZE=512"
+    }
+  ],
+  "refused": [
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old-space-size 512"
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size",
+        "512"
+      ]
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old-space-size=abc"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "--max-old-space-size="
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "\"--max-old-space-size=512"
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "\"abc\\"
+    },
+    {
+      "execArgv": [
+        "--max-heap-size"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size=\n512"
+      ]
+    },
+    {
+      "execArgv": [],
+      "nodeOptions": "\"--max-old-space-size=\n512\""
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size= 512"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max-old-space-size=+512"
+      ]
+    },
+    {
+      "execArgv": [
+        "--max-semi-space-size=\t64"
+      ]
+    }
+  ]
+}

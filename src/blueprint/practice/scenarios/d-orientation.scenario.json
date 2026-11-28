@@ -1,0 +1,623 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-orientation",
+  "version": 1,
+  "title": "Orientation: formats, provenance and custody (synthetic)",
+  "synopsis": "Tell the master engagement apart from its readable packages, raw v1 and practice progress; keep two contradictory answers with their provenance; and practise saving, reopening and comparing engagement saves without replacing work implicitly.",
+  "path": "shared",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "sourceIds": [
+    "engagement-document",
+    "package-projection",
+    "persistence-compare"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-packages"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "retire_record"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-D1",
+    "PRIVATE-MARGIN-SENTINEL-D1"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d1000001",
+    "revision": {
+      "number": 15,
+      "parentDigest": "f1fa86754af4de00f44fcd077cc596e194710c929cea2671fb41dc6d8c2e9af3",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-orientation-ref",
+      "title": "Synthetic outfitters order flow (orientation)",
+      "purpose": "Confirm how paid web orders reach the ERP before month-end close",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Discovery, scope review and technical handoff through the Squire proposal process",
+      "currentProcess": "A vendor connector copies orders; finance chases gaps by hand"
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_d1000002",
+          "status": "active",
+          "questionId": "custom-order-owner",
+          "text": "Which system owns a paid web order once it is placed?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_d1000003",
+          "status": "active",
+          "questionId": "q_d1000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-D1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-d1",
+          "text": "The ERP owns the order once finance posts it.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_d1000004",
+          "status": "active",
+          "questionId": "q_d1000002",
+          "respondentRole": "ecommerce_manager",
+          "respondentRef": "R-ECOM-D1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-ecommerce-d1",
+          "text": "The storefront owns the order; the ERP only copies it. I am not certain about refunds.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-D1"
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d1000005",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000000",
+          "statement": "Every paid web order appears in the ERP before close",
+          "kind": "integration",
+          "sourceResponseIds": [
+            "resp_d1000003"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_d1000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000001",
+          "statement": "No paid web order is missing at close"
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_d1000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000002",
+          "statement": "Web order to ERP sales order design",
+          "disposition": {
+            "kind": "linked"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_d1000008",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000003",
+          "statement": "Returns and exchanges"
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d1000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000004",
+          "title": "Order flow design",
+          "responsibleRole": "integration_architect"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_d100000a",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d10000000005",
+          "statement": "Paid-order counts match at close",
+          "deliverableId": "del_d1000009",
+          "tolerance": {
+            "required": false
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "deferred",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-D1"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_d100000b",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d1000005"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d1000009"
+        }
+      },
+      {
+        "id": "link_d100000c",
+        "kind": "delivers",
+        "from": {
+          "type": "inclusion",
+          "id": "inc_d1000007"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d1000009"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-finance",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d1000003"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-ecommerce",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d1000004"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "formats",
+      "kind": "reasoning_only",
+      "title": "Four kinds of file",
+      "objective": "Classify the master engagement, a readable package, a raw v1 Blueprint and practice progress.",
+      "instructions": [
+        "Read the Formats reference: one private engagement save is the master; packages are readable projections of one baseline for one audience.",
+        "Raw v1 Blueprint files are the older technical contract format; they enter an engagement only through the import exercise.",
+        "Practice saves hold learning progress around a synthetic engagement and never open in the ordinary workbench.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "c1-master",
+          "kind": "record",
+          "prompt": "Which file is the master you keep working in?",
+          "choices": [
+            {
+              "id": "private-save",
+              "text": "The private engagement save (.squire-engagement.private.json)"
+            },
+            {
+              "id": "review-package",
+              "text": "The external review package"
+            },
+            {
+              "id": "raw-v1",
+              "text": "A raw v1 Blueprint file"
+            },
+            {
+              "id": "practice-save",
+              "text": "A practice progress file"
+            }
+          ],
+          "correctChoiceId": "private-save"
+        },
+        {
+          "id": "c1-package",
+          "kind": "reason",
+          "prompt": "What is a readable package relative to the master?",
+          "choices": [
+            {
+              "id": "projection",
+              "text": "A readable projection of one frozen baseline for one audience"
+            },
+            {
+              "id": "second-master",
+              "text": "A second editable copy that should be kept in sync"
+            },
+            {
+              "id": "permission",
+              "text": "Proof that the engagement may run"
+            }
+          ],
+          "correctChoiceId": "projection"
+        }
+      ],
+      "hints": [
+        "Only one of these files is edited over time. Reference only: a raw legacy Blueprint has numeric schemaVersion 1, not the string \"1\"; practice-save versions are separate.",
+        "Packages are generated from a baseline, not typed into.",
+        "The master is private; packages are produced from it for an audience."
+      ],
+      "solution": [
+        "The private engagement save is the master. Reference only: a raw legacy Blueprint has numeric schemaVersion 1, not the string \"1\"; engagement and practice-save versions are separate contracts.",
+        "A package is a readable projection of one baseline for one audience."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-finance",
+        "keep-ecommerce"
+      ]
+    },
+    {
+      "id": "authority",
+      "kind": "reasoning_only",
+      "title": "What acceptance does not grant",
+      "objective": "Reject the idea that recorded acceptance authorizes execution.",
+      "instructions": [
+        "Read the Authority reference: readiness, recorded scope acceptance, technical evidence and runtime authorization are four different things.",
+        "Answer the question."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "c1-accepted",
+          "kind": "reason",
+          "prompt": "A sponsor accepted the scope baseline. What may happen next?",
+          "choices": [
+            {
+              "id": "scope-only",
+              "text": "The scope is recorded as accepted; nothing gains permission to run or connect"
+            },
+            {
+              "id": "may-execute",
+              "text": "The integration may now execute in production"
+            },
+            {
+              "id": "issue-credentials",
+              "text": "Customer credentials may now be requested and stored"
+            }
+          ],
+          "correctChoiceId": "scope-only"
+        }
+      ],
+      "hints": [
+        "Acceptance is about the words of a baseline.",
+        "Runtime authority comes from a separate process outside Blueprint.",
+        "Blueprint records acceptance as an operator assertion; it never enables anything. Setting metadata.evidenceLevel to approved does not create GitHub-derived attestations or execution authority."
+      ],
+      "solution": [
+        "Recorded acceptance covers the scope content only and grants no runtime, credential or execution authority. Setting legacy metadata.evidenceLevel to approved does not create verified attestations or execution authority."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-finance",
+        "keep-ecommerce"
+      ]
+    },
+    {
+      "id": "two-roles",
+      "kind": "artifact",
+      "title": "Keep both answers",
+      "objective": "Record the disagreement between finance and ecommerce without overwriting either answer.",
+      "instructions": [
+        "Open Discovery. Compare the two responses to the order-ownership question: role, source, time and stated uncertainty.",
+        "Add a contradiction record that names the question and both responses.",
+        "Do not edit or retire either response; the contradiction is how the disagreement is kept.",
+        "Answer both questions, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "c2-provenance",
+          "kind": "bank_and_response_provenance",
+          "args": {
+            "fixtureResponses": [
+              "resp_d1000003",
+              "resp_d1000004"
+            ],
+            "bankPaths": [],
+            "customQuestionIds": []
+          }
+        },
+        {
+          "id": "c2-contradiction",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "related": {
+                  "type": "contradiction",
+                  "source": {
+                    "type": "response",
+                    "id": "resp_d1000003"
+                  },
+                  "relation": {
+                    "kind": "field",
+                    "field": "contradiction.responseIds",
+                    "createdEnd": "holder"
+                  }
+                },
+                "obligations": [
+                  "active"
+                ]
+              },
+              {
+                "related": {
+                  "type": "contradiction",
+                  "source": {
+                    "type": "response",
+                    "id": "resp_d1000004"
+                  },
+                  "relation": {
+                    "kind": "field",
+                    "field": "contradiction.responseIds",
+                    "createdEnd": "holder"
+                  }
+                },
+                "obligations": [
+                  "active"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "c2-keep",
+          "kind": "next_safe_action",
+          "prompt": "Finance and ecommerce disagree about who owns the order. What do you record now?",
+          "choices": [
+            {
+              "id": "keep-both",
+              "text": "Keep both attributed answers and record a contradiction to resolve later"
+            },
+            {
+              "id": "overwrite",
+              "text": "Replace the ecommerce answer with the finance answer"
+            },
+            {
+              "id": "latest",
+              "text": "Keep only the most recent answer"
+            }
+          ],
+          "correctChoiceId": "keep-both"
+        },
+        {
+          "id": "c2-login",
+          "kind": "reason",
+          "prompt": "Does staff-recorded discovery need the customer to log in?",
+          "choices": [
+            {
+              "id": "no-login",
+              "text": "No: staff record who said what, from which source and when"
+            },
+            {
+              "id": "login",
+              "text": "Yes: answers count only when a customer types them"
+            }
+          ],
+          "correctChoiceId": "no-login"
+        }
+      ],
+      "hints": [
+        "A disagreement is information, not an error to delete.",
+        "Discovery has a contradiction record type.",
+        "Add a contradiction with the question and both response IDs; leave the responses unchanged."
+      ],
+      "solution": [
+        "Add a contradiction naming the order-ownership question and both responses.",
+        "Leave both responses, their roles, sources and times unchanged."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "custody",
+      "kind": "artifact",
+      "title": "Save, reopen and compare",
+      "objective": "Save and reopen practice work, then choose the safe action for older, newer and conflicting engagement saves.",
+      "instructions": [
+        "Save this practice file, then open the same file again from the start panel.",
+        "Open the custody comparison activity and classify each bundled engagement save pair: older, newer and conflicting.",
+        "Choose the next safe action for each; never replace current work implicitly.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-packages",
+      "criteria": [
+        {
+          "id": "c3-restored",
+          "kind": "session_restored",
+          "args": {}
+        },
+        {
+          "id": "c3-older",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "custody-comparison",
+            "eventId": "older",
+            "outcomeId": "keep-current"
+          }
+        },
+        {
+          "id": "c3-newer",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "custody-comparison",
+            "eventId": "newer",
+            "outcomeId": "review-then-replace"
+          }
+        },
+        {
+          "id": "c3-conflict",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "custody-comparison",
+            "eventId": "conflicting",
+            "outcomeId": "open-separately"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "c3-share",
+          "kind": "record",
+          "prompt": "Which file may leave the team for customer review?",
+          "choices": [
+            {
+              "id": "review-package",
+              "text": "The external review package generated from a baseline"
+            },
+            {
+              "id": "private-save",
+              "text": "The private engagement save"
+            },
+            {
+              "id": "practice-save",
+              "text": "The practice progress file"
+            }
+          ],
+          "correctChoiceId": "review-package"
+        }
+      ],
+      "hints": [
+        "Reopening proves the save round-trips; it does not prove who wrote it.",
+        "Compare revision numbers and content: older, newer or both changed.",
+        "When both changed, open the other save separately and reconcile by hand."
+      ],
+      "solution": [
+        "Save practice, reopen the same file.",
+        "Older save: keep current work. Newer save: review the differences, then replace deliberately. Conflicting saves: open separately and reconcile."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-finance",
+        "keep-ecommerce"
+      ]
+    }
+  ]
+}

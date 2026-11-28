@@ -1,0 +1,214 @@
+{
+  "base": "b4c64552b90a2837774e1776a69e6dc80c7e13d4",
+  "command": [
+    "node",
+    ".superpowers/sdd/2026-11-01-blueprint-p5-connected-pilot/raw/task-O1/capture.cjs"
+  ],
+  "bridgeAbsent": true,
+  "fixtureSource": "tests/unit/blueprint/engagement/fixtures.ts",
+  "fixtureSHA256": "9f1cd0b10e67049bfe3922ce5e6028316bfdd271c9ce5c80ef5cca1b7cc10818",
+  "entries": [
+    {
+      "fixture": "emptyEngagement",
+      "inputs": {},
+      "readiness": {
+        "profile": "business_only",
+        "stages": {
+          "draft_preservable": {
+            "status": "met",
+            "findings": [],
+            "limit": "No implication of business or technical completeness."
+          },
+          "business_review_ready": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "purpose_missing",
+                "message": "Engagement purpose is empty",
+                "records": [],
+                "nextAction": "Record the purpose in Engagement"
+              },
+              {
+                "code": "outcomes_missing",
+                "message": "No substantive active outcome",
+                "records": [],
+                "nextAction": "Add at least one outcome in Scope"
+              },
+              {
+                "code": "requirement_or_deliverable_missing",
+                "message": "No substantive active requirement or deliverable",
+                "records": [],
+                "nextAction": "Promote an answer or add a deliverable"
+              },
+              {
+                "code": "inclusions_exclusions_missing",
+                "message": "Inclusions and exclusions must both be explicit",
+                "records": [],
+                "nextAction": "Add substantive inclusions and exclusions in Scope"
+              },
+              {
+                "code": "responsibility_missing",
+                "message": "Responsibility is unassigned",
+                "records": [],
+                "nextAction": "Name the responsible staff role and a responsible role per deliverable"
+              },
+              {
+                "code": "acceptance_criteria_missing",
+                "message": "No substantive active acceptance criterion",
+                "records": [],
+                "nextAction": "Add acceptance criteria in Delivery"
+              },
+              {
+                "code": "commercial_inputs_undispositioned",
+                "message": "Commercial inputs have no disposition",
+                "records": [],
+                "nextAction": "Mark commercial inputs provided or explicitly deferred; empty prices stay unknown"
+              }
+            ],
+            "limit": "Means ready to review, not accepted or legally approved."
+          },
+          "scope_acceptance_recorded": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "no_baseline",
+                "message": "No review baseline exists",
+                "records": [],
+                "nextAction": "Create a review baseline in Readiness"
+              }
+            ],
+            "limit": "Identity/authenticity and omitted-content acceptance are not established."
+          },
+          "technical_handoff_ready": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "not_applicable_reason_missing",
+                "message": "Integration design is not applicable without a recorded reason",
+                "records": [],
+                "nextAction": "Record why integration sections are not applicable"
+              }
+            ],
+            "limit": "Synthetic tests do not prove live vendor compatibility, credentials or deployment readiness.",
+            "integrationReady": false
+          },
+          "platform_preparation": {
+            "status": "unavailable",
+            "findings": [],
+            "limit": "Unavailable in P2. No proposed capability, business acceptance or green technical check grants runtime authority."
+          }
+        }
+      }
+    },
+    {
+      "fixture": "syntheticEngagement",
+      "inputs": {},
+      "readiness": {
+        "profile": "integration_design",
+        "stages": {
+          "draft_preservable": {
+            "status": "met",
+            "findings": [],
+            "limit": "No implication of business or technical completeness."
+          },
+          "business_review_ready": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "contradiction_open",
+                "message": "Contradiction contra_00000001 has no selected value",
+                "records": [
+                  {
+                    "type": "contradiction",
+                    "id": "contra_00000001"
+                  }
+                ],
+                "nextAction": "Resolve it with a decision, rationale and responsible role"
+              }
+            ],
+            "limit": "Means ready to review, not accepted or legally approved."
+          },
+          "scope_acceptance_recorded": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "no_baseline",
+                "message": "No review baseline exists",
+                "records": [],
+                "nextAction": "Create a review baseline in Readiness"
+              }
+            ],
+            "limit": "Identity/authenticity and omitted-content acceptance are not established."
+          },
+          "technical_handoff_ready": {
+            "status": "blocked",
+            "findings": [
+              {
+                "code": "tolerance_unspecified",
+                "message": "Acceptance criterion ac_00000001 requires a tolerance",
+                "records": [
+                  {
+                    "type": "acceptance_criterion",
+                    "id": "ac_00000001"
+                  }
+                ],
+                "nextAction": "Specify the tolerance value"
+              },
+              {
+                "code": "critical_unknown_unresolved",
+                "message": "Critical technical unknown unk_00000001 is unresolved",
+                "records": [
+                  {
+                    "type": "unknown",
+                    "id": "unk_00000001"
+                  }
+                ],
+                "nextAction": "A decision with rationale and responsible role (not an assumption) must resolve technical unknowns"
+              },
+              {
+                "code": "risk_without_disposition",
+                "message": "Risk risk_00000001 has no disposition",
+                "records": [
+                  {
+                    "type": "risk",
+                    "id": "risk_00000001"
+                  }
+                ],
+                "nextAction": "Record accept/mitigate/transfer with rationale"
+              },
+              {
+                "code": "object_key_missing",
+                "message": "Object obj_00000002 has no usable key field",
+                "records": [
+                  {
+                    "type": "object",
+                    "id": "obj_00000002"
+                  }
+                ],
+                "nextAction": "Record nonblank external/primary key fields"
+              },
+              {
+                "code": "synthetic_tests_not_run",
+                "message": "Mapping map_00000001 has no synthetic test result",
+                "records": [
+                  {
+                    "type": "mapping",
+                    "id": "map_00000001"
+                  }
+                ],
+                "nextAction": "Run the synthetic tests in the workbench; a skipped check is not a pass"
+              }
+            ],
+            "limit": "Synthetic tests do not prove live vendor compatibility, credentials or deployment readiness.",
+            "integrationReady": false
+          },
+          "platform_preparation": {
+            "status": "unavailable",
+            "findings": [],
+            "limit": "Unavailable in P2. No proposed capability, business acceptance or green technical check grants runtime authority."
+          }
+        }
+      }
+    }
+  ]
+}

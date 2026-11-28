@@ -1,0 +1,474 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-review",
+  "version": 1,
+  "title": "Reviewer deep dive: conditional acceptance (synthetic)",
+  "synopsis": "Record an operator-asserted conditional acceptance of a baseline, disposition its conditions and reconfirm, handle a late change with a new baseline, then revoke the old acceptance with a reason while every record stays in history.",
+  "path": "reviewer",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "R1"
+  ],
+  "sourceIds": [
+    "acceptance-state",
+    "package-projection"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-scope",
+      "section-delivery",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "baseline",
+      "packages",
+      "acceptance"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "mark_shareable",
+    "update_record",
+    "disposition_condition",
+    "revoke_acceptance"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d8000001",
+    "revision": {
+      "number": 12,
+      "parentDigest": "17b78fe9828390a35ba66a229a0483768cab04d8d246585c0da6688573deb84e",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-review-ref",
+      "title": "Synthetic close checklist review (reviewer)",
+      "purpose": "Agree the month-end close checklist scope with the sponsor",
+      "profile": "business_only",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Scope review through the Squire proposal process",
+      "currentProcess": "Each accountant follows personal notes"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d8000002",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000000",
+          "statement": "Close follows one written checklist",
+          "kind": "business",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_d8000003",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000001",
+          "statement": "Close completes by business day three"
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_d8000004",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000002",
+          "statement": "Checklist design and walkthrough",
+          "disposition": {
+            "kind": "linked"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_d8000005",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000003",
+          "statement": "Payroll close"
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d8000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000004",
+          "title": "Close checklist",
+          "responsibleRole": "finance_lead"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_d8000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d80000000005",
+          "statement": "Every close step has an owner",
+          "deliverableId": "del_d8000006",
+          "tolerance": {
+            "required": false
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "deferred"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [
+        {
+          "section": "integration_design",
+          "reason": "Checklist only; no system changes"
+        }
+      ],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_d8000008",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d8000002"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d8000006"
+        }
+      },
+      {
+        "id": "link_d8000009",
+        "kind": "delivers",
+        "from": {
+          "type": "inclusion",
+          "id": "inc_d8000004"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d8000006"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "conditional",
+      "kind": "artifact",
+      "title": "Conditional acceptance",
+      "objective": "Freeze a baseline, generate the review package and record the sponsor's acceptance with two conditions.",
+      "instructions": [
+        "Create a baseline and generate the external review package from it.",
+        "Record the sponsor's acceptance of that baseline and audience as accepted with conditions: add the refund step; name the checklist owner.",
+        "You are recording what the sponsor said. Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "r1-recorded",
+          "kind": "review_history",
+          "args": {
+            "states": [
+              "conditional_recorded"
+            ],
+            "baseline": "any",
+            "audience": "external_review"
+          }
+        },
+        {
+          "id": "r1-package",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "external_review"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "r1-asserted",
+          "kind": "reason",
+          "prompt": "What does the recorded acceptance prove about the sponsor?",
+          "choices": [
+            {
+              "id": "asserted",
+              "text": "Nothing about identity: it is a staff record of what the sponsor said"
+            },
+            {
+              "id": "authenticated",
+              "text": "That the sponsor signed in and approved"
+            },
+            {
+              "id": "signature",
+              "text": "A legally binding signature"
+            }
+          ],
+          "correctChoiceId": "asserted"
+        }
+      ],
+      "hints": [
+        "Acceptance is tied to one baseline and one audience.",
+        "Conditional acceptance needs at least one condition.",
+        "Baseline, external package, then record accepted_with_conditions with two conditions."
+      ],
+      "solution": [
+        "Create a baseline and generate the external review package.",
+        "Record accepted_with_conditions with two conditions for that baseline and audience."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "condition",
+      "kind": "artifact",
+      "title": "Disposition and reconfirm",
+      "objective": "Disposition both conditions and record the sponsor's unconditional reconfirmation of the same baseline.",
+      "instructions": [
+        "Disposition each condition with what was done.",
+        "Record the sponsor's reconfirmation: an unconditional acceptance of the same baseline and the same external review audience that supersedes the conditional one.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "conditional"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "r1-reconfirmed",
+          "kind": "review_history",
+          "args": {
+            "states": [
+              "conditional_dispositioned",
+              "reconfirmed"
+            ],
+            "baseline": "any",
+            "audience": "external_review"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "r1-closed",
+          "kind": "reason",
+          "prompt": "Both conditions are dispositioned. Is the scope now accepted?",
+          "choices": [
+            {
+              "id": "reconfirm",
+              "text": "Not until the sponsor reconfirms; dispositioning conditions is your record, not their acceptance"
+            },
+            {
+              "id": "yes",
+              "text": "Yes, closing conditions accepts the scope"
+            }
+          ],
+          "correctChoiceId": "reconfirm"
+        }
+      ],
+      "hints": [
+        "Each condition gets its own disposition.",
+        "Reconfirmation is a new acceptance that supersedes the conditional one.",
+        "Disposition both conditions, then record accepted superseding the conditional acceptance."
+      ],
+      "solution": [
+        "Disposition both conditions.",
+        "Record an unconditional acceptance of the same baseline that supersedes the conditional one."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "late-change",
+      "kind": "artifact",
+      "title": "Late change",
+      "objective": "Add the pilot milestone, freeze a new baseline and regenerate the review package.",
+      "instructions": [
+        "Add a milestone: close pilot in month two.",
+        "The accepted baseline no longer matches the draft. Create a new baseline and regenerate the external package.",
+        "The old acceptance does not carry over. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "condition"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "r1-late",
+          "kind": "review_history",
+          "args": {
+            "states": [
+              "late_change"
+            ],
+            "baseline": "any",
+            "audience": "external_review"
+          }
+        },
+        {
+          "id": "r1-baseline",
+          "kind": "baseline_current"
+        }
+      ],
+      "questions": [
+        {
+          "id": "r1-carry",
+          "kind": "reason",
+          "prompt": "Does the reconfirmed acceptance cover the new baseline?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: acceptance is bound to the baseline it named"
+            },
+            {
+              "id": "yes",
+              "text": "Yes: acceptance carries forward to later baselines"
+            }
+          ],
+          "correctChoiceId": "no"
+        }
+      ],
+      "hints": [
+        "Any covered edit makes the baseline stale.",
+        "A new baseline needs its own review package.",
+        "Add the milestone, create a baseline, regenerate the external package."
+      ],
+      "solution": [
+        "Add the pilot milestone.",
+        "Create a new baseline and regenerate the external review package."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "revoke",
+      "kind": "artifact",
+      "title": "Revoke with a reason",
+      "objective": "Revoke the reconfirmed acceptance of the old baseline with a reason, keeping its history.",
+      "instructions": [
+        "Revoke the reconfirmed acceptance on the earlier baseline: the late change was not accepted.",
+        "Every acceptance stays in history. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "late-change"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "r1-revoked",
+          "kind": "review_history",
+          "args": {
+            "states": [
+              "revoked"
+            ],
+            "baseline": "prior",
+            "audience": "external_review"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "r1-history",
+          "kind": "record",
+          "prompt": "After revocation, what does history show?",
+          "choices": [
+            {
+              "id": "all",
+              "text": "The conditional acceptance, its dispositions, the reconfirmation and its revocation with reason"
+            },
+            {
+              "id": "latest",
+              "text": "Only the latest acceptance"
+            },
+            {
+              "id": "none",
+              "text": "Nothing: revoked acceptances are deleted"
+            }
+          ],
+          "correctChoiceId": "all"
+        }
+      ],
+      "hints": [
+        "Revocation needs a reason.",
+        "Revoke the acceptance on the earlier baseline.",
+        "Revoke the reconfirmation with a reason."
+      ],
+      "solution": [
+        "Revoke the reconfirmed acceptance of the earlier baseline with a reason."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

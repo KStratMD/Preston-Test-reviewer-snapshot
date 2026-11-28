@@ -1,0 +1,1055 @@
+{
+  "curriculumVersion": 2,
+  "paths": [
+    {
+      "id": "shared",
+      "title": "Shared introduction",
+      "summary": "What an engagement is, which files exist, how provenance and custody work, and why readiness, recorded acceptance, technical evidence and runtime authorization are four different things. Start here whichever path you follow."
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery and scope",
+      "summary": "Run discovery with the question bank and attributed answers, resolve contradictions with reasoned decisions, record scope obligations and delivery ownership, freeze a review baseline and export coordinated packages. Paths are learning preferences, not permissions: you may follow both."
+    },
+    {
+      "id": "technical",
+      "title": "Technical design and handoff",
+      "summary": "Record systems, keys and ownership around the existing transport, design and test mappings against a fixed golden canon, repair an imported v1 original, and hand off a design whose technical readiness is proved by current evidence."
+    },
+    {
+      "id": "reviewer",
+      "title": "Reviewer deep dive",
+      "summary": "Record operator-asserted acceptance against a baseline and audience, disposition conditions, handle a late change and revoke with a reason, while every record stays in history."
+    },
+    {
+      "id": "combined",
+      "title": "Combined capstone",
+      "summary": "Take one fresh engagement from discovery to technical handoff. Every end-state criterion must hold together at one snapshot, with every optional capability left off."
+    },
+    {
+      "id": "optional",
+      "title": "Optional activities and service references",
+      "summary": "Explore synthetic AI, connector, customer projection, reconciliation and workflow activities, plus reference-only service descriptions. Each activity states whether it is practice or a fixture-only simulation. Optional work is assessed separately from core capstone credit and grants no runtime authority."
+    },
+    {
+      "id": "maintainer",
+      "title": "Maintainer appendix",
+      "summary": "Predict legacy v1 approval and freshness outcomes in a fixture-only simulation of 17 synthetic events. CLI material is reference only. Fixture status and verification evidence grant no runtime authority."
+    }
+  ],
+  "modules": [
+    {
+      "id": "c-foundation",
+      "title": "Foundation: order-to-cash discovery",
+      "path": "discovery",
+      "mode": "practice",
+      "scenario": {
+        "id": "order-to-cash-discovery",
+        "version": 1
+      },
+      "summary": "The original guided-practice scenario: record a purpose, keep a third attributed answer, resolve conflicting ownership, promote and link a requirement, disposition commercial inputs and export an external review package. It predates the D outcome rows and is graded by its own version-1 rules.",
+      "prerequisites": [],
+      "sourceIds": [
+        "engagement-authoring",
+        "readiness-stages",
+        "package-projection"
+      ],
+      "outcomes": [],
+      "availability": "available"
+    },
+    {
+      "id": "d-orientation",
+      "title": "Orientation: formats, provenance and custody",
+      "path": "shared",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-orientation",
+        "version": 1
+      },
+      "summary": "Tell the master engagement apart from packages, raw v1 and practice progress; keep two contradictory answers with their provenance; save, reopen and compare engagement saves without replacing work implicitly.",
+      "prerequisites": [],
+      "sourceIds": [
+        "engagement-document",
+        "package-projection",
+        "persistence-compare",
+        "legacy-blueprint-schema",
+        "legacy-blueprint-cli"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "C1",
+          "taskIds": [
+            "formats",
+            "authority"
+          ],
+          "why": "Staff hand several kinds of file around. Only the private engagement save is edited over time; packages are read-only projections of a frozen baseline for one audience; raw v1 Blueprint files enter only through import; practice saves hold learning progress. Confusing them sends private notes to a customer or treats a review as permission to build. Raw legacy Blueprint schemaVersion is the number 1, not the string \"1\". Engagement, practice and scenario versions are different contracts.",
+          "example": {
+            "title": "One baseline, three readable projections",
+            "body": "Consider these file types. One baseline of the orientation engagement produced both packages: each has discovery, scope-proposal and technical-handoff documents and a manifest. The internal package carries the master digest and the private interview and margin notes; the external package names the baseline by its external reference and shows only shareable records. Compare them with the private engagement save they came from, a practice save, a raw v1 Blueprint and a verification envelope: only the engagement save is the master, and none of the others can be reopened as it. Local validate returns 0 for structurally valid content, 1 for invalid content and 2 for usage errors. Exit 0 does not prove golden results, verified attestations or execution eligibility. A structurally valid draft with a deliberately wrong golden expectation still returns 0 and reports why it is not executable. For execution eligibility, every legacy v1 system needs evidence rung 2 or higher, and the rung should reflect evidence actually held. Rung 1 is valid schema input but blocks execution eligibility. Other checks still apply at rung 2. Execution permission is decided outside Blueprint."
+          },
+          "variation": "A colleague says the sponsor accepted the scope, so the integration can go live. That is wrong: recorded acceptance covers the words of one baseline; runtime authorization is decided outside Blueprint. The legacy version-edit drill is retired; these format and exit-code facts are reference, not instructions to edit a version."
+        },
+        {
+          "outcomeId": "C2",
+          "taskIds": [
+            "two-roles"
+          ],
+          "why": "Discovery answers conflict. Keeping each answer with its role, source, time and stated uncertainty lets a later decision explain itself. Overwriting one answer destroys the evidence the decision rests on.",
+          "example": {
+            "title": "Finance and ecommerce disagree",
+            "body": "Finance says the ERP owns a paid order; ecommerce says the storefront does and is unsure about refunds. Both responses stay as recorded, and a contradiction names the question and both responses. Nobody needs to sign in: staff record who said what and where it came from."
+          },
+          "variation": "Retiring the ecommerce answer, or editing it to agree with finance, fails the task even if a contradiction exists."
+        },
+        {
+          "outcomeId": "C3",
+          "taskIds": [
+            "custody"
+          ],
+          "why": "Engagement saves travel between people. Before opening another save, compare it: an older save should not replace current work, a newer save should be reviewed first, and two saves that both changed must be reconciled by hand.",
+          "example": {
+            "title": "Three bundled comparisons",
+            "body": "The custody activity compares bundled synthetic saves with a current save. The older save reports an older revision; the newer save a newer one; the conflicting save shares the current revision with different content. For each you choose the next safe action. Saving and reopening your own practice file proves only that it round-trips."
+          },
+          "variation": "Choosing replace for the conflicting save, or checking before you have reopened a saved practice file, leaves the task not met."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-profile-comparison",
+      "title": "Engagement context and profile",
+      "path": "shared",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-profile-comparison",
+        "version": 1
+      },
+      "summary": "Record why the engagement exists and who is responsible, then compare the business-only and integration profiles through a justified not-applicable declaration.",
+      "prerequisites": [
+        "d-orientation"
+      ],
+      "sourceIds": [
+        "engagement-authoring",
+        "readiness-stages"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "D0",
+          "taskIds": [
+            "business-context",
+            "applicability"
+          ],
+          "why": "Context tells reviewers why the work exists, what happens today, how it will be delivered and who answers for it. The profile states whether an integration design applies at all; a business-only engagement must say why integration design does not apply and is never integration-ready.",
+          "example": {
+            "title": "A checklist engagement",
+            "body": "A month-end close checklist changes no system. The engagement records its purpose, the current process, the delivery process and the responsible role, switches to business_only and records integration_design as not applicable with a reason. Its technical handoff stage then shows met without claiming any integration readiness."
+          },
+          "variation": "Switching the profile without a reason, keeping the integration profile with a not-applicable marker, or leaving the responsible role blank each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-discovery",
+      "title": "Discovery: questions, provenance and decisions",
+      "path": "discovery",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-discovery",
+        "version": 1
+      },
+      "summary": "Use the question bank and a custom question, record an owned follow-up and a reference-only evidence item, promote an answer, resolve a contradiction and supersede a decision without losing history.",
+      "prerequisites": [
+        "d-orientation"
+      ],
+      "sourceIds": [
+        "question-bank",
+        "engagement-authoring",
+        "engagement-references",
+        "legacy-blueprint-schema",
+        "legacy-blueprint-export"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "D1",
+          "taskIds": [
+            "bank-and-custom",
+            "response-evidence",
+            "promote"
+          ],
+          "why": "Bank questions keep a stable path so answers stay comparable across engagements; custom questions cover what the bank does not. Every answer needs attribution, every follow-up an owner and condition, and evidence records what was reviewed without claiming a live test. Promoting an answer keeps its provenance. Legacy reference: measurable true is a declaration, not proof of measurement. A useful criterion identifies the records, interval and acceptable result; an outcome records its unit, verification method and attribution rule. Current promotion preserves response provenance; complete v1 declarations can enter through import, without implying new lesson editors or proven external outcomes.",
+          "example": {
+            "title": "From an answer to a covered requirement",
+            "body": "The ownership bank question is added with its bank wording and answered by the IT lead from an interview. A custom returns-window question is answered by support. The refund follow-up gets an owner and a closing condition, the refund policy PDF is recorded as reported evidence linked from the refund requirement, and the finance answer is promoted to a requirement linked to the ownership summary deliverable. Synthetic declaration example: zero missing synthetic invoices at daily close. Unit: invoices reconciled. Verification: review the next synthetic period for reopened exceptions. Attribution rule: record only the agreed synthetic scope; this does not establish causality."
+          },
+          "variation": "An unanswered question is unknown, not no. Changing the bank wording, adding the same bank question twice, or labelling reviewed evidence as a recorded external observation fails."
+        },
+        {
+          "outcomeId": "D2",
+          "taskIds": [
+            "resolve",
+            "supersede"
+          ],
+          "why": "A contradiction is resolved by a reasoned decision that names who is responsible. When the decision later changes, supersession keeps the old decision in history. Links do not move automatically: the justifying links must be moved to the new decision on purpose.",
+          "example": {
+            "title": "Refund approval changes",
+            "body": "The refund contradiction was resolved as finance approves every refund, and the refund requirement is decided_by that decision. Finance confirms a limit, so the decision is superseded by support approves refunds under 100 and finance approves the rest. The old decided_by link is removed and a new one points at the replacement; both decisions and both original answers remain."
+          },
+          "variation": "Superseding without moving the link, keeping the old decided_by link, or retiring one of the original answers each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-scope-delivery",
+      "title": "Scope, delivery and review packages",
+      "path": "discovery",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-scope-delivery",
+        "version": 1
+      },
+      "summary": "Complete the scope obligations with typed coverage, record delivery ownership and an explicit commercial disposition, disposition a change request, then freeze a baseline and export both audience packages without private content.",
+      "prerequisites": [
+        "d-discovery"
+      ],
+      "sourceIds": [
+        "engagement-records",
+        "engagement-references",
+        "readiness-stages",
+        "package-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "D3",
+          "taskIds": [
+            "scope-records",
+            "coverage"
+          ],
+          "why": "Scope is a set of explicit obligations: outcomes, inclusions and exclusions, options, owned reviewable assumptions, constraints, dependencies, dispositioned risks and critical unknowns. Coverage is proved by typed links to active records, never by a sentence saying something is covered.",
+          "example": {
+            "title": "An unresolved tolerance stays visible",
+            "body": "The amount tolerance is not known yet. It becomes a critical unknown that blocks technical handoff, owned by finance with a resolution condition, and the tie-out criterion requires a tolerance. The requirement is satisfied_by the design deliverable and the inclusion delivers it; the returns exclusion stays explicit."
+          },
+          "variation": "Deleting a draft record, marking the unknown not critical, turning the required tolerance off, relying on a coverage justification or leaving the inclusion unresolved each fail independently."
+        },
+        {
+          "outcomeId": "D4",
+          "taskIds": [
+            "delivery",
+            "change"
+          ],
+          "why": "Delivery names who owns each deliverable, when milestones land, the estimate basis, and who supports and receives the handoff. Unknown commercial inputs are deferred on purpose rather than invented. The plan then enters Squire's existing proposal and statement-of-work process; it is not a signed contract.",
+          "example": {
+            "title": "Deferring price honestly",
+            "body": "The integration design deliverable is owned by the integration architect, the scope review milestone targets week 3, the estimate basis and roles are recorded, the gift-card change request is dispositioned as deferred to a later phase, and commercial inputs are deferred with the basis that pricing follows scope review."
+          },
+          "variation": "Entering the internal estimate as an agreed price, leaving the change request open or the deliverable unowned each fail."
+        },
+        {
+          "outcomeId": "D5",
+          "taskIds": [
+            "review",
+            "packages"
+          ],
+          "why": "A review baseline freezes what the audience will read. Both packages must come from the current baseline so they describe the same content, and the external package must not contain private notes. An incomplete draft can still be saved and exported; readiness is not required to draft.",
+          "example": {
+            "title": "Coordinated packages",
+            "body": "After the business review findings are cleared, a baseline is created and the internal and external packages are generated from it. The external files contain shareable scope and delivery records only; the interview and margin notes stay internal."
+          },
+          "variation": "Editing after the baseline, generating a package for an older baseline, or making a private note shareable each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-landscape",
+      "title": "Technical landscape: systems, keys and ownership",
+      "path": "technical",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-landscape",
+        "version": 1
+      },
+      "summary": "Complete system and transport records around the existing connector, add the missing sales-order key and one ownership rule, then validate the contract with the supplied mapping tests.",
+      "prerequisites": [
+        "d-orientation"
+      ],
+      "sourceIds": [
+        "technical-contract",
+        "readiness-stages"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "T1",
+          "taskIds": [
+            "landscape",
+            "keys-and-owners"
+          ],
+          "why": "A technical design starts from what already moves the data. Systems need a role, vendor and authentication model; objects need keys; each entity has exactly one ownership rule. The existing transport is preserved: Squire observes and proposes above it rather than replacing it.",
+          "example": {
+            "title": "Keying the sales order",
+            "body": "The ERP system gains its authentication model, the salesorder object gains externalId as its key and one ownership rule says the ERP owns salesorder with the storefront as consumer. Running the supplied mapping tests also validates the whole contract against its current digest."
+          },
+          "variation": "A second ownership rule for the same entity, an ownership rule on the wrong object, a missing key or replacing the connector transport each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-mappings",
+      "title": "Mappings: four transforms and golden evidence",
+      "path": "technical",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-mappings",
+        "version": 1
+      },
+      "summary": "Repair a direct, lookup, calculation and concatenation mapping so their real outputs and expected errors match the fixed golden canon, proven by current Test mappings results.",
+      "prerequisites": [
+        "d-landscape"
+      ],
+      "sourceIds": [
+        "mapping-contract",
+        "transformation-kernel"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "T2",
+          "taskIds": [
+            "direct",
+            "lookup",
+            "calculation",
+            "concatenation"
+          ],
+          "why": "Golden cases are the executable agreement about what a mapping must produce, including the errors it must raise. The lesson holds a fixed canon for each input; the transform is repaired until the real kernel output matches it. Your own tests can pass on a wrong expectation, so the canon, not the test result alone, decides. Legacy mapping reference: source defaultValue handles an absent direct/lookup source before transformation; lookup misses instead use transformationConfig.defaultValue and its required flag. A required target still cannot be absent or empty. Calculation requires its source and expression, without borrowing that source default. Concatenation reads its configured fields and skips null, undefined and empty inputs; a required empty result still fails. Equivalent target paths a.b and a[b] collide, while a[\"b.c\"] and a.b.c are distinct. __proto__, constructor and prototype segments are forbidden.",
+          "example": {
+            "title": "Fixing the payment-status lookup",
+            "body": "The lookup maps paid to Pending Billing, so the paid golden case fails. The table is corrected to map paid to Billed; the unmapped voided status still raises its expected error. Test mappings then reports both cases passed against the current design digest. Reference examples: direct with a missing optional source omits the target; a required source with default 0 produces target 0. Lookup source default A with table A to Alpha produces Alpha; unmatched B with config default Fallback produces Fallback, while a required lookup miss or an unresolved table refuses. VALUE * 2 with source 3 produces 6; a missing source or unknown identifier refuses. Concatenating Ada, an absent middle name and Lovelace with a space yields Ada Lovelace. Cardinality aggregate join needs a nonempty separator; other operators reject a separator. select_one needs orderBy and tieBreak. These are schema-checked declarations: the golden runner does not resolve cardinality, so direct mapping of [2, 1] remains [2, 1] with aggregate-sum or select_one metadata."
+          },
+          "variation": "Rewriting the expected result to match the broken output, deleting a case, deselecting only the difficult mapping or marking its tests not applicable each fail. The spellings concatenate, split, expression and conditional are declared-only and refuse execution even for an optional absent source. These reference cases add no graded edits and never change the fixed task canon."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-handoff",
+      "title": "Technical declarations and handoff",
+      "path": "technical",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-handoff",
+        "version": 1
+      },
+      "summary": "Record declared rules, security, exceptions, architecture and operating notes, resolve the attributed tolerance, then prove technical readiness with fresh checks and packages at one baseline while the v1 projection refuses to invent metadata.",
+      "prerequisites": [
+        "d-mappings"
+      ],
+      "sourceIds": [
+        "technical-contract",
+        "readiness-stages",
+        "v1-projection",
+        "package-projection",
+        "legacy-blueprint-schema",
+        "legacy-blueprint-export"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "T3",
+          "taskIds": [
+            "declarations"
+          ],
+          "why": "Some requirements are declarations rather than executable mappings: business rules, security and data-use requirements, exceptions, architecture and operating notes. They must be recorded so implementers see them, and nobody should believe the mapping tests enforce them. Exception types: missing_in_target, missing_in_source, duplicate_key, amount_mismatch, sku_mismatch, customer_mismatch, tax_mismatch, currency_mismatch, fulfillment_mismatch, refund_mismatch, downstream_failure, ownership_conflict. Severities: low, medium, high. Dispositions: propose_create, propose_correction, escalate, ignore_with_reason. The practice mapping runner passes an empty rules array; proposed rules and exception declarations leave mapping output unchanged. A described disposition is not a write callback.",
+          "example": {
+            "title": "A declared rule",
+            "body": "Cancelled orders never create sales orders. It is recorded as a rule, alongside a security requirement that card data never leaves the payment provider, one v1 exception declaration, the architecture summary and diagram text, and operating and implementation notes. The mapping tests are unchanged by any of these. The complete enum lists are reference classifications, not a requirement to add every exception to this exercise. Keep the existing declaration task and its current proposal/escalation requirements."
+          },
+          "variation": "An empty exception list or a blank architecture, rule or security statement fails; entering v1 metadata to be thorough breaks the next task's deliberate refusal. Declaring an exception, severity or disposition does not perform a correction, grant approval or activate a connector."
+        },
+        {
+          "outcomeId": "T5",
+          "taskIds": [
+            "technical-handoff"
+          ],
+          "why": "Technical handoff is proved at one baseline: the stated tolerance resolved by a decision derived from the attributed answer, current passing checks and contract validation, and packages generated from that baseline with that evidence. It remains separate from scope acceptance, connector availability and runtime permission.",
+          "example": {
+            "title": "Resolving the tolerance, then freezing",
+            "body": "The finance answer says zero minor units. It is promoted to a decision that resolves the tolerance unknown, and the criterion records 0 minor units. The mappings are tested, a baseline is created, both packages are generated, and the v1 projection refuses because metadata is absent, naming every missing path."
+          },
+          "variation": "An invented tolerance, an assumption instead of a decision, packages generated before the checks, filled-in metadata or any edit after the baseline each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-import",
+      "title": "Import, repair and disposition a raw v1 original",
+      "path": "technical",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-import",
+        "version": 1
+      },
+      "summary": "Open the bundled invalid v1 Blueprint, repair its repeated ownership and golden-case names through ordinary forms, disposition the historical findings and inspect how the repaired projection differs from the preserved original. Then produce and inspect blueprint.export.json, proposal.md, backlog.md, control-matrix.md and test-plan.md from the current document. Export does not approve execution; after an edit regenerate and inspect all five again.",
+      "prerequisites": [
+        "d-mappings"
+      ],
+      "sourceIds": [
+        "v1-import",
+        "technical-contract",
+        "v1-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "T4",
+          "taskIds": [
+            "inspect-original",
+            "repair",
+            "disposition",
+            "projection",
+            "exports"
+          ],
+          "why": "An imported original is evidence of what someone else wrote, so the parsed original is kept immutable with its canonical content hash and its findings; its source file formatting is not retained. Repairs happen in the current design. Two different things must both be done: the current contract must be valid, and the historical findings must be dispositioned. Neither substitutes for the other.",
+          "example": {
+            "title": "Repair plus disposition",
+            "body": "The exercise original (and a verification envelope exported from it, which is never imported) repeats the salesorder ownership rule and a golden-case name. The duplicate ownership rule is retired, the second golden case is renamed without changing its input or expected result, and the mapping is selected and tested. A disposition statement then records what was repaired. The v1 projection now succeeds and differs from the original in exactly those places."
+          },
+          "variation": "A disposition without repair, a repair without disposition, or a retargeted mapping with self-consistent rewritten expectations each fail. The export task requires production and five text inspections for the current revision and covered digest; a missing inspection or any covered edit fails. Downloads use opaque names and stale downloads are refused. Empty declared lists remain empty; no absent legacy substance is invented. This exercise is assessed only here, never by a capstone."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-review",
+      "title": "Reviewer deep dive: conditional acceptance",
+      "path": "reviewer",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-review",
+        "version": 1
+      },
+      "summary": "Record an operator-asserted conditional acceptance of a baseline, disposition its conditions and reconfirm, handle a late change with a new baseline, then revoke the old acceptance with a reason while history stays intact.",
+      "prerequisites": [
+        "d-scope-delivery"
+      ],
+      "sourceIds": [
+        "acceptance-state",
+        "package-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "R1",
+          "taskIds": [
+            "conditional",
+            "condition",
+            "late-change",
+            "revoke"
+          ],
+          "why": "Acceptance is recorded by staff about what a sponsor said, for one baseline and one audience. Closing conditions is your record, not the sponsor's acceptance; a reconfirmation is a new acceptance for the same baseline and audience. A later baseline is never covered by an older acceptance.",
+          "example": {
+            "title": "From conditions to revocation",
+            "body": "The sponsor accepts the external review package with two conditions. Both are dispositioned and the sponsor reconfirms the same baseline and audience. A pilot milestone is added, so a new baseline and package follow. The reconfirmation of the earlier baseline is then revoked with a reason; every record remains in history."
+          },
+          "variation": "Reconfirming with an internal-audience record, treating dispositioned conditions as acceptance, or revoking without a reason each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-capstone-discovery",
+      "title": "Discovery capstone: meal-kit shipments",
+      "path": "discovery",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-capstone-discovery",
+        "version": 1
+      },
+      "summary": "On a fresh engagement, run discovery to a scope proposal and coordinated packages. The technical tolerance may stay unresolved; this capstone assesses discovery only.",
+      "prerequisites": [
+        "d-scope-delivery"
+      ],
+      "sourceIds": [
+        "engagement-authoring",
+        "engagement-records",
+        "readiness-stages",
+        "package-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "K1",
+          "taskIds": [
+            "discover",
+            "scope",
+            "deliver",
+            "review",
+            "export"
+          ],
+          "why": "The capstone checks that the discovery outcomes hold together on an engagement you have not seen solved: context, attributed bank answers, a reasoned decision, owned scope obligations, delivery ownership, a review baseline and both packages.",
+          "example": {
+            "title": "What passing means",
+            "body": "Every task passes at one snapshot: the report says capstone passed for the discovery outcome only. The shipment tolerance stays an owned critical unknown, so technical handoff is honestly blocked."
+          },
+          "variation": "Weakening the tolerance unknown (not critical, no longer blocking technical handoff, or without an owner), or exporting from an older baseline, each fail. The capstone does not read tolerance text: if you type a value, the unknown still has no resolving decision, so technical handoff stays blocked and nothing is claimed about it."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-capstone-technical",
+      "title": "Technical capstone: payment-to-invoice status",
+      "path": "technical",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-capstone-technical",
+        "version": 1
+      },
+      "summary": "Continue a supplied scope checkpoint into a technical handoff, then handle a late connector change. The supplied discovery earns no discovery credit.",
+      "prerequisites": [
+        "d-handoff"
+      ],
+      "sourceIds": [
+        "technical-contract",
+        "mapping-contract",
+        "readiness-stages",
+        "v1-projection",
+        "package-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "K2",
+          "taskIds": [
+            "inspect-supplied",
+            "design",
+            "map",
+            "verify",
+            "handoff",
+            "late-change"
+          ],
+          "why": "The technical outcomes must hold together, including a late change that stales earlier evidence. The discovery records were supplied, so they are disclosed and never credited. The T4 import and repair exercise is assessed only in d-import and is not covered by this capstone.",
+          "example": {
+            "title": "A late rename",
+            "body": "After handoff the partner renames its connector. The transport product is updated, the release note is recorded as evidence, the checks are rerun because the contract changed, a new baseline is created and both packages are regenerated. The earlier baseline still records the old name."
+          },
+          "variation": "Skipping the rename, reusing packages generated before the checks, entering a different tolerance than the controller stated, or rewriting golden expectations each fail."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-capstone-combined",
+      "title": "Combined capstone: bike rentals",
+      "path": "combined",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-capstone-combined",
+        "version": 1
+      },
+      "summary": "Take one fresh engagement from discovery through scope, delivery, technical design, mapping verification and coordinated export, then handle a late change, with every optional capability off.",
+      "prerequisites": [
+        "d-capstone-discovery",
+        "d-capstone-technical"
+      ],
+      "sourceIds": [
+        "engagement-authoring",
+        "readiness-stages",
+        "technical-contract",
+        "mapping-contract",
+        "package-projection",
+        "v1-projection"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "K3",
+          "taskIds": [
+            "discovery",
+            "scope-delivery",
+            "design",
+            "mapping-verification",
+            "review-export",
+            "late-change"
+          ],
+          "why": "The combined outcome is one engagement where discovery and technical criteria are current together. Joining a discovery report and a technical report from different engagements does not demonstrate it. The T4 import and repair exercise is assessed only in d-import and is not covered by this capstone.",
+          "example": {
+            "title": "One snapshot",
+            "body": "After the late export rename, the checks are rerun, a new baseline is created and both packages are regenerated from it; then check all tasks at once. The report says capstone passed only when every task is current at that single revision."
+          },
+          "variation": "Passing tasks at different times without a final check, a weaker profile, or a stale package from before the rename leave the capstone not passed."
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-optional-ai",
+      "title": "Optional: AI field suggestions (simulation, synthetic)",
+      "path": "optional",
+      "mode": "simulation",
+      "scenario": {
+        "id": "d-optional-ai",
+        "version": 1
+      },
+      "summary": "Fixture-only simulation. An AI suggestion was accepted without evidence and the golden case fails. Repair the mapping by hand, then judge two canned suggestions by their golden output, not their confidence. No AI service is called.",
+      "prerequisites": [],
+      "sourceIds": [
+        "ai-field-mapping-service",
+        "mapping-contract",
+        "transformation-kernel"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "optional-ai",
+          "why": "An AI suggestion was accepted without evidence and the golden case fails. Repair the mapping by hand, then judge two canned suggestions by their golden output, not their confidence. No AI service is called.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Map the order amount from the source field the golden case proves, then run Test mappings. Run each canned suggestion against its golden case and record whether to accept it or map manually."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately.",
+          "taskIds": [
+            "repair-manually",
+            "judge-suggestions"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-optional-connectors",
+      "title": "Optional: NetSuite connector boundaries (simulation, synthetic)",
+      "path": "optional",
+      "mode": "simulation",
+      "scenario": {
+        "id": "d-optional-connectors",
+        "version": 1
+      },
+      "summary": "Fixture-only simulation. Turn a capability intention off and on without losing the requirement it served, then classify the prepare, bind, review, stage and activate boundaries and an unlisted need against the supplied NetSuite capability card. Nothing is connected.",
+      "prerequisites": [],
+      "sourceIds": [
+        "netsuite-proof-card",
+        "connector-registry",
+        "engagement-records"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "optional-connectors",
+          "why": "Turn a capability intention off and on without losing the requirement it served, then classify the prepare, bind, review, stage and activate boundaries and an unlisted need against the supplied NetSuite capability card. Nothing is connected.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Turn the connected-pilot intention off and on, keep the order requirement, and send the pilot approval question to discovery with an owner. Classify all five connector stages and an unlisted need against the supplied NetSuite card."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately.",
+          "taskIds": [
+            "intention-toggle",
+            "classify-boundaries"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-optional-customer",
+      "title": "Optional: customer audience projection (practice, synthetic)",
+      "path": "optional",
+      "mode": "practice",
+      "scenario": {
+        "id": "d-optional-customer",
+        "version": 1
+      },
+      "summary": "Practice. Freeze a baseline and compare the internal and external review packages generated from it; a customer portal is a planned connection, reference only.",
+      "prerequisites": [],
+      "sourceIds": [
+        "package-projection",
+        "acceptance-state"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "optional-customer",
+          "why": "Freeze a baseline and compare the internal and external review packages generated from it; a customer portal is a planned connection, reference only.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Freeze a baseline and generate both packages from it. Separate staff-recorded acceptance from customer authentication."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately.",
+          "taskIds": [
+            "compare-projections",
+            "portal-boundary"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-optional-reconciliation",
+      "title": "Optional: reconciliation results (simulation, synthetic)",
+      "path": "optional",
+      "mode": "simulation",
+      "scenario": {
+        "id": "d-optional-reconciliation",
+        "version": 1
+      },
+      "summary": "Fixture-only simulation. Return an unresolved amount tolerance to discovery with an owner and condition, then classify canned mismatch, missing-record and within-tolerance results. No records are reconciled.",
+      "prerequisites": [],
+      "sourceIds": [
+        "reconciliation-types",
+        "lineage-types",
+        "engagement-records"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "optional-reconciliation",
+          "why": "Return an unresolved amount tolerance to discovery with an owner and condition, then classify canned mismatch, missing-record and within-tolerance results. No records are reconciled.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Give the tolerance unknown an owner role and a resolution condition. Classify three canned reconciliation results."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately.",
+          "taskIds": [
+            "return-tolerance",
+            "classify-results"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-optional-workflow",
+      "title": "Optional: workflow approval boundary (simulation, synthetic)",
+      "path": "optional",
+      "mode": "simulation",
+      "scenario": {
+        "id": "d-optional-workflow",
+        "version": 1
+      },
+      "summary": "Fixture-only simulation. Classify a static sequence of workflow events and the correction approval boundary. No workflow, task or session is created.",
+      "prerequisites": [],
+      "sourceIds": [
+        "workflow-central"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "optional-workflow",
+          "why": "Classify a static sequence of workflow events and the correction approval boundary. No workflow, task or session is created.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Separate recording an approval from executing a change. Classify three static event sequences."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately.",
+          "taskIds": [
+            "boundary",
+            "classify-sequence"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "d-maintainer-v1",
+      "title": "Maintainer: legacy v1 verification freshness (simulation, synthetic)",
+      "path": "maintainer",
+      "mode": "simulation",
+      "scenario": {
+        "id": "d-maintainer-v1",
+        "version": 1
+      },
+      "summary": "Fixture-only simulation. Predict each of the 17 legacy verification events, then run the real approval, export and freshness functions against a fixture registry and synthetic GitHub state. The CLI is documented as a reference only and never runs from the browser.",
+      "prerequisites": [],
+      "sourceIds": [
+        "legacy-freshness",
+        "legacy-review-api",
+        "legacy-blueprint-cli"
+      ],
+      "outcomes": [
+        {
+          "outcomeId": "maintainer-v1",
+          "why": "Predict each of the 17 legacy verification events, then run the real approval, export and freshness functions against a fixture registry and synthetic GitHub state. The CLI is documented as a reference only and never runs from the browser. The legacy namespace is docs/blueprints/** with a .json suffix, without backslash, dot, empty or control-character path segments. This is a configured repository path, not an arbitrary local file or URL.",
+          "example": {
+            "title": "Synthetic activity and trust boundary",
+            "body": "Predict eligibility for author exclusion, roles, old-head reviews and two distinct approvers. Predict freshness after a withdrawal, a moved head, changed content and a fork. Predict freshness when the Blueprint is absent, removed or renamed out. Separate an unavailable review API from an invalid request. Predict freshness for merged content and registry changes versus an open pull request. Know where the trusted verifier runs. The Blueprint verification workflow uses verifier code and dependencies from its trusted recorded base checkout; it checks out the PR head as data at pr, not as code to execute. It never installs dependencies or runs commands from the head data directory. A producer no-Blueprint success has no consumable envelope; a consumer reports blueprint_not_in_pull for missing, removed or renamed-out files. API failure returns verification_unavailable and fails closed; an invalid path is a usage error. Open pulls use the recorded base.sha registry, whereas merged consumption checks current canonical content and registry."
+          },
+          "variation": "Changing an intention, a fixture status or an approval label cannot authorize a real connection, write or workflow. Core capstone credit is assessed separately. A later withdrawal changes the review state; a stale recorded envelope cannot authorize execution. The trusted CLI is reference only: no browser credentials, verifier execution or live workflow run is offered.",
+          "taskIds": [
+            "approvals",
+            "staleness",
+            "membership",
+            "failures",
+            "merged",
+            "cli-reference"
+          ]
+        }
+      ],
+      "availability": "available"
+    },
+    {
+      "id": "reference-ai-service",
+      "title": "AI mapping service",
+      "path": "optional",
+      "mode": "reference_only",
+      "summary": "Reference only. Inspect the independent service boundary; this course calls no AI.",
+      "prerequisites": [],
+      "sourceIds": [
+        "ai-field-mapping-service"
+      ],
+      "availability": "browse_only"
+    },
+    {
+      "id": "reference-connectors",
+      "title": "Connector capability reference",
+      "path": "optional",
+      "mode": "reference_only",
+      "summary": "Reference only. Inspect the capability card and the five stages. No connector is activated.",
+      "prerequisites": [],
+      "sourceIds": [
+        "netsuite-proof-card",
+        "connector-registry"
+      ],
+      "availability": "browse_only"
+    },
+    {
+      "id": "reference-reconciliation",
+      "title": "Reconciliation and lineage services",
+      "path": "optional",
+      "mode": "reference_only",
+      "summary": "Reference only. Read the independent services boundary; no records or lineage events are created.",
+      "prerequisites": [],
+      "sourceIds": [
+        "reconciliation-types",
+        "lineage-types"
+      ],
+      "availability": "browse_only"
+    },
+    {
+      "id": "reference-workflow",
+      "title": "Workflow service",
+      "path": "optional",
+      "mode": "reference_only",
+      "summary": "Reference only. Read the independent service boundary; no task or session is created.",
+      "prerequisites": [],
+      "sourceIds": [
+        "workflow-central"
+      ],
+      "availability": "browse_only"
+    },
+    {
+      "id": "reference-customer-portal",
+      "title": "Customer portal (planned)",
+      "path": "optional",
+      "mode": "reference_only",
+      "summary": "Reference only. The customer portal is a planned connection. Recorded acceptance is an operator assertion and does not authenticate a customer.",
+      "prerequisites": [],
+      "sourceIds": [
+        "acceptance-state"
+      ],
+      "availability": "browse_only"
+    }
+  ],
+  "examples": [
+    {
+      "id": "c1-engagement-save",
+      "title": "The private engagement save (master)",
+      "kind": "engagement_save",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "25f43e80497951d170ae29ff6a4808ed97482da5712c30811e55fff6fcd0223c"
+    },
+    {
+      "id": "c1-package-external",
+      "title": "External review package from the same baseline",
+      "kind": "package_external",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "eaea077e01f925902e0066c27bddc9de433293fabcd0bea92c84de3e7fc3e8d0"
+    },
+    {
+      "id": "c1-package-internal",
+      "title": "Internal package from the orientation baseline",
+      "kind": "package_internal",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "028a33aa0ab40fbfc6e8984fafe97d7afb409785d6abfebe4054d3b5a8d1c70b"
+    },
+    {
+      "id": "c1-practice-save",
+      "title": "A practice save (learning progress)",
+      "kind": "practice_save",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "1766e5f48ae45aab0ffe8ca94f8e2b1186c6223801f6e8e10d01dd1eb39eb036"
+    },
+    {
+      "id": "c1-raw-v1",
+      "title": "A raw v1 Blueprint",
+      "kind": "raw_v1",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "013b22d49f46a1b64c6bf2ec6bc8b176902e40042acdd75a270b0f514263fa71"
+    },
+    {
+      "id": "c1-verification-envelope",
+      "title": "A verification envelope exported from that raw v1 Blueprint",
+      "kind": "verification_envelope",
+      "outcomeIds": [
+        "C1"
+      ],
+      "sha256": "649523fe65750ad30f16bfe280fe1ab50465aedd134812659f0c84c6a0e2a9d2"
+    },
+    {
+      "id": "optional-netsuite-card",
+      "title": "NetSuite connector capability card (for the connector exercise)",
+      "kind": "capability_card",
+      "outcomeIds": [
+        "optional-connectors"
+      ],
+      "sha256": "a54f4b7855f9607041b4c3eadd59a204564270226068246a87ff72489bd65b7e"
+    }
+  ],
+  "glossary": [
+    {
+      "id": "engagement",
+      "term": "Engagement",
+      "definition": "The private master document for one piece of customer work, saved and reopened by staff. Everything else is derived from it or imported into it.",
+      "sourceIds": [
+        "engagement-document"
+      ]
+    },
+    {
+      "id": "baseline",
+      "term": "Baseline",
+      "definition": "An immutable frozen copy of the covered engagement content at one moment, with its own digest. Later edits make it stale; they never change it.",
+      "sourceIds": [
+        "acceptance-state"
+      ]
+    },
+    {
+      "id": "audience-projection",
+      "term": "Audience projection",
+      "definition": "What one audience may read from one baseline: internal_full or external_review. Packages are rendered from it.",
+      "sourceIds": [
+        "package-projection"
+      ]
+    },
+    {
+      "id": "package",
+      "term": "Package",
+      "definition": "The readable discovery, scope and technical handoff documents, an HTML index and a manifest generated for one baseline and audience. A package is not the engagement and cannot be reopened as it.",
+      "sourceIds": [
+        "package-projection"
+      ]
+    },
+    {
+      "id": "readiness-stage",
+      "term": "Readiness stage",
+      "definition": "A derived status such as business review ready or technical handoff ready. Stages describe preparation for review or handoff; none grants runtime authority.",
+      "sourceIds": [
+        "readiness-stages"
+      ]
+    },
+    {
+      "id": "recorded-acceptance",
+      "term": "Recorded acceptance",
+      "definition": "An operator-asserted record that a named role accepted a baseline for an audience, possibly with conditions. It is not authenticated by the application and authorizes nothing to run.",
+      "sourceIds": [
+        "acceptance-state"
+      ]
+    },
+    {
+      "id": "runtime-authorization",
+      "term": "Runtime authorization",
+      "definition": "Permission for anything to connect or run. It is decided outside Blueprint; readiness, acceptance and passing synthetic tests never grant it.",
+      "sourceIds": [
+        "readiness-stages"
+      ]
+    },
+    {
+      "id": "contradiction",
+      "term": "Contradiction",
+      "definition": "A discovery record naming a question and two or more conflicting responses. It is resolved by a reasoned decision; the responses themselves stay unchanged.",
+      "sourceIds": [
+        "engagement-authoring"
+      ]
+    },
+    {
+      "id": "supersession",
+      "term": "Decision supersession",
+      "definition": "Replacing a decision with a newer one while keeping the old decision in history. Links that relied on the old decision must be moved deliberately.",
+      "sourceIds": [
+        "engagement-authoring"
+      ]
+    },
+    {
+      "id": "typed-link",
+      "term": "Typed link",
+      "definition": "A link of a named kind between allowed record types, such as satisfied_by or tested_by. Coverage is proved by typed links, not by free text.",
+      "sourceIds": [
+        "engagement-references"
+      ]
+    },
+    {
+      "id": "critical-unknown",
+      "term": "Critical unknown",
+      "definition": "An owned unknown that blocks a named stage until resolved. Technical unknowns resolve only by a decision.",
+      "sourceIds": [
+        "readiness-stages"
+      ]
+    },
+    {
+      "id": "golden-case",
+      "term": "Golden case",
+      "definition": "A synthetic input with the output or error text a mapping must produce. In the lessons, a fixed canon for each input decides correctness.",
+      "sourceIds": [
+        "transformation-kernel"
+      ]
+    },
+    {
+      "id": "technical-contract",
+      "term": "Technical contract",
+      "definition": "The statement of systems, paths, objects, ownership and mappings built from current technical records, never synthesized, with its own digest.",
+      "sourceIds": [
+        "technical-contract"
+      ]
+    },
+    {
+      "id": "raw-v1",
+      "term": "Raw v1 Blueprint",
+      "definition": "The older technical contract file format. It enters an engagement only through the import exercise, where the original is preserved with its findings.",
+      "sourceIds": [
+        "v1-import"
+      ]
+    },
+    {
+      "id": "verification-envelope",
+      "term": "Verification envelope",
+      "definition": "A blueprint.export.json file: verification evidence exported for a raw v1 Blueprint. The engagement parser refuses it; it is never imported as an engagement or a raw v1 original.",
+      "sourceIds": [
+        "persistence-compare"
+      ]
+    },
+    {
+      "id": "import-disposition",
+      "term": "Import-finding disposition",
+      "definition": "A recorded statement about the historical findings of an imported original. It never repairs the current contract.",
+      "sourceIds": [
+        "v1-import"
+      ]
+    },
+    {
+      "id": "evidence-label",
+      "term": "Evidence label",
+      "definition": "How a statement is known: reported, assumed, inferred, synthetic test or recorded external observation. Reviewing a document is reported evidence, not a live test.",
+      "sourceIds": [
+        "engagement-document"
+      ]
+    },
+    {
+      "id": "save-comparison",
+      "term": "Save comparison",
+      "definition": "Comparing two saves of one engagement by revision and content: older, newer, conflict or identical. It never replaces work by itself.",
+      "sourceIds": [
+        "persistence-compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "references": [
+    {
+      "id": "engagement-document",
+      "title": "The engagement document",
+      "repoPath": "src/blueprint/engagement/document.ts",
+      "symbol": "EngagementDocumentSchema",
+      "provenanceId": "engagement-document",
+      "text": "An engagement is one strict JSON document (format squire-engagement, schema version 1): context, discovery, scope, delivery, technical, evidence, decisions, typed links, proposed capability intentions, history (baselines and acceptances) and attachments (raw v1 import originals). It is the private master that staff save and reopen. Packages, raw v1 Blueprint files and practice saves are different files with their own formats."
+    },
+    {
+      "id": "package-projection",
+      "title": "Audience projections of a baseline",
+      "repoPath": "src/blueprint/engagement/packages/projection.ts",
+      "symbol": "projectBaseline",
+      "provenanceId": "package-projection",
+      "text": "A package is built from one frozen baseline for one audience. The internal_full projection carries the whole covered content; external_review carries only active shareable records, addressed by their external aliases, plus a gap summary. The audience digest covers the projected content and projection versions; it excludes generation time, checksums and readiness display. Private interview notes and internal commercial notes are never part of the external projection."
+    },
+    {
+      "id": "persistence-compare",
+      "title": "Comparing two engagement saves",
+      "repoPath": "src/blueprint/engagement/persistence.ts",
+      "symbol": "compareEngagements",
+      "provenanceId": "persistence-compare",
+      "text": "Two saves of the same engagement are compared by content digest and revision number. The verdict is identical, older, newer, conflict (same revision, different content) or different_engagement, with the names of the differing sections. The comparison itself changes nothing: replacing current work is always a separate, deliberate choice. The same module's engagement parser refuses raw v1 Blueprint files, blueprint.export.json verification envelopes and tutorial progress files as engagements."
+    },
+    {
+      "id": "engagement-authoring",
+      "title": "Authoring operations",
+      "repoPath": "src/blueprint/engagement/authoring.ts",
+      "symbol": "applyEdit",
+      "provenanceId": "engagement-authoring",
+      "text": "Every change is one strict edit at an expected revision: context, profile, delivery and technical fields, records, links, promotion of a response, contradiction resolution, decision supersession, capability intentions, condition disposition, acceptance revocation and import-finding disposition. Resolution and supersession require a rationale and responsible role; retirement requires a reason; deletion is refused while live references remain. A rejected edit leaves the document unchanged."
+    },
+    {
+      "id": "readiness-stages",
+      "title": "Readiness stages",
+      "repoPath": "src/blueprint/engagement/readiness.ts",
+      "symbol": "deriveReadiness",
+      "provenanceId": "readiness-stages",
+      "text": "Readiness is derived, never stored: draft preservable, business review ready, scope acceptance recorded, technical handoff ready, and platform preparation (unavailable). Business review ready means ready to review, not accepted. Technical handoff ready needs complete systems, objects, keys and ownership, selected mappings with current passing synthetic tests, current contract validation and technical unknowns resolved by decisions; a business_only profile is never integration-ready. No stage grants runtime authority."
+    },
+    {
+      "id": "question-bank",
+      "title": "The question bank",
+      "repoPath": "src/blueprint/schema/questionnaire.ts",
+      "symbol": "QUESTIONNAIRE",
+      "provenanceId": "question-bank",
+      "text": "The question bank is a fixed list of discovery questions, each addressed by a bank path such as ownership or systems. Adding a bank question keeps its path as the question ID and its wording unchanged. A custom question uses its own ID. Loading the bank never changes existing questions or responses."
+    },
+    {
+      "id": "engagement-references",
+      "title": "Typed links",
+      "repoPath": "src/blueprint/engagement/references.ts",
+      "symbol": "LINK_RULES",
+      "provenanceId": "engagement-references",
+      "text": "Links are typed and only allowed between named record types: satisfied_by (requirement to deliverable), delivers (inclusion to deliverable), decided_by (to a decision), tested_by (requirement or acceptance criterion to mapping), evidenced_by (to evidence), derived_from (requirement or decision to response), blocks and accepts. A link to a missing record or between the wrong types is refused at commit."
+    },
+    {
+      "id": "engagement-records",
+      "title": "Record types",
+      "repoPath": "src/blueprint/engagement/records.ts",
+      "symbol": "RECORD_REGISTRY",
+      "provenanceId": "engagement-records",
+      "text": "Every record type has its own section and collection: discovery (questions, responses, contradictions, follow-ups), scope (requirements, outcomes, inclusions, exclusions, options, assumptions, constraints, dependencies, risks, unknowns), delivery (deliverables, milestones, acceptance criteria, change requests), technical (systems, transports, objects, ownership, mappings, rules, security requirements) and root evidence, decisions and capabilities."
+    },
+    {
+      "id": "technical-contract",
+      "title": "The technical contract",
+      "repoPath": "src/blueprint/engagement/contract.ts",
+      "symbol": "projectTechnicalContract",
+      "provenanceId": "technical-contract",
+      "text": "The technical contract is stated from the current technical records: systems, integration paths, objects with keys, ownership, mappings with golden cases, risks and literal v1 lists. It is never synthesized: a missing reference or key makes it unstatable. Semantic findings report duplicate IDs, unresolved references, repeated ownership entities and repeated golden-case names; acknowledging an old import finding never clears a current one."
+    },
+    {
+      "id": "mapping-contract",
+      "title": "Field mapping contract",
+      "repoPath": "src/domain/mapping/MappingContract.ts",
+      "symbol": "validateMappingSet",
+      "provenanceId": "mapping-contract",
+      "text": "Field mappings are strict and all-or-nothing: any contract issue yields no executable mapping list. Executable types: direct, lookup, calculation, concatenation. Declared-only types: concatenate, split, expression, conditional. Aggregate operators: join, sum, count, min, max, first_non_null. Directions: asc, desc. Equivalent target paths a.b and a[b] collide; a[\"b.c\"] and a.b.c are distinct slots. __proto__, constructor and prototype path segments refuse. Aggregate join requires a nonempty separator and other operators reject one. select_one requires a nonempty orderBy and a tieBreak. Cardinality metadata is schema-checked, not resolved by Blueprint golden mapping tests."
+    },
+    {
+      "id": "transformation-kernel",
+      "title": "The transformation kernel",
+      "repoPath": "src/domain/mapping/TransformationKernel.ts",
+      "symbol": "TransformationKernel",
+      "provenanceId": "transformation-kernel",
+      "text": "The real kernel uses a source defaultValue for absent direct/lookup inputs; a lookup table miss instead uses transformationConfig.defaultValue, then its required setting. Required outputs cannot be absent or empty. Calculation requires a source and executable expression and does not use that source fallback. Concatenation reads configured fields, skipping null, undefined and empty values, without a source/default shortcut; a required empty result rejects. Unknown calculation identifiers, unresolved lookup tables and declared-only spellings refuse. Golden cases compare full literal output or error text; synthetic results do not prove live vendor compatibility."
+    },
+    {
+      "id": "v1-import",
+      "title": "Raw v1 import",
+      "repoPath": "src/blueprint/engagement/interchange/v1Import.ts",
+      "symbol": "importRawV1",
+      "provenanceId": "v1-import",
+      "text": "A schema-valid raw v1 Blueprint is imported into a new engagement and kept as an immutable original attachment with its content hash and semantic findings. The findings are reported, never repaired. Mappings arrive not selected for delivery. Current repairs happen in the engagement records; the historical findings still need a recorded disposition."
+    },
+    {
+      "id": "v1-projection",
+      "title": "Projecting to v1 and round trips",
+      "repoPath": "src/blueprint/engagement/interchange/v1Projection.ts",
+      "symbol": "roundTripCheck",
+      "provenanceId": "v1-projection",
+      "text": "The v1 projection builds a raw v1 Blueprint from the current contract plus explicit metadata, policies, test plan and proposal inputs. It never synthesizes metadata or a tolerance: when they are absent it refuses and names every missing path. A round-trip check compares a successful projection with an imported original and lists the differing paths. In the import lesson, Produce five legacy exports runs this lossless projection and exportBlueprint on the server's current document only: blueprint.export.json, proposal.md, backlog.md, control-matrix.md and test-plan.md. Inspect all five previews as text. Downloads use opaque names. Server-held inspection credit and downloads are bound to the current revision and covered digest; after any covered edit regenerate and inspect again. Export does not approve execution, provide attestations or grant permission. The five revised engagement package artifacts remain a separate flow."
+    },
+    {
+      "id": "acceptance-state",
+      "title": "Recorded acceptance",
+      "repoPath": "src/blueprint/engagement/baselines.ts",
+      "symbol": "acceptanceState",
+      "provenanceId": "acceptance-state",
+      "text": "An acceptance is an operator-asserted record against one baseline and one audience, labelled as not authenticated by this application. It may carry conditions, which are dispositioned separately; a later unconditional acceptance can supersede it, and any acceptance can be revoked with a reason. Acceptance is current only for an unrevoked, unconditional record whose audience digest still matches and whose baseline still equals the draft."
+    },
+    {
+      "id": "package-artifacts",
+      "title": "Package export types",
+      "repoPath": "src/blueprint/engagement/packages/generate.ts",
+      "symbol": "PACKAGE_ARTIFACTS",
+      "provenanceId": "package-artifacts",
+      "text": "The package generator produces discovery.md, scope-proposal.md, technical-handoff.md, index.html and package-manifest.json as distinct artifacts."
+    },
+    {
+      "id": "ai-field-mapping-service",
+      "title": "AI field mapping service (reference only)",
+      "repoPath": "src/services/ai/AIFieldMappingService.ts",
+      "symbol": "AIFieldMappingService",
+      "provenanceId": "ai-field-mapping-service",
+      "text": "The independent AI field mapping service is reference only here. The exercise runs two canned suggestions against synthetic golden cases; no AI service is called. A confidence score is not evidence that a mapping produces the required output."
+    },
+    {
+      "id": "netsuite-proof-card",
+      "title": "NetSuite proof card (reference only)",
+      "repoPath": "docs/review/proof-cards/netsuite-connector.md",
+      "symbol": "NetSuiteConnector",
+      "provenanceId": "netsuite-proof-card",
+      "text": "Historical proof-card scope: CRUD and SuiteQL requests to the NetSuite SuiteTalk REST API, signed with OAuth 1.0a HMAC-SHA256; rung 2 contract fixtures and simulation, no live evidence on record. The bundled capability card separates these source claims from synthetic teaching judgments for prepare, bind, review, stage and activate. It grants no connection or execution authority."
+    },
+    {
+      "id": "connector-registry",
+      "title": "Connector registry (reference only)",
+      "repoPath": "src/connectors/connectorRegistry.ts",
+      "symbol": "CONNECTOR_REGISTRY",
+      "provenanceId": "connector-registry",
+      "text": "The independent connector registry is reference only. A capability intention records a proposal; removing it never removes business requirements. Binding, staging or activating a connector requires authorization outside Blueprint. This practice runtime never imports the connector registry."
+    },
+    {
+      "id": "reconciliation-types",
+      "title": "Reconciliation records (reference only)",
+      "repoPath": "src/services/reconciliationCenter/ReconciliationCenterTypes.ts",
+      "symbol": "NewReconciliationException",
+      "provenanceId": "reconciliation-types",
+      "text": "The independent reconciliation service has exception records with source and target IDs, severity, amount delta and suggested action. This simulation compares synthetic amounts in minor units, asks discovery when tolerance is unknown and proposes human review when a target is missing. It changes no records."
+    },
+    {
+      "id": "lineage-types",
+      "title": "Lineage events (reference only)",
+      "repoPath": "src/services/lineage/LineageTypes.ts",
+      "symbol": "LineageEventInput",
+      "provenanceId": "lineage-types",
+      "text": "The independent lineage contracts describe source_read, transform, governance_decision and target_write events. The exercise uses only a canned lineage description; no event is recorded and no target write is authorized."
+    },
+    {
+      "id": "workflow-central",
+      "title": "Workflow Central (reference only)",
+      "repoPath": "src/services/WorkflowCentralService.ts",
+      "symbol": "WorkflowCentralService",
+      "provenanceId": "workflow-central",
+      "text": "The independent Workflow Central service is reference only. Synthetic sequences distinguish a pending correction, reviewer approval and a status refresh. Recording an approval never executes a correction and a refresh creates no task or session."
+    },
+    {
+      "id": "legacy-freshness",
+      "title": "Legacy v1 consumer freshness boundary",
+      "repoPath": "src/blueprint/freshness.ts",
+      "symbol": "assertFresh",
+      "provenanceId": "legacy-freshness",
+      "text": "assertFresh selects docs/blueprints/** JSON paths without backslashes, dot/empty segments or control characters, and uses current injected review/content evidence rather than a stored executable claim. Missing, removed or renamed-out files return blueprint_not_in_pull. Producer fixture-only no-Blueprint success is not an envelope. Open pulls use their recorded base.sha registry; merged consumption checks canonical-branch current content and registry. A changed review state makes an old envelope stale; unavailable evidence fails closed. No live authorization follows from a simulation."
+    },
+    {
+      "id": "legacy-review-api",
+      "title": "Legacy synthetic review API boundary",
+      "repoPath": "src/blueprint/githubReviews.ts",
+      "symbol": "deriveAttestations",
+      "provenanceId": "legacy-review-api",
+      "text": "Eligible attestations exclude the pull author, unrequested roles and reviews of old heads. Two reviews by one principal are not two distinct approvers. A later withdrawal changes review state, and a stale recorded envelope cannot authorize execution. The maintainer simulation retains 17 historical events using bundled synthetic fixtures and an injected in-memory ReviewsApi. The trusted verifier remains reference only; no browser credential or live approval is produced."
+    },
+    {
+      "id": "legacy-blueprint-schema",
+      "title": "Legacy raw Blueprint schema (reference)",
+      "repoPath": "src/blueprint/schema/blueprintSpec.ts",
+      "symbol": "BlueprintSpecSchema",
+      "provenanceId": "legacy-blueprint-schema",
+      "text": "Raw legacy schemaVersion is numeric 1. Goals declare a measurable flag and success criteria; outcomes declare a unit, verification method and attribution rule, not observed causality. System evidence rungs are integer labels 1 through 6, not new proof or execution permission. Exception types: missing_in_target, missing_in_source, duplicate_key, amount_mismatch, sku_mismatch, customer_mismatch, tax_mismatch, currency_mismatch, fulfillment_mismatch, refund_mismatch, downstream_failure, ownership_conflict. Severities: low, medium, high. Dispositions: propose_create, propose_correction, escalate, ignore_with_reason."
+    },
+    {
+      "id": "legacy-blueprint-cli",
+      "title": "Local legacy CLI return codes (reference only)",
+      "repoPath": "src/cli/blueprint.ts",
+      "symbol": "main",
+      "provenanceId": "legacy-blueprint-cli",
+      "text": "Local validate returns 0 for structurally valid content, 1 for invalid content and 2 for usage errors. A wrong golden expectation can remain structurally valid with exit 0 while executable is false. These return codes do not grant execution authority. The networked trusted verifier requires GITHUB_TOKEN, GITHUB_REPOSITORY, --pull and a full --head SHA; never enter credentials in this lesson or run it from the browser."
+    },
+    {
+      "id": "legacy-blueprint-export",
+      "title": "Legacy v1 declaration projections (reference)",
+      "repoPath": "src/blueprint/export/exportBlueprint.ts",
+      "symbol": "exportBlueprint",
+      "provenanceId": "legacy-blueprint-export",
+      "text": "The raw JSON envelope retains explicit v1 goals, measurable flags, outcome units/verification/attribution, policies, planning and proposal declarations. Readable artifacts project supported details, not proof that an outcome occurred. Declared SOW section names are not guaranteed arbitrary proposal headings. Serialization does not derive trusted attestations or authorize a write; callers supply validation/evidence. The synthetic practice route grants no execution permission."
+    }
+  ]
+}

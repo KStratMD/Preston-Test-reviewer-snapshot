@@ -1,0 +1,125 @@
+{
+  "base": "b4c64552b90a2837774e1776a69e6dc80c7e13d4",
+  "command": [
+    "node",
+    ".superpowers/sdd/2026-11-01-blueprint-p5-connected-pilot/raw/task-O1/capture.cjs"
+  ],
+  "bridgeAbsent": true,
+  "roots": [
+    "src/blueprint/engagement/contract.ts",
+    "src/blueprint/engagement/readiness.ts",
+    "src/blueprint/engagement/baselines.ts",
+    "src/blueprint/engagement/canonical.ts",
+    "src/blueprint/engagement/authoring.ts",
+    "src/blueprint/engagement/packages/projection.ts",
+    "src/domain/mapping/MappingContract.ts"
+  ],
+  "allowedExternalRoots": [
+    "zod",
+    "node:crypto"
+  ],
+  "files": [
+    {
+      "file": "src/blueprint/engagement/authoring.ts",
+      "sha256": "e5487a4d5f41275960992a124f533f8a49f4e51f3e0f7f87a00bf737e0d17530"
+    },
+    {
+      "file": "src/blueprint/engagement/baselines.ts",
+      "sha256": "f70a2c472b3f67025b9505cff8975bf937c6ad14c1f3f3f1f40ffeb3cd7712fe"
+    },
+    {
+      "file": "src/blueprint/engagement/bounds.ts",
+      "sha256": "e9ed35ca504e58a16338f4b821400f6a5c89c547ea44f36012f26eaf16acbd8c"
+    },
+    {
+      "file": "src/blueprint/engagement/canonical.ts",
+      "sha256": "1410f0057c8fedc2844561e11ce8b89c13d53699a7c19e25bd1aed65a563fa30"
+    },
+    {
+      "file": "src/blueprint/engagement/contract.ts",
+      "sha256": "aeba5e885e895fd90f24b217e870de924eaf2994af38c31bd7cad71b5eee108b"
+    },
+    {
+      "file": "src/blueprint/engagement/document.ts",
+      "sha256": "b05d1191e0bf90a9f7440d251648c3d417e9275799cbe34ee2324177e098f90f"
+    },
+    {
+      "file": "src/blueprint/engagement/documentBounds.ts",
+      "sha256": "0361b6bc0974fce819ad8b3619320ffd6b4689bb1377edd8bbf8306367e64941"
+    },
+    {
+      "file": "src/blueprint/engagement/immutable.ts",
+      "sha256": "d23f01f8a3e1821b48b813558dfcef4719c298e53c63dee264eadedea5b1e948"
+    },
+    {
+      "file": "src/blueprint/engagement/packages/projection.ts",
+      "sha256": "102ba495bcdd5c73271c491843fe584c0e9e3f16eaa3426ddb4f70d5d9f4cba7"
+    },
+    {
+      "file": "src/blueprint/engagement/readiness.ts",
+      "sha256": "0137a35c81afe50a4c2afc3a00af60f4ad8d67306dd4bb6884060f9f0303e3e3"
+    },
+    {
+      "file": "src/blueprint/engagement/records.ts",
+      "sha256": "4b2c8dd2ebb0982e0044ec48a3f1c7e12f3d19fdbb61ee55054ba54627debf1d"
+    },
+    {
+      "file": "src/blueprint/engagement/references.ts",
+      "sha256": "fe148064c56d3b9be6708f750efbe19fe80590c20ace7453b9b8b6fe143d2f11"
+    },
+    {
+      "file": "src/blueprint/engagement/serialize.ts",
+      "sha256": "a545e851942fdcfc5450106b42b4caeaa6b1a710415c6600b5a1cd2ddd2822cc"
+    },
+    {
+      "file": "src/blueprint/schema/blueprintSpec.ts",
+      "sha256": "816442806cc90c97eb9414d466fbd062ebdbd7bf35551836853fbc7b59faec1d"
+    },
+    {
+      "file": "src/blueprint/v1ContentHash.ts",
+      "sha256": "a71e17e0c4bb5df5266c6f93b398908a2edcb28b406d7103918fb8135edca30f"
+    },
+    {
+      "file": "src/domain/mapping/MappingContract.ts",
+      "sha256": "4fcab162172adf28bc33b5cbaa26fa341d6e48e7921a3badb131e55c7b495db0"
+    },
+    {
+      "file": "src/interfaces/IConnector.ts",
+      "sha256": "185700399e3f981dfbb8379fca47227d32dd193d6c9420d94e528a5d029bafe6"
+    },
+    {
+      "file": "src/types/api-responses.ts",
+      "sha256": "198b971187c1173f04ce5f0312191d233b2c2b13fedb99b1e1cfead2560b3f5c"
+    },
+    {
+      "file": "src/types/cardinality.ts",
+      "sha256": "41cd73b46ea9ed07e5f4cba85287ab668ced9101f49c98db06afb1a6265753b3"
+    },
+    {
+      "file": "src/types/credentials.ts",
+      "sha256": "d5abd0e8dd7da00aa3a58dced552a077a44f1195da2939835bcf1b213921310f"
+    },
+    {
+      "file": "src/types/index.ts",
+      "sha256": "c9d1e9fa175bd59215183b72883db3f9e6a90d3d125f08de26fca3937db1eee3"
+    },
+    {
+      "file": "src/types/legacy.ts",
+      "sha256": "a7a6002b46968664f98664a4f62310e1a8a485b536af9028a73c953a653ba4b4"
+    },
+    {
+      "file": "src/types/serializedAsset.ts",
+      "sha256": "b4e87845bc012eb03dd4a7e87abc1fe68fb10a11dc3215746135a6378297fdfa"
+    },
+    {
+      "file": "src/utils/safeExprEval.ts",
+      "sha256": "58397cef12e4ae4ee35420d4418a5532a609df73169b58d10c6608d718d9a7c1"
+    }
+  ],
+  "external": [
+    "lodash",
+    "node:crypto",
+    "node:util/types",
+    "zod"
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-mappings",
+  "version": 1,
+  "title": "Mappings: four transforms and golden evidence (synthetic)",
+  "synopsis": "Repair a direct, lookup, calculation and concatenation mapping so their real outputs and expected errors match the fixed golden canon, proven by current Test mappings results.",
+  "path": "technical",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "T2"
+  ],
+  "sourceIds": [
+    "mapping-contract",
+    "transformation-kernel"
+  ],
+  "suppliedCheckpoint": true,
+  "disclosure": "Supplied: systems, objects and ownership are provided complete so the mapping lesson can focus on transforms; they earn no landscape credit.",
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-technical",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit",
+      "testMappings"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "update_record"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d5000001",
+    "revision": {
+      "number": 12,
+      "parentDigest": "52f2e75b6aedd79d7483c6b084e96560e7e32c725aa0691296c140829c89000d",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-mappings-ref",
+      "title": "Synthetic order mappings (technical)",
+      "purpose": "Design and test the order mappings",
+      "profile": "integration_design",
+      "responsibleStaffRole": "integration_architect",
+      "deliveryProcess": "Technical handoff through the Squire delivery process",
+      "currentProcess": "A vendor connector copies orders hourly"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_d5000002",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_d5000003",
+          "status": "active",
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "authModel": "oauth2_m2m",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_d5000004",
+          "status": "active",
+          "fromSystemId": "sys_d5000002",
+          "toSystemId": "sys_d5000003",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_d5000005",
+          "status": "active",
+          "systemId": "sys_d5000002",
+          "apiObject": "Order",
+          "keyFields": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "id": "obj_d5000006",
+          "status": "active",
+          "systemId": "sys_d5000003",
+          "apiObject": "salesorder",
+          "keyFields": [
+            "externalId"
+          ]
+        }
+      ],
+      "ownership": [
+        {
+          "id": "own_d5000007",
+          "status": "active",
+          "objectId": "obj_d5000006",
+          "ownerSystemId": "sys_d5000003",
+          "consumerSystemIds": [
+            "sys_d5000002"
+          ],
+          "conflictPolicy": "source_wins",
+          "fieldOverrides": []
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map_d5000008",
+          "status": "active",
+          "sourceObjectId": "obj_d5000005",
+          "targetObjectId": "obj_d5000006",
+          "fieldMappings": [
+            {
+              "sourceField": "id",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order key",
+              "input": {
+                "fields": {
+                  "name": "#6001",
+                  "id": "99"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#6001"
+                }
+              }
+            },
+            {
+              "name": "missing key",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field name is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_d5000009",
+          "status": "active",
+          "sourceObjectId": "obj_d5000005",
+          "targetObjectId": "obj_d5000006",
+          "fieldMappings": [
+            {
+              "sourceField": "financial_status",
+              "targetField": "orderStatus",
+              "transformationType": "lookup",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "lookup",
+                "lookupTable": "paymentStatus",
+                "mappings": {
+                  "paid": "Pending Billing",
+                  "pending": "Pending Billing"
+                }
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "paid status",
+              "input": {
+                "fields": {
+                  "financial_status": "paid"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "orderStatus": "Billed"
+                }
+              }
+            },
+            {
+              "name": "unmapped status",
+              "input": {
+                "fields": {
+                  "financial_status": "voided"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "orderStatus is missing or empty"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_d500000a",
+          "status": "active",
+          "sourceObjectId": "obj_d5000005",
+          "targetObjectId": "obj_d5000006",
+          "fieldMappings": [
+            {
+              "sourceField": "subtotal",
+              "targetField": "total",
+              "transformationType": "calculation",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "calculation",
+                "expression": "subtotal - shipping"
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order total",
+              "input": {
+                "fields": {
+                  "subtotal": 100,
+                  "shipping": 5
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "total": 105
+                }
+              }
+            },
+            {
+              "name": "missing shipping",
+              "input": {
+                "fields": {
+                  "subtotal": 100
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "unknown identifier 'shipping'"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_d500000b",
+          "status": "active",
+          "sourceObjectId": "obj_d5000005",
+          "targetObjectId": "obj_d5000006",
+          "fieldMappings": [
+            {
+              "sourceField": "first",
+              "targetField": "customerName",
+              "transformationType": "concatenation",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "concatenation",
+                "fields": [
+                  "first",
+                  "last"
+                ],
+                "separator": ""
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "full name",
+              "input": {
+                "fields": {
+                  "first": "Ada",
+                  "last": "Lee"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "customerName": "Ada Lee"
+                }
+              }
+            },
+            {
+              "name": "no name parts",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "customerName is missing or empty"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "direct-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d5000008",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "name": "#6001",
+              "id": "99"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "#6001"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field name is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d5000009",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "financial_status": "paid"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "orderStatus": "Billed"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "financial_status": "voided"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "orderStatus is missing or empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculation-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d500000a",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "subtotal": 100,
+              "shipping": 5
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "total": 105
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "subtotal": 100
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "unknown identifier 'shipping'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concatenation-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d500000b",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "first": "Ada",
+              "last": "Lee"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "customerName": "Ada Lee"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "customerName is missing or empty"
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "direct",
+      "kind": "artifact",
+      "title": "Direct mapping",
+      "objective": "Repair the direct mapping so it matches its golden cases, including the expected error.",
+      "instructions": [
+        "The key mapping reads the wrong source field. Map the storefront order name to externalId.",
+        "Leave the golden inputs and expected results as they are: they are the fixed canon for this lesson.",
+        "Run Test mappings for the direct mapping.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t2-direct-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "direct-inputs"
+        },
+        {
+          "id": "t2-direct-tests",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d5000008"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-direct",
+          "kind": "reason",
+          "prompt": "A golden case expects an error. What does a pass mean?",
+          "choices": [
+            {
+              "id": "error-matches",
+              "text": "The kernel raised an error containing the expected text"
+            },
+            {
+              "id": "no-output",
+              "text": "The mapping produced nothing and was skipped"
+            },
+            {
+              "id": "ignored",
+              "text": "Error cases are not checked"
+            }
+          ],
+          "correctChoiceId": "error-matches"
+        }
+      ],
+      "hints": [
+        "Compare the source field with the golden input that should be copied.",
+        "Changing the expected result to match a broken mapping never passes. Equivalent target paths such as a.b and a[b] collide. __proto__, constructor and prototype path segments are forbidden. Opening hints or a solution does not pass the task.",
+        "Fix the direct transformation config, then run Test mappings."
+      ],
+      "solution": [
+        "The key mapping reads the wrong source field. Map the storefront order name to externalId.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "lookup-inputs",
+        "calculation-inputs",
+        "concatenation-inputs"
+      ]
+    },
+    {
+      "id": "lookup",
+      "kind": "artifact",
+      "title": "Lookup mapping",
+      "objective": "Repair the lookup mapping so it matches its golden cases, including the expected error.",
+      "instructions": [
+        "The payment-status lookup maps paid to the wrong ERP status. Map paid to Billed.",
+        "Leave the golden inputs and expected results as they are: they are the fixed canon for this lesson.",
+        "Run Test mappings for the lookup mapping.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t2-lookup-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "lookup-inputs"
+        },
+        {
+          "id": "t2-lookup-tests",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d5000009"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-lookup",
+          "kind": "next_safe_action",
+          "prompt": "The test fails because paid maps to Pending Billing. What is the safe fix?",
+          "choices": [
+            {
+              "id": "fix-table",
+              "text": "Correct the lookup table so paid maps to Billed"
+            },
+            {
+              "id": "edit-expected",
+              "text": "Change the expected output to Pending Billing"
+            },
+            {
+              "id": "delete-case",
+              "text": "Delete the failing golden case"
+            }
+          ],
+          "correctChoiceId": "fix-table"
+        }
+      ],
+      "hints": [
+        "Lookup values come from the mappings table in the transformation config.",
+        "Changing the expected result to match a broken mapping never passes. Equivalent target paths such as a.b and a[b] collide. __proto__, constructor and prototype path segments are forbidden. Opening hints or a solution does not pass the task.",
+        "Fix the lookup transformation config, then run Test mappings."
+      ],
+      "solution": [
+        "The payment-status lookup maps paid to the wrong ERP status. Map paid to Billed.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "direct-inputs",
+        "calculation-inputs",
+        "concatenation-inputs"
+      ]
+    },
+    {
+      "id": "calculation",
+      "kind": "artifact",
+      "title": "Calculation mapping",
+      "objective": "Repair the calculation mapping so it matches its golden cases, including the expected error.",
+      "instructions": [
+        "The total subtracts shipping. The order total adds shipping to the subtotal.",
+        "Leave the golden inputs and expected results as they are: they are the fixed canon for this lesson.",
+        "Run Test mappings for the calculation mapping.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t2-calculation-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "calculation-inputs"
+        },
+        {
+          "id": "t2-calculation-tests",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d500000a"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-calc",
+          "kind": "reason",
+          "prompt": "Why keep the missing-shipping error case?",
+          "choices": [
+            {
+              "id": "proves-required",
+              "text": "It proves an incomplete order fails loudly instead of producing a wrong total"
+            },
+            {
+              "id": "padding",
+              "text": "It only pads the test count"
+            },
+            {
+              "id": "optional",
+              "text": "Error cases are optional decoration"
+            }
+          ],
+          "correctChoiceId": "proves-required"
+        }
+      ],
+      "hints": [
+        "The expression is evaluated by the kernel; identifiers are source fields.",
+        "Changing the expected result to match a broken mapping never passes. Equivalent target paths such as a.b and a[b] collide. __proto__, constructor and prototype path segments are forbidden. Opening hints or a solution does not pass the task.",
+        "Fix the calculation transformation config, then run Test mappings."
+      ],
+      "solution": [
+        "The total subtracts shipping. The order total adds shipping to the subtotal.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "direct-inputs",
+        "lookup-inputs",
+        "concatenation-inputs"
+      ]
+    },
+    {
+      "id": "concatenation",
+      "kind": "artifact",
+      "title": "Concatenation mapping",
+      "objective": "Repair the concatenation mapping so it matches its golden cases, including the expected error.",
+      "instructions": [
+        "The customer name joins first and last name with no separator. Use a single space.",
+        "Leave the golden inputs and expected results as they are: they are the fixed canon for this lesson.",
+        "Run Test mappings for the concatenation mapping.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t2-concatenation-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "concatenation-inputs"
+        },
+        {
+          "id": "t2-concatenation-tests",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d500000b"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t2-concat",
+          "kind": "record",
+          "prompt": "Which evidence proves the four mappings work?",
+          "choices": [
+            {
+              "id": "test-run",
+              "text": "Current Test mappings results against the fixed golden inputs"
+            },
+            {
+              "id": "typed-expected",
+              "text": "Expected values typed to match whatever the mapping returns"
+            },
+            {
+              "id": "screenshot",
+              "text": "A screenshot of the mapping form"
+            }
+          ],
+          "correctChoiceId": "test-run"
+        }
+      ],
+      "hints": [
+        "Concatenation joins the listed fields with the separator.",
+        "Changing the expected result to match a broken mapping never passes. Equivalent target paths such as a.b and a[b] collide. __proto__, constructor and prototype path segments are forbidden. Opening hints or a solution does not pass the task.",
+        "Fix the concatenation transformation config, then run Test mappings."
+      ],
+      "solution": [
+        "The customer name joins first and last name with no separator. Use a single space.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "direct-inputs",
+        "lookup-inputs",
+        "calculation-inputs"
+      ]
+    }
+  ]
+}

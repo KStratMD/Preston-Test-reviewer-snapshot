@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="practice-token" content="__PRACTICE_TOKEN__">
+  <title>Blueprint guided practice</title>
+  <link rel="stylesheet" href="/workbench.css"><link rel="stylesheet" href="/practice.css">
+  <script defer src="/view.js"></script><script defer src="/practice-adapter.js"></script>
+  <script defer src="/practice-shell-state.js"></script><script defer src="/course.js"></script><script defer src="/practice.js"></script>
+</head>
+<body>
+  <header><h1>Guided practice</h1><p>Use synthetic information only. Your work remains local until you save a practice file.</p></header>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <p>Opened this page directly as a file? Open the exact URL printed by the practice server in your browser, including its port.</p>
+  <section><h2>Start or restore</h2>
+    <button id="start" type="button">Start discovery practice</button>
+    <button id="playground" type="button">Open ungraded playground</button>
+    <label>Practice file <input id="restore-file" type="file" accept=".json,application/json"></label><button id="restore" type="button">Restore</button>
+    <label><input id="replace-consent" type="checkbox"> Discard current practice and unsubmitted input when replacing</label>
+  </section>
+  <section aria-labelledby="course-title"><h2 id="course-title">Course and reference</h2>
+    <p id="course-status" role="status">Loading course...</p>
+    <nav id="course-paths" aria-label="Course paths"></nav><ol id="course-modules"></ol><div id="course-detail"></div>
+  </section>
+  <main id="practice" hidden>
+    <div id="practice-header">
+      <p id="practice-mode" role="status"></p>
+      <p id="session-retention-status" role="status" tabindex="-1"></p>
+      <div id="retention-actions" hidden>
+        <button id="keep-working" type="button">Keep working</button>
+        <a id="retention-save" href="#save-ack">Go to save options</a>
+        <a id="retention-restore" href="#restore-file" hidden>Go to restore</a>
+      </div>
+    </div>
+    <nav><h2>Tasks</h2><ol id="tasks"></ol><button id="reset-task" type="button">Reset task</button><button id="reset-course" type="button">Reset course</button></nav>
+    <section aria-labelledby="task-title"><h2 id="task-title" tabindex="-1"></h2><p id="objective"></p><ol id="instructions"></ol>
+      <form id="answers"><div id="questions"></div><label id="reflection-label" for="reflection">Reflection</label><textarea id="reflection" maxlength="500"></textarea><button>Save answers</button></form>
+      <button id="hint" type="button">Show hint</button><button id="reveal" type="button">Reveal solution</button><button id="check" type="button">Check task</button><button id="check-all" type="button">Check all</button>
+      <p id="assistance"></p><button id="run-mappings" type="button" hidden>Test mappings</button><pre id="mapping-results"></pre>
+      <ul id="hints"></ul><ol id="solution"></ol>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p id="result"></p>
+        <p id="assessment-currency"></p>
+        <ul id="assessment-feedback" aria-label="Assessment feedback"></ul>
+      </div>
+      <section id="projection-panel" hidden aria-labelledby="projection-title"><h3 id="projection-title">v1 projection and round trip</h3><p>Inspect the current design and its differences from the preserved original. This does not change either document.</p><button id="project-v1" type="button">Inspect v1 projection</button><pre id="projection-result" aria-live="polite"></pre></section>
+      <section id="legacy-export-panel" hidden aria-labelledby="legacy-export-title"><h3 id="legacy-export-title">Five legacy exports</h3><p>Export does not approve execution. These synthetic artifacts use only the current document and its explicit v1 declarations. Previews are text. Downloads use opaque names; identify them by the artifact label. After an edit, regenerate and inspect all five again. Previously downloaded files cannot establish current credit.</p><button id="produce-legacy-exports" type="button">Produce five legacy exports</button><p id="legacy-export-status" role="status"></p><div id="legacy-export-results"></div></section>
+      <section id="simulation-panel" hidden aria-label="Fixture-only activities"><h3>Fixture-only simulation</h3><p>No service is called and no fixture result grants execution authority. Results are not restored from practice files.</p><div id="simulation-activities"></div></section>
+      <h3>Package</h3><label>Baseline <select id="baseline"></select></label><label>Audience <select id="audience"><option value="external_review">External review</option><option value="internal_full">Internal</option></select></label><button id="package" type="button">Generate package</button><div id="package-result"></div>
+      <h3>Save</h3><p id="pending"></p><button id="discard" type="button">Discard unsubmitted workbench input</button><label><input id="save-ack" type="checkbox"> I understand the file includes submitted text</label><button id="save" type="button">Save practice file</button><button id="report" type="button">Download learning report</button>
+      <p id="save-recovery" role="status"></p>
+    </section>
+    <section aria-label="Workbench"><div id="workbench"><!-- practice:view --></div></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "optional-netsuite-card",
+  "title": "NetSuite connector capability card (for the connector exercise)",
+  "kind": "capability_card",
+  "files": [
+    {
+      "name": "netsuite-capability-card.md",
+      "mediaType": "text/markdown",
+      "text": "# NetSuite connector capability card (for this exercise)\n\nRead-only course material. It is not a connection: nothing is connected, and reading it grants nothing.\n\n## From the NetSuite proof card\n\nSource: docs/review/proof-cards/netsuite-connector.md (pinned in this course as the NetSuite connector proof card reference).\n\n- Status on the proof card: production_ready\n- Evidence level: rung 2 — contract fixtures and simulation\n- Live credential evidence on record: none: no live evidence on record; source and fixture coverage do not establish live acceptance\n- Stated scope: CRUD and SuiteQL requests to the NetSuite SuiteTalk REST API, signed with OAuth 1.0a HMAC-SHA256\n\n## Teaching judgments for this exercise (synthetic; not proof-card claims)\n\nCapabilities this exercise card lists:\n\n- `record-crud`: Create, read, update and delete records such as sales orders\n- `suiteql-query`: Read records with SuiteQL queries\n\nA need that is not one of these capabilities is not listed on this card: leave it unresolved for discovery.\n\n| Stage | What happens | Boundary |\n| --- | --- | --- |\n| prepare | Record the requirement and a capability intention in the engagement | Recorded in Blueprint as a proposal or review only |\n| bind | Supply and bind credentials to a real NetSuite account | Outside Blueprint, under separate authorization |\n| review | Review the proposed design and this card's evidence limits with the customer | Recorded in Blueprint as a proposal or review only |\n| stage | Run the connection in a NetSuite sandbox account | Outside Blueprint, under separate authorization |\n| activate | Turn the connection on for production use | Outside Blueprint, under separate authorization |\n"
+    }
+  ]
+}

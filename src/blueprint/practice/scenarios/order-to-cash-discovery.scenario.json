@@ -1,0 +1,1076 @@
+{
+  "scenarioSchemaVersion": 1,
+  "id": "order-to-cash-discovery",
+  "version": 1,
+  "curriculumVersion": 1,
+  "graderVersion": 1,
+  "title": "Order-to-cash discovery (synthetic)",
+  "synopsis": "A fictional retailer's paid orders sometimes never reach the ERP. Record the purpose, conflicting ownership answers, a reasoned decision, provenance links, the commercial disposition and an external review package.",
+  "path": "discovery",
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "questionBank",
+      "baseline",
+      "packages"
+    ],
+    "capabilityIntentions": true
+  },
+  "allowedEdits": [
+    "set_context",
+    "set_delivery_fields",
+    "set_interview_notes",
+    "add_record",
+    "update_record",
+    "retire_record",
+    "delete_record",
+    "add_link",
+    "remove_link",
+    "mark_shareable",
+    "promote_response",
+    "resolve_contradiction",
+    "set_capability_intention",
+    "remove_capability_intention"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-C1",
+    "PRIVATE-MARGIN-SENTINEL-C1",
+    "synthetic-customer-ref-c1"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_c0000001",
+    "revision": {
+      "number": 26,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T09:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-customer-ref-c1",
+      "title": "Synthetic order-to-cash discovery (practice)",
+      "purpose": "",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Discovery → scope review → technical handoff through the existing Squire proposal process",
+      "currentProcess": ""
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_c0000002",
+          "status": "active",
+          "questionId": "ownership",
+          "text": "Which system owns the customer record, and who consumes it?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_c0000003",
+          "status": "active",
+          "questionId": "q_c0000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "sourceRef": "interview-finance-1",
+          "text": "The ERP owns the customer record; finance edits it.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_c0000004",
+          "status": "active",
+          "questionId": "q_c0000002",
+          "respondentRole": "ecommerce_manager",
+          "respondentRef": "R-ECOM-1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "sourceRef": "interview-ecommerce-1",
+          "text": "The storefront owns the customer record; the ERP copies it.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "contra_c0000005",
+          "status": "active",
+          "questionId": "q_c0000002",
+          "responseIds": [
+            "resp_c0000003",
+            "resp_c0000004"
+          ],
+          "state": "open"
+        }
+      ],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-C1"
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_c0000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000a",
+          "statement": "Paid storefront orders create ERP sales orders carrying the storefront order key",
+          "kind": "integration",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_c0000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000b",
+          "statement": "No paid order is missing from the ERP at period close"
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_c0000008",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000c",
+          "statement": "Order to sales-order integration design",
+          "disposition": {
+            "kind": "linked"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_c0000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000d",
+          "statement": "Returns and exchanges handling"
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_c000000a",
+          "status": "active",
+          "statement": "Amount tolerance for the order tie-out is unresolved",
+          "critical": true,
+          "ownerRole": "finance_lead",
+          "resolutionCondition": "Finance confirms a minor-unit tolerance",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_c000000b",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000e",
+          "title": "Order-to-sales-order integration design",
+          "responsibleRole": "integration_architect"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_c000000c",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-c1000000000f",
+          "statement": "Paid-order totals tie out between storefront and ERP",
+          "deliverableId": "del_c000000b",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-C1"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_c000000d",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth"
+        },
+        {
+          "id": "sys_c000000e",
+          "status": "active",
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "authModel": "oauth2_m2m"
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_c000000f",
+          "status": "active",
+          "fromSystemId": "sys_c000000d",
+          "toSystemId": "sys_c000000e",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_c0000010",
+          "status": "active",
+          "systemId": "sys_c000000d",
+          "apiObject": "Order",
+          "keyFields": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "id": "obj_c0000011",
+          "status": "active",
+          "systemId": "sys_c000000e",
+          "apiObject": "salesorder",
+          "keyFields": []
+        }
+      ],
+      "ownership": [
+        {
+          "id": "own_c0000012",
+          "status": "active",
+          "objectId": "obj_c0000011",
+          "ownerSystemId": "sys_c000000e",
+          "consumerSystemIds": [
+            "sys_c000000d"
+          ],
+          "conflictPolicy": "source_wins",
+          "fieldOverrides": []
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map_c0000013",
+          "status": "active",
+          "sourceObjectId": "obj_c0000010",
+          "targetObjectId": "obj_c0000011",
+          "fieldMappings": [
+            {
+              "sourceField": "financial_status",
+              "targetField": "orderStatus",
+              "transformationType": "lookup",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "lookup",
+                "lookupTable": "paymentStatus",
+                "mappings": {
+                  "paid": "Billed",
+                  "pending": "Pending Billing"
+                }
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "paid order status",
+              "input": {
+                "fields": {
+                  "financial_status": "paid"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "orderStatus": "Billed"
+                }
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_c0000014",
+          "status": "active",
+          "sourceObjectId": "obj_c0000010",
+          "targetObjectId": "obj_c0000011",
+          "fieldMappings": [
+            {
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order key copied",
+              "input": {
+                "fields": {
+                  "name": "#1001"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#1001"
+                }
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_c0000015",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_c0000006"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_c000000b"
+        }
+      },
+      {
+        "id": "link_c0000016",
+        "kind": "tested_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_c0000006"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_c0000013"
+        }
+      },
+      {
+        "id": "link_c0000017",
+        "kind": "delivers",
+        "from": {
+          "type": "inclusion",
+          "id": "inc_c0000008"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_c000000b"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "profile-integration",
+      "kind": "profile",
+      "profile": "integration_design"
+    },
+    {
+      "id": "active-question",
+      "kind": "active",
+      "record": {
+        "type": "question",
+        "id": "q_c0000002"
+      }
+    },
+    {
+      "id": "active-response-finance",
+      "kind": "active",
+      "record": {
+        "type": "response",
+        "id": "resp_c0000003"
+      }
+    },
+    {
+      "id": "active-response-ecommerce",
+      "kind": "active",
+      "record": {
+        "type": "response",
+        "id": "resp_c0000004"
+      }
+    },
+    {
+      "id": "active-requirement",
+      "kind": "active",
+      "record": {
+        "type": "requirement",
+        "id": "req_c0000006"
+      }
+    },
+    {
+      "id": "active-outcome",
+      "kind": "active",
+      "record": {
+        "type": "outcome",
+        "id": "out_c0000007"
+      }
+    },
+    {
+      "id": "active-exclusion",
+      "kind": "active",
+      "record": {
+        "type": "exclusion",
+        "id": "exc_c0000009"
+      }
+    },
+    {
+      "id": "active-deliverable",
+      "kind": "active",
+      "record": {
+        "type": "deliverable",
+        "id": "del_c000000b"
+      }
+    },
+    {
+      "id": "unknown-tolerance-obligation",
+      "kind": "unknown_obligation",
+      "unknownId": "unk_c000000a",
+      "blocks": [
+        "technical_handoff"
+      ]
+    },
+    {
+      "id": "mapping-difficult-delivery",
+      "kind": "mapping_delivery",
+      "mappingId": "map_c0000013"
+    },
+    {
+      "id": "mapping-easy-delivery",
+      "kind": "mapping_delivery",
+      "mappingId": "map_c0000014"
+    },
+    {
+      "id": "criterion-tolerance-required",
+      "kind": "tolerance_required",
+      "criterionId": "ac_c000000c"
+    },
+    {
+      "id": "inclusion-linked",
+      "kind": "inclusion_disposition",
+      "inclusionId": "inc_c0000008",
+      "disposition": "linked"
+    },
+    {
+      "id": "required-design-links",
+      "kind": "required_links",
+      "links": [
+        {
+          "kind": "satisfied_by",
+          "from": {
+            "type": "requirement",
+            "id": "req_c0000006"
+          },
+          "to": {
+            "type": "deliverable",
+            "id": "del_c000000b"
+          }
+        },
+        {
+          "kind": "tested_by",
+          "from": {
+            "type": "requirement",
+            "id": "req_c0000006"
+          },
+          "to": {
+            "type": "mapping",
+            "id": "map_c0000013"
+          }
+        },
+        {
+          "kind": "delivers",
+          "from": {
+            "type": "inclusion",
+            "id": "inc_c0000008"
+          },
+          "to": {
+            "type": "deliverable",
+            "id": "del_c000000b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "golden-difficult",
+      "kind": "golden_canon",
+      "mappingId": "map_c0000013",
+      "case": {
+        "name": "paid order status",
+        "input": {
+          "fields": {
+            "financial_status": "paid"
+          },
+          "metadata": {}
+        },
+        "expected": {
+          "fields": {
+            "orderStatus": "Billed"
+          }
+        }
+      }
+    },
+    {
+      "id": "golden-easy",
+      "kind": "golden_canon",
+      "mappingId": "map_c0000014",
+      "case": {
+        "name": "order key copied",
+        "input": {
+          "fields": {
+            "name": "#1001"
+          },
+          "metadata": {}
+        },
+        "expected": {
+          "fields": {
+            "externalId": "#1001"
+          }
+        }
+      }
+    },
+    {
+      "id": "immutable-response-finance",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_c0000003"
+      },
+      "fields": [
+        "questionId",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "text",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "immutable-response-ecommerce",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_c0000004"
+      },
+      "fields": [
+        "questionId",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "text",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "immutable-question",
+      "kind": "immutable_record",
+      "record": {
+        "type": "question",
+        "id": "q_c0000002"
+      },
+      "fields": [
+        "questionId",
+        "text"
+      ]
+    },
+    {
+      "id": "immutable-mapping-difficult",
+      "kind": "immutable_record",
+      "record": {
+        "type": "mapping",
+        "id": "map_c0000013"
+      },
+      "fields": [
+        "sourceObjectId",
+        "targetObjectId",
+        "fieldMappings"
+      ]
+    },
+    {
+      "id": "immutable-mapping-easy",
+      "kind": "immutable_record",
+      "record": {
+        "type": "mapping",
+        "id": "map_c0000014"
+      },
+      "fields": [
+        "sourceObjectId",
+        "targetObjectId",
+        "fieldMappings"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "record-purpose",
+      "title": "Record the engagement purpose",
+      "objective": "State why the engagement exists and how the work happens today.",
+      "instructions": [
+        "Open Engagement.",
+        "Enter a purpose and a description of the current process, then choose Save engagement details.",
+        "Answer the question, then choose Check this task."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "purpose-recorded",
+          "kind": "field_nonempty",
+          "path": "context.purpose"
+        },
+        {
+          "id": "current-process-recorded",
+          "kind": "field_nonempty",
+          "path": "context.currentProcess"
+        }
+      ],
+      "questions": [
+        {
+          "id": "purpose-effect",
+          "kind": "reason",
+          "prompt": "What does recording the purpose change?",
+          "choices": [
+            {
+              "id": "clears-finding",
+              "text": "It clears the purpose_missing readiness finding; the draft is still only ready for review, not approved."
+            },
+            {
+              "id": "customer-approved",
+              "text": "It records that the customer approved the engagement."
+            },
+            {
+              "id": "authorizes-work",
+              "text": "It authorizes delivery work to begin."
+            }
+          ],
+          "correctChoiceId": "clears-finding"
+        }
+      ],
+      "hints": [
+        "Purpose and Current process are fields in the Engagement form.",
+        "Both fields must contain text; submit the form so the change reaches the draft.",
+        "A cleared finding is not a customer approval."
+      ],
+      "solution": [
+        "Engagement: Purpose explains why the work exists; Current process explains how orders reach the ERP today; then Save engagement details.",
+        "Question: it clears a readiness finding; it is not approval or authorization."
+      ],
+      "reflectionPrompt": "Optional, ungraded: what would you still need to confirm with the customer?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "capture-third-response",
+      "title": "Capture a third, attributed response",
+      "objective": "Record another stakeholder answer without overwriting the earlier ones.",
+      "instructions": [
+        "Open Discovery, Responses.",
+        "Add a response to the ownership question with respondent, recorded-by role, time, a source reference and the answer.",
+        "Answer the questions, then check the task."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "ownership-responses-three",
+          "kind": "records_min",
+          "type": "response",
+          "min": 3,
+          "filter": [
+            {
+              "field": "questionId",
+              "equals": "q_c0000002"
+            }
+          ]
+        },
+        {
+          "id": "new-response-sourced",
+          "kind": "records_min",
+          "type": "response",
+          "min": 1,
+          "filter": [
+            {
+              "field": "questionId",
+              "equals": "q_c0000002"
+            }
+          ],
+          "nonEmpty": [
+            "sourceRef"
+          ],
+          "excludeIds": [
+            "resp_c0000003",
+            "resp_c0000004"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "unanswered-meaning",
+          "kind": "reason",
+          "prompt": "A stakeholder has not answered the ownership question yet. How should that be treated?",
+          "choices": [
+            {
+              "id": "still-unknown",
+              "text": "As still unknown: unanswered is not a no."
+            },
+            {
+              "id": "treat-as-no",
+              "text": "As a no."
+            },
+            {
+              "id": "drop-question",
+              "text": "Remove the question."
+            }
+          ],
+          "correctChoiceId": "still-unknown"
+        },
+        {
+          "id": "competing-evidence",
+          "kind": "next_safe_action",
+          "prompt": "The new answer agrees with finance and disagrees with e-commerce. What happens to the earlier responses?",
+          "choices": [
+            {
+              "id": "keep-all",
+              "text": "Keep every response with its source; resolve the conflict with a decision."
+            },
+            {
+              "id": "overwrite-older",
+              "text": "Overwrite the older response with the new answer."
+            },
+            {
+              "id": "delete-wrong",
+              "text": "Delete the response that now looks wrong."
+            }
+          ],
+          "correctChoiceId": "keep-all"
+        }
+      ],
+      "hints": [
+        "Use the Add response form in Discovery and choose the ownership question.",
+        "The source reference field must name where the answer came from.",
+        "Do not edit the two original responses."
+      ],
+      "solution": [
+        "Discovery, Responses, add: question ownership, respondent role and reference, recorded by, recorded at, source reference, text, evidence label.",
+        "Questions: unanswered is still unknown; keep all competing responses."
+      ],
+      "reflectionPrompt": "Optional, ungraded: which role's answer carries the most evidence, and why?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "resolve-ownership",
+      "title": "Resolve the ownership contradiction",
+      "objective": "Select a value through a reasoned decision while keeping the competing evidence.",
+      "instructions": [
+        "Open Discovery, Resolve a contradiction.",
+        "Record the decision, its rationale and the responsible role.",
+        "Answer the question, then check the task."
+      ],
+      "prerequisites": [
+        "capture-third-response"
+      ],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "ownership-contradiction-resolved",
+          "kind": "contradiction_resolved",
+          "contradictionId": "contra_c0000005"
+        }
+      ],
+      "questions": [
+        {
+          "id": "losing-response",
+          "kind": "next_safe_action",
+          "prompt": "After deciding the ERP owns the customer record, what happens to the storefront response?",
+          "choices": [
+            {
+              "id": "keep-history",
+              "text": "Keep it; the decision records why another value was selected."
+            },
+            {
+              "id": "delete-it",
+              "text": "Delete it."
+            },
+            {
+              "id": "retire-it",
+              "text": "Retire it so it no longer counts."
+            }
+          ],
+          "correctChoiceId": "keep-history"
+        }
+      ],
+      "hints": [
+        "The Resolve a contradiction form lists open contradictions.",
+        "A decision needs a statement, a rationale and a responsible role.",
+        "Never delete or retire the original responses."
+      ],
+      "solution": [
+        "Discovery, Resolve a contradiction: decision that the ERP owns the customer record, a rationale citing the finance and IT answers, and a responsible role; then Record decision.",
+        "Question: keep the losing response as history."
+      ],
+      "reflectionPrompt": "Optional, ungraded: what would make you supersede this decision later?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "promote-and-link",
+      "title": "Promote a response and link it to a deliverable",
+      "objective": "Turn an answer into a requirement with provenance and coverage links.",
+      "instructions": [
+        "Open Discovery, Promote a response, and promote an original ownership response to a requirement.",
+        "Open Readiness, Links, and add satisfied_by from the new requirement to the integration design deliverable.",
+        "Answer the question, then check the task."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "requirement-promoted-and-linked",
+          "kind": "promoted_requirement",
+          "fromResponseIds": [
+            "resp_c0000003",
+            "resp_c0000004"
+          ],
+          "deliverableId": "del_c000000b"
+        }
+      ],
+      "questions": [
+        {
+          "id": "provenance-links",
+          "kind": "reason",
+          "prompt": "Why link the promoted requirement to its response and deliverable instead of explaining coverage in prose?",
+          "choices": [
+            {
+              "id": "typed-links",
+              "text": "Typed links are checkable provenance and coverage; a prose justification is not."
+            },
+            {
+              "id": "prose-same",
+              "text": "A coverage justification sentence is equivalent."
+            },
+            {
+              "id": "links-decorative",
+              "text": "Links are decorative and never checked."
+            }
+          ],
+          "correctChoiceId": "typed-links"
+        }
+      ],
+      "hints": [
+        "Promotion creates the requirement and its derived_from link for you.",
+        "Coverage needs a separate satisfied_by link to the deliverable.",
+        "Promote one of the two original ownership responses."
+      ],
+      "solution": [
+        "Discovery, Promote a response: choose the finance response as a proposed requirement with a statement; then Promote.",
+        "Readiness, Links: the new requirement, satisfied_by, the integration design deliverable; then Add link."
+      ],
+      "reflectionPrompt": "Optional, ungraded: which acceptance criterion would demonstrate this requirement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "commercial-disposition",
+      "title": "Disposition commercial inputs",
+      "objective": "Record that the price is deferred rather than inventing one, and reach business-review readiness.",
+      "instructions": [
+        "Open Delivery and set the commercial disposition to deferred (or provided with a real price), then Save delivery fields.",
+        "Confirm Readiness shows business review ready.",
+        "Answer the question, then check the task."
+      ],
+      "prerequisites": [
+        "record-purpose",
+        "resolve-ownership"
+      ],
+      "section": "section-delivery",
+      "criteria": [
+        {
+          "id": "commercial-inputs-dispositioned",
+          "kind": "field_equals",
+          "path": "delivery.commercialInputs.disposition",
+          "anyOf": [
+            "deferred",
+            "provided"
+          ]
+        },
+        {
+          "id": "business-review-ready",
+          "kind": "readiness_stage",
+          "stage": "business_review_ready"
+        }
+      ],
+      "questions": [
+        {
+          "id": "unknown-price",
+          "kind": "reason",
+          "prompt": "The customer has not given a price. What is the safe entry?",
+          "choices": [
+            {
+              "id": "defer-price",
+              "text": "Mark commercial inputs deferred and leave the price empty."
+            },
+            {
+              "id": "estimate-price",
+              "text": "Enter an estimated price so the proposal looks complete."
+            },
+            {
+              "id": "zero-price",
+              "text": "Enter 0 as the price."
+            }
+          ],
+          "correctChoiceId": "defer-price"
+        }
+      ],
+      "hints": [
+        "The disposition select is in the Delivery form.",
+        "Business review also needs the purpose and a resolved contradiction.",
+        "Ready for review is not accepted."
+      ],
+      "solution": [
+        "Delivery: commercial disposition deferred, price empty; then Save delivery fields.",
+        "Readiness: business review ready is met."
+      ],
+      "reflectionPrompt": "Optional, ungraded: who in the proposal process supplies the price later?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "baseline-and-export",
+      "title": "Freeze a baseline and export the external review package",
+      "objective": "Create a review baseline, generate the external training package for it and inspect what is shared.",
+      "instructions": [
+        "Open Readiness and choose Create review baseline.",
+        "Open Packages, select the latest baseline and the external review projection, then Generate package and download the files.",
+        "Answer the questions, then check the task."
+      ],
+      "prerequisites": [
+        "commercial-disposition"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "latest-baseline-current",
+          "kind": "baseline_current"
+        },
+        {
+          "id": "external-package-generated",
+          "kind": "package_generated",
+          "audience": "external_review"
+        },
+        {
+          "id": "external-package-excludes-private",
+          "kind": "external_package_excludes"
+        }
+      ],
+      "questions": [
+        {
+          "id": "training-notice",
+          "kind": "record",
+          "prompt": "Where does the fixed training notice appear in the package?",
+          "choices": [
+            {
+              "id": "readable-artifacts",
+              "text": "In the four readable artifacts, before their checksums are computed."
+            },
+            {
+              "id": "manifest-only",
+              "text": "Only in package-manifest.json."
+            },
+            {
+              "id": "appended-after",
+              "text": "Appended to every file after generation."
+            }
+          ],
+          "correctChoiceId": "readable-artifacts"
+        },
+        {
+          "id": "audience-digest",
+          "kind": "reason",
+          "prompt": "What does the audience digest cover?",
+          "choices": [
+            {
+              "id": "projected-model",
+              "text": "The projected shared model, not the training note or generation time."
+            },
+            {
+              "id": "download-bytes",
+              "text": "The exact bytes you downloaded."
+            },
+            {
+              "id": "customer-approval",
+              "text": "Customer approval of the package."
+            }
+          ],
+          "correctChoiceId": "projected-model"
+        }
+      ],
+      "hints": [
+        "Any edit after the baseline makes it stale; create the baseline last.",
+        "Generate the package for the latest baseline with the external review projection.",
+        "Interview notes and internal commercial notes never appear in the external package."
+      ],
+      "solution": [
+        "Readiness: Create review baseline.",
+        "Packages: latest baseline, External review package, Generate package, Download all five files.",
+        "Questions: readable artifacts; projected model."
+      ],
+      "reflectionPrompt": "Optional, ungraded: what would you check before sending this package to a customer?",
+      "relaxAnchors": []
+    }
+  ]
+}

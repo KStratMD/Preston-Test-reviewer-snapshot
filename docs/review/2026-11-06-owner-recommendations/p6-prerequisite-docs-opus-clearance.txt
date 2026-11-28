@@ -1,0 +1,55 @@
+# P6 prerequisite proposals: final check
+
+**Spec Compliance: APPROVE** · **Quality: APPROVE**
+
+I only read the two files. I ran no commands, made no edits, used no network and launched no agents. I didn't run a git diff, so I can't prove nothing else changed. Instead, I re-checked every finding from the previous review (C1–C7, Q1–Q6) against the current text, and each one still holds.
+
+## Requested fixes
+
+| ID | Status | Where |
+| --- | --- | --- |
+| D1 Missing spaces | **Fixed.** It now reads "November 2", "Blocker 5", "November 5" and "period of 2,191 days". "November 6" is gone along with D3. | draft:68, 82, 95 |
+| D2 Worker/addon/WASI denial | **Fixed.** The draft now says these rely on the Node permission model alone, and the OS boundary only bounds impact. It calls this an **OPEN decision**, not an approved exception to the rule that flags alone are insufficient. That fits with "never as the only claim" (draft:84) and the inventory rule (draft:14). | draft:86 |
+| D3 Retrieval date (optional) | **Dropped.** Only the version 24.22.2, cached November 5, remains, which `CONTINUE.txt:36` supports. | draft:82 |
+| D4 Inventory wording (optional) | **Fixed.** The table row now says "custody fork (SQLite versus file envelope) OPEN", which matches draft:50. | draft:12 |
+
+## No unrelated changes found
+
+- **Hold handling** is still warn-only, and refusing a hold is still not recommended (draft:21, 97).
+- **R1 recovery** still has the amendments, the distinct recipient, no-self-issue, the audit-before-issuance rule and the OPEN authority question (draft:25).
+- **The bridge signature** is unchanged (draft:66).
+- **The P2 refusals** still stand. Blocker 5 still requires re-review of the adapter wrapper, and K11 is still OPEN (draft:68).
+- **The defaults and the "history unavailable" wording** are unchanged (draft:34).
+- **The reserve wording** is unchanged, and rollover is still OPEN (draft:44, 46).
+- **The custody wording, the `better-sqlite3` notes and the P3 package exclusion** are unchanged (draft:50, 58).
+- **"Non-identifying"** still comes with no promise of unlinkability (draft:76).
+- **The platform scope** is still not taken from P3-Q2 (draft:86).
+- **Network and WASI** are still handled at the OS level and covered by negative controls (draft:82, 88).
+
+The draft authorizes no code and no synthetic exemption, and it gives no legal conclusion. It follows the owner's instruction: no existing policy, documentation only.
+
+## Optional polish, not blocking
+
+- The flags are still not in backticks: `--permission` (draft:82) and `--allow-worker`, `--allow-addons` and `--allow-wasi` (draft:86).
+- At draft:86 the text puts quotation marks around "flags alone are insufficient", but draft:14 actually says "not sufficient evidence". Either quote it exactly or remove the quotation marks.
+
+## Gate status
+
+None of this changes the gate table from the previous review. These remain **OPEN** or **PROPOSED**:
+
+- the K7 global gate
+- recovery authority
+- numeric values
+- custody
+- K11
+- runtime denial on Linux and Windows
+- every counsel question
+
+These items have only been reviewed at design level, not decided:
+
+- the existing defaults
+- the bridge signature
+
+Approving this packet means the documentation is honest and good enough. It does not clear any implementation gate, approve any mechanism or number, or authorize P6 code, synthetic or otherwise.
+
+There are no remaining required changes.

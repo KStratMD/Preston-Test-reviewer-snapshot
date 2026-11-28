@@ -1,0 +1,723 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-handoff",
+  "version": 1,
+  "title": "Technical declarations and handoff (synthetic)",
+  "synopsis": "Record declared rules, security, exceptions, architecture and operating notes, resolve the attributed tolerance, then prove technical readiness with fresh checks and packages at one baseline while the v1 projection refuses to invent metadata.",
+  "path": "technical",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "T3",
+    "T5"
+  ],
+  "sourceIds": [
+    "technical-contract",
+    "readiness-stages",
+    "v1-projection",
+    "package-projection"
+  ],
+  "suppliedCheckpoint": true,
+  "disclosure": "Supplied: discovery, scope, landscape and two passing mappings are provided so the lesson can focus on declarations and handoff evidence; they earn no discovery or mapping credit.",
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-technical",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "testMappings",
+      "baseline",
+      "packages",
+      "v1Projection"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "add_link",
+    "remove_link",
+    "promote_response",
+    "set_technical_fields"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-D6"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d6000001",
+    "revision": {
+      "number": 27,
+      "parentDigest": "13e5c68fd4b6a09420e1262f23875ad531acd7daf80b5ec5b67a0a02e2a4aeb1",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-handoff-ref",
+      "title": "Synthetic order handoff (technical)",
+      "purpose": "Hand off the paid order integration design",
+      "profile": "integration_design",
+      "responsibleStaffRole": "integration_architect",
+      "deliveryProcess": "Technical handoff through the Squire delivery process",
+      "currentProcess": "A vendor connector copies orders hourly"
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_d6000002",
+          "status": "active",
+          "questionId": "custom-tolerance",
+          "text": "What amount difference is acceptable in the order tie-out?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_d6000003",
+          "status": "active",
+          "questionId": "q_d6000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-D6",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-d6",
+          "text": "Totals must match exactly: zero minor units.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": "Internal notes (never shared): PRIVATE-INTERVIEW-SENTINEL-D6"
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d6000004",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000000",
+          "statement": "Paid orders create ERP sales orders with the storefront key and billed status",
+          "kind": "integration",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_d6000005",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000001",
+          "statement": "No paid order is missing at close"
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_d6000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000002",
+          "statement": "Order to sales-order integration design",
+          "disposition": {
+            "kind": "linked"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_d6000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000003",
+          "statement": "Returns and exchanges"
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_d6000008",
+          "status": "active",
+          "statement": "Amount tolerance for the order tie-out",
+          "critical": true,
+          "ownerRole": "finance_lead",
+          "resolutionCondition": "Finance states the tolerance",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d6000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000004",
+          "title": "Order integration design",
+          "responsibleRole": "integration_architect"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_d600000a",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d60000000005",
+          "statement": "Paid-order totals tie out between storefront and ERP",
+          "deliverableId": "del_d6000009",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "deferred"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_d600000b",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_d600000c",
+          "status": "active",
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "authModel": "oauth2_m2m",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_d600000d",
+          "status": "active",
+          "fromSystemId": "sys_d600000b",
+          "toSystemId": "sys_d600000c",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_d600000e",
+          "status": "active",
+          "systemId": "sys_d600000b",
+          "apiObject": "Order",
+          "keyFields": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "id": "obj_d600000f",
+          "status": "active",
+          "systemId": "sys_d600000c",
+          "apiObject": "salesorder",
+          "keyFields": [
+            "externalId"
+          ]
+        }
+      ],
+      "ownership": [
+        {
+          "id": "own_d6000010",
+          "status": "active",
+          "objectId": "obj_d600000f",
+          "ownerSystemId": "sys_d600000c",
+          "consumerSystemIds": [
+            "sys_d600000b"
+          ],
+          "conflictPolicy": "source_wins",
+          "fieldOverrides": []
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map_d6000011",
+          "status": "active",
+          "sourceObjectId": "obj_d600000e",
+          "targetObjectId": "obj_d600000f",
+          "fieldMappings": [
+            {
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order key",
+              "input": {
+                "fields": {
+                  "name": "#7001"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#7001"
+                }
+              }
+            },
+            {
+              "name": "missing key",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field name is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_d6000012",
+          "status": "active",
+          "sourceObjectId": "obj_d600000e",
+          "targetObjectId": "obj_d600000f",
+          "fieldMappings": [
+            {
+              "sourceField": "financial_status",
+              "targetField": "orderStatus",
+              "transformationType": "lookup",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "lookup",
+                "lookupTable": "paymentStatus",
+                "mappings": {
+                  "paid": "Billed",
+                  "pending": "Pending Billing"
+                }
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "paid status",
+              "input": {
+                "fields": {
+                  "financial_status": "paid"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "orderStatus": "Billed"
+                }
+              }
+            },
+            {
+              "name": "unmapped status",
+              "input": {
+                "fields": {
+                  "financial_status": "voided"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "orderStatus is missing or empty"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule_d6000013",
+          "status": "active",
+          "description": ""
+        }
+      ],
+      "securityRequirements": [
+        {
+          "id": "sec_d6000014",
+          "status": "active",
+          "statement": ""
+        }
+      ],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_d6000015",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d6000004"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d6000009"
+        }
+      },
+      {
+        "id": "link_d6000016",
+        "kind": "tested_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d6000004"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_d6000011"
+        }
+      },
+      {
+        "id": "link_d6000017",
+        "kind": "delivers",
+        "from": {
+          "type": "inclusion",
+          "id": "inc_d6000006"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d6000009"
+        }
+      },
+      {
+        "id": "link_d6000018",
+        "kind": "tested_by",
+        "from": {
+          "type": "acceptance_criterion",
+          "id": "ac_d600000a"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_d6000012"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "key-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d6000011",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "name": "#7001"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "#7001"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field name is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d6000012",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "financial_status": "paid"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "orderStatus": "Billed"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "financial_status": "voided"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "orderStatus is missing or empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-tolerance-answer",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d6000003"
+      },
+      "fields": [
+        "text",
+        "respondentRole",
+        "recordedAt",
+        "sourceRef"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "declarations",
+      "kind": "artifact",
+      "title": "Declared requirements",
+      "objective": "Record the non-executed rule, security requirement, exceptions, architecture and operating and implementation notes.",
+      "instructions": [
+        "Complete the draft rule: cancelled orders never create sales orders. It is declared, not executed.",
+        "Complete the draft security requirement: card data never leaves the payment provider.",
+        "Write the architecture summary and diagram text, operating notes and implementation notes.",
+        "In the v1 JSON field add a proposal and an escalation exception, for example {\"id\":\"x1\",\"type\":\"missing_in_target\",\"description\":\"Paid order missing from ERP\",\"severity\":\"high\",\"disposition\":\"propose_create\"}; leave v1 metadata absent on purpose.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t3-fields",
+          "kind": "technical_fields_complete",
+          "args": {
+            "fields": [
+              "architecture.summary",
+              "architecture.diagramText",
+              "operatingNotes",
+              "implementationNotes",
+              "v1.exceptions",
+              "v1.proposal_and_escalation"
+            ]
+          }
+        },
+        {
+          "id": "t3-records",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "rule",
+                  "id": "rule_d6000013"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "security_requirement",
+                  "id": "sec_d6000014"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t3-executable",
+          "kind": "reason",
+          "prompt": "Does Test mappings enforce the cancelled-order rule?",
+          "choices": [
+            {
+              "id": "declared",
+              "text": "No: rules are declarations; only field mappings execute"
+            },
+            {
+              "id": "enforced",
+              "text": "Yes: every rule is executed with the mappings"
+            }
+          ],
+          "correctChoiceId": "declared"
+        }
+      ],
+      "hints": [
+        "Two draft records and five technical fields. Rules are declarations: golden cases execute canonical field mappings with an empty rules array. A described exception disposition is not a write callback.",
+        "Exceptions are typed JSON; include a proposal and an escalation. Invalid JSON is refused and kept for correction.",
+        "Leave metadata out: filling it would hide the projection refusal the next task checks."
+      ],
+      "solution": [
+        "Describe the rule and security requirement.",
+        "Fill architecture summary, diagram text, operating and implementation notes, a proposal exception and an escalation exception."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "key-inputs",
+        "status-inputs",
+        "keep-tolerance-answer"
+      ]
+    },
+    {
+      "id": "technical-handoff",
+      "kind": "artifact",
+      "title": "Technical handoff evidence",
+      "objective": "Resolve the tolerance from the finance answer, rerun checks, freeze a baseline, generate both packages and confirm the v1 projection refuses missing metadata.",
+      "instructions": [
+        "Promote the finance tolerance answer to a decision, resolve the tolerance unknown with it and enter the stated tolerance, 0 minor units, on the criterion. Do not invent a different commitment.",
+        "Run Test mappings for both mappings, then create a baseline.",
+        "Generate the internal and external packages from that baseline.",
+        "Run the v1 projection: it must refuse because metadata is absent, never fill it in. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "declarations"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "t5-ready",
+          "kind": "technical_ready",
+          "args": {}
+        },
+        {
+          "id": "t5-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        },
+        {
+          "id": "t5-refusal",
+          "kind": "projection_state",
+          "args": {
+            "state": "refused_missing_metadata"
+          }
+        },
+        {
+          "id": "t5-baseline",
+          "kind": "baseline_current"
+        },
+        {
+          "id": "t5-tolerance",
+          "kind": "tolerance_resolved",
+          "args": {
+            "criterionId": "ac_d600000a",
+            "unknownId": "unk_d6000008",
+            "sourceResponseId": "resp_d6000003",
+            "acceptedValues": [
+              "0 minor units",
+              "0 minor unit"
+            ]
+          }
+        },
+        {
+          "id": "t5-key-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "key-inputs"
+        },
+        {
+          "id": "t5-status-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "status-inputs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "t5-authority",
+          "kind": "reason",
+          "prompt": "Technical handoff is ready. What does that authorize?",
+          "choices": [
+            {
+              "id": "nothing-runtime",
+              "text": "Nothing at runtime: it is design evidence, separate from scope acceptance and connector activation"
+            },
+            {
+              "id": "deploy",
+              "text": "Deployment of the integration"
+            },
+            {
+              "id": "credentials",
+              "text": "Requesting production credentials"
+            }
+          ],
+          "correctChoiceId": "nothing-runtime"
+        }
+      ],
+      "hints": [
+        "Readiness names each remaining technical finding. Never delete a real blocker for a green badge; practice findings are synthetic.",
+        "A tolerance unknown resolves only through a decision.",
+        "Tests, then baseline, then packages: any edit after the baseline makes it stale. A green badge is not evidence; checks and packages must describe the current document."
+      ],
+      "solution": [
+        "Promote the tolerance answer to a decision; set it as the unknown resolution; set the criterion tolerance value.",
+        "Run Test mappings, create a baseline, generate both packages, run the v1 projection and confirm the metadata refusal."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

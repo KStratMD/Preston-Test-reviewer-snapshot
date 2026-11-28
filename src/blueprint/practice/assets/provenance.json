@@ -1,0 +1,312 @@
+{
+  "entries": [
+    {
+      "id": "engagement-document",
+      "repoPath": "src/blueprint/engagement/document.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "e5eb840d834c1ec964cb9889c13acee07f7136b04e60087a132c9d988f544f0c",
+      "snapshotSha256": "c43ad573186966e2665575811ed0c5ffa5332a8f1e7c23525c21f7014b3c9a8d"
+    },
+    {
+      "id": "package-projection",
+      "repoPath": "src/blueprint/engagement/packages/projection.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "4a33495f9abef884679db0d8d1564484c55c647ad45d5b5d53ceee6156c70d51",
+      "snapshotSha256": "4632a817e24e8675ef3b0929f90165d65977a273fc7310e7496df807425c32df"
+    },
+    {
+      "id": "persistence-compare",
+      "repoPath": "src/blueprint/engagement/persistence.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "756d2f20f5f7ebd83150008f67d6580f04400d1c2bc85d0fdc0ca94246a133c9",
+      "snapshotSha256": "e3cb9ef70d48d7bfe9d13621ba1b624a0d5a2f66fb734d2b99fef2c64804546a"
+    },
+    {
+      "id": "engagement-authoring",
+      "repoPath": "src/blueprint/engagement/authoring.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "3efdfd1691d9fcb67e9b1b4354fb2096344776cbaff01d1e7fa1f935b80fee0e",
+      "snapshotSha256": "f3a0236e26fd4e9b1308368d66903f960e1f495dd31bf70bd7e939b86956d697"
+    },
+    {
+      "id": "readiness-stages",
+      "repoPath": "src/blueprint/engagement/readiness.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "c1c09dd8261ed5b783ac747bf3ef07ce1677cedd7c553446a73e2e53e208d591",
+      "snapshotSha256": "2fc7c30f0302e5e3ad4ecf1e6d44a367055aa94658e59ca4161d0e42b4405424"
+    },
+    {
+      "id": "question-bank",
+      "repoPath": "src/blueprint/schema/questionnaire.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "fc3bda05f23339689761450954285bd227fd10ebbcb8792937c6475cff22c2d3",
+      "snapshotSha256": "e3200c6b0865b8128e5caf90df59bb0274ab1b63e54af60da87a6d6e211b949e"
+    },
+    {
+      "id": "engagement-references",
+      "repoPath": "src/blueprint/engagement/references.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "fe148064c56d3b9be6708f750efbe19fe80590c20ace7453b9b8b6fe143d2f11",
+      "snapshotSha256": "894cfc96a0db4715feb2af82ea84ea66533f5ead5013245c0b7b33825c02b788"
+    },
+    {
+      "id": "engagement-records",
+      "repoPath": "src/blueprint/engagement/records.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "b68285f629568c3e92d689cbb00398026d945d177cc7906f4028ac4789d5672f",
+      "snapshotSha256": "4cf43500e393055363798e21f564a005155a08cafdb4b320f342e359a1eb7982"
+    },
+    {
+      "id": "technical-contract",
+      "repoPath": "src/blueprint/engagement/contract.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "2096ab3a02719d54cad27a1304d27faf47556ae94441838b1a3fb543a7a6c49b",
+      "snapshotSha256": "1f5b50011ed15cad410bd69694c00dbc10a349cb8a8db90bf0b9f8e414347bc8"
+    },
+    {
+      "id": "mapping-contract",
+      "repoPath": "src/domain/mapping/MappingContract.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "35e3409be3ffada69e003f688ecf429067e5e6aec8afd726513471237036b569",
+      "snapshotSha256": "247cf214628b6f9077e76d4ee92494a711f4434419eb90f7faeb51a5f6ceca85"
+    },
+    {
+      "id": "transformation-kernel",
+      "repoPath": "src/domain/mapping/TransformationKernel.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "55c5bbff775a1bb8abd499213d3d5955c6ab11ecc1a9013cb7e85f015df03f7a",
+      "snapshotSha256": "e4480479bdd650b62ec6c7818d14d5a4a8548b8cb8aa4aa94c18d54ac0b68292"
+    },
+    {
+      "id": "v1-import",
+      "repoPath": "src/blueprint/engagement/interchange/v1Import.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "a5e5182cc23fbd6df429b7634c0c4b675515ff2342a6800a602ce939dd95ac6b",
+      "snapshotSha256": "7f7ce240def29763f7e758b1baf5528471b3dae8dcdbaea7f2fc6193e2fa6160"
+    },
+    {
+      "id": "v1-projection",
+      "repoPath": "src/blueprint/engagement/interchange/v1Projection.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "1fbcb7abb168d8a4d670046ad05e55713499f9732b3b824c1a95001fa4ed8f56",
+      "snapshotSha256": "b58ff1e8f8e855ce035ea8f708f0063cc6667436472f5252fb7e9f764b766a58"
+    },
+    {
+      "id": "acceptance-state",
+      "repoPath": "src/blueprint/engagement/baselines.ts",
+      "revision": "4855d333e61e6d7d707f6223eb79d12dddbb6081",
+      "approvedAnchor": "d3303f0f9a5c41036cf7395b338368dab3c73d73",
+      "sourceSha256": "cea9759ec34d6af3e86ca18da00edba57937dc6b0b7f555ec0c9dee59d2f7ca2",
+      "snapshotSha256": "5c154b136946968556121b7dd04a418573220ed6953847824693ffb76eb80318"
+    },
+    {
+      "id": "package-artifacts",
+      "repoPath": "src/blueprint/engagement/packages/generate.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "ffdba2b79eeb2a2d2cfa382db721d900a3a9dca50f5b7963b05ff1d3b1958c6d",
+      "snapshotSha256": "d3c97247567a386b842aa8fda70eaa6726e0a356ad60f6922edfa86e5db13f39"
+    },
+    {
+      "id": "ai-field-mapping-service",
+      "repoPath": "src/services/ai/AIFieldMappingService.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "8cdaba95a473ce7261943e882eaf32279196a8a1067a5a9b4c4a17f94fea39d4",
+      "snapshotSha256": "4f5390f5078ff90908ed9f7ebbc70f2f68e7e4e24ce7059780a4247db1dd4d97"
+    },
+    {
+      "id": "netsuite-proof-card",
+      "repoPath": "docs/review/proof-cards/netsuite-connector.md",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "8ad49d09f9ce6e382d9a8aaf44df90a95bf8a90e1a51290d5aa929033c2f64bb",
+      "snapshotSha256": "b03e329af92cd52135a78d4c1520cf3c8abfb8878401d11948f4fb11fe87840d"
+    },
+    {
+      "id": "connector-registry",
+      "repoPath": "src/connectors/connectorRegistry.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "854e7a6f5b77ae43a7af80c4e7120891e99788f8ab336db8b0c0d86ffb7bcd36",
+      "snapshotSha256": "cdf994075cd5cfe48161424f515e5d5682e76292c54846f318b23e0c62f197c8"
+    },
+    {
+      "id": "reconciliation-types",
+      "repoPath": "src/services/reconciliationCenter/ReconciliationCenterTypes.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "04bc6bfbcd4a99cbd3d12de787204c2c8baea09365d735cf9c57e9a50578e531",
+      "snapshotSha256": "dda337679d925b849f9695fcaa263aff76cde5f352fe515d5dc0f31e28024a9a"
+    },
+    {
+      "id": "lineage-types",
+      "repoPath": "src/services/lineage/LineageTypes.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "c508b72b91e572448276b6311ff0b2b2b6365900e2768e2c88b6cd4a93c75502",
+      "snapshotSha256": "3929158cc702dfd0c8f149f36a3b59b9e7ab7ec792ea888151f50cc8ed047635"
+    },
+    {
+      "id": "workflow-central",
+      "repoPath": "src/services/WorkflowCentralService.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "f7a87f68b19adb1add3802f5890fcc5498e27d3a80b5343f27689f5c42809819",
+      "snapshotSha256": "0aa810523211d6b3db8899279eb1dae7b5ab237f2daa47caa80ea9fa1adfd64b"
+    },
+    {
+      "id": "legacy-freshness",
+      "repoPath": "src/blueprint/freshness.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "a3c5184f5d27a76ba09519de96ad97ae132487a6dd553ab280e0f3d79dba7899",
+      "snapshotSha256": "fc2a8a9724ae28728ca31e052ef40c0bb7615769b65cf3d91c80e7e6838a1602"
+    },
+    {
+      "id": "legacy-review-api",
+      "repoPath": "src/blueprint/githubReviews.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "670c31336201fb933d2f67ce7fdb0e60857f7027aa2346b8663bfa71863fff1e",
+      "snapshotSha256": "2ef12ab326856159c9c0e1f0327aa01072aec94556d39b75e1f2d8b325468c7f"
+    },
+    {
+      "id": "legacy-blueprint-schema",
+      "repoPath": "src/blueprint/schema/blueprintSpec.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "816442806cc90c97eb9414d466fbd062ebdbd7bf35551836853fbc7b59faec1d",
+      "snapshotSha256": "6be1282b141efd99c283b2eb3becded5de1a1af162c3e4ccc48e3e82ace2f2c1"
+    },
+    {
+      "id": "legacy-blueprint-cli",
+      "repoPath": "src/cli/blueprint.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "3956325326bd5147771ac8a38219e3db40f613474919d652cdbc8ef9077f0f2c",
+      "snapshotSha256": "fa3fceb7672eff4b9439f0309909d58b58fd49763322b8ef8c13add0154eceab"
+    },
+    {
+      "id": "legacy-blueprint-export",
+      "repoPath": "src/blueprint/export/exportBlueprint.ts",
+      "revision": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "approvedAnchor": "afa279bf3af9f9ae5b5fb52d27d9e1263783c4bb",
+      "sourceSha256": "870f21467b86c45b1b1c76fb396778d3c3a998b875e7c2031824a46268c76659",
+      "snapshotSha256": "c383ce7330a73b1cf54e2667dc6e27018c190dfb9ce2f26cb4149a6ec0d0a29f"
+    }
+  ],
+  "fixtures": [
+    {
+      "asset": "legacy/approvers.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "9c293134b8e5a07bcc7f1c09885a274e6c3d41b9aeb57bdd05d60e5154885cfc"
+    },
+    {
+      "asset": "legacy/attribution.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "f5cd370beee131b6809449be136d70fd5457d464f0cb61b7e2d27615a66924c9"
+    },
+    {
+      "asset": "legacy/order-to-cash.v1.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "597dd1ffa48513416b142d5ffb135ffc0c8750ac113b2201594ed1f22290dfc1"
+    },
+    {
+      "asset": "simulations/ai-suggestion.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "7f5dd2fccb0e6e5055a37a026c15491f3b331ce3ea96fe8dc02ba8bd50033192"
+    },
+    {
+      "asset": "simulations/connector-boundary.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "473b5414247a1b5717c0c95fab3bad24a8841464c701f6e34c8f67319f8f2540"
+    },
+    {
+      "asset": "simulations/reconciliation-classify.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "5b3a395a0dfdb4fffcd27f8810a25957b91622531aba5c87302d1e682b9a9145"
+    },
+    {
+      "asset": "simulations/workflow-sequence.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "4f35c24b089a1303c5847aa68e167fdb3cf71408593c7654a9d3b6faa8a0cd3d"
+    },
+    {
+      "asset": "examples/c1-engagement-save.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "25f43e80497951d170ae29ff6a4808ed97482da5712c30811e55fff6fcd0223c"
+    },
+    {
+      "asset": "examples/c1-package-external.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "eaea077e01f925902e0066c27bddc9de433293fabcd0bea92c84de3e7fc3e8d0"
+    },
+    {
+      "asset": "examples/c1-package-internal.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "028a33aa0ab40fbfc6e8984fafe97d7afb409785d6abfebe4054d3b5a8d1c70b"
+    },
+    {
+      "asset": "examples/c1-practice-save.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "1766e5f48ae45aab0ffe8ca94f8e2b1186c6223801f6e8e10d01dd1eb39eb036"
+    },
+    {
+      "asset": "examples/c1-raw-v1.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "013b22d49f46a1b64c6bf2ec6bc8b176902e40042acdd75a270b0f514263fa71"
+    },
+    {
+      "asset": "examples/c1-verification-envelope.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "649523fe65750ad30f16bfe280fe1ab50465aedd134812659f0c84c6a0e2a9d2"
+    },
+    {
+      "asset": "examples/optional-netsuite-card.json",
+      "synthetic": true,
+      "origin": "Orchestrator-supplied GP-D lineage synthetic teaching asset, reconstructed against the recorded base revision. Historical legacy source names and hashes are retained in legacy/attribution.json; no developer fixture is loaded at runtime.",
+      "revision": "732e08e45b60b041e079125ae071dcf72de83789",
+      "sha256": "a54f4b7855f9607041b4c3eadd59a204564270226068246a87ff72489bd65b7e"
+    }
+  ]
+}

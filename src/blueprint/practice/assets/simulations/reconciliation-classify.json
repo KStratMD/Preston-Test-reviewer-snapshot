@@ -1,0 +1,48 @@
+{
+  "events": {
+    "amount-mismatch": {
+      "source": {
+        "id": "SO-7001",
+        "amountMinor": 10500
+      },
+      "target": {
+        "id": "INV-7001",
+        "amountMinor": 10450
+      },
+      "toleranceMinor": null,
+      "lineage": [
+        "storefront order",
+        "vendor connector copy",
+        "erp invoice"
+      ]
+    },
+    "missing-target": {
+      "source": {
+        "id": "SO-7002",
+        "amountMinor": 4200
+      },
+      "target": null,
+      "toleranceMinor": 0,
+      "lineage": [
+        "storefront order",
+        "vendor connector copy"
+      ]
+    },
+    "within-tolerance": {
+      "source": {
+        "id": "SO-7003",
+        "amountMinor": 9999
+      },
+      "target": {
+        "id": "INV-7003",
+        "amountMinor": 10000
+      },
+      "toleranceMinor": 1,
+      "lineage": [
+        "storefront order",
+        "vendor connector copy",
+        "erp invoice"
+      ]
+    }
+  }
+}

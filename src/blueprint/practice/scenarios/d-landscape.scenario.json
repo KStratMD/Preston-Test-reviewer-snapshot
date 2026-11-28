@@ -1,0 +1,458 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-landscape",
+  "version": 1,
+  "title": "Technical landscape: systems, keys and ownership (synthetic)",
+  "synopsis": "Complete the system and transport records without replacing the existing connector, add the missing sales-order key and a single ownership rule, then run the supplied mapping tests so the contract validates.",
+  "path": "technical",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "T1"
+  ],
+  "sourceIds": [
+    "technical-contract",
+    "readiness-stages"
+  ],
+  "suppliedCheckpoint": true,
+  "disclosure": "Supplied: the order key mapping and its golden cases are provided so Test mappings can validate the contract; completing them earns no mapping credit.",
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-technical",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit",
+      "testMappings"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "retire_record",
+    "delete_record"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d4000001",
+    "revision": {
+      "number": 8,
+      "parentDigest": "9defcdc47aeb4348f62363d6feac10b8e6e6e2c7f2f483950223e587aeb37543",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-landscape-ref",
+      "title": "Synthetic order landscape (technical)",
+      "purpose": "Record the systems, keys and ownership around paid orders",
+      "profile": "integration_design",
+      "responsibleStaffRole": "integration_architect",
+      "deliveryProcess": "Technical handoff through the Squire delivery process",
+      "currentProcess": "A vendor connector copies orders hourly"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_d4000002",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_d4000003",
+          "status": "active",
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_d4000004",
+          "status": "active",
+          "fromSystemId": "sys_d4000002",
+          "toSystemId": "sys_d4000003",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_d4000005",
+          "status": "active",
+          "systemId": "sys_d4000002",
+          "apiObject": "Order",
+          "keyFields": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "id": "obj_d4000006",
+          "status": "active",
+          "systemId": "sys_d4000003",
+          "apiObject": "salesorder",
+          "keyFields": []
+        }
+      ],
+      "ownership": [],
+      "mappings": [
+        {
+          "id": "map_d4000007",
+          "status": "active",
+          "sourceObjectId": "obj_d4000005",
+          "targetObjectId": "obj_d4000006",
+          "fieldMappings": [
+            {
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order key",
+              "input": {
+                "fields": {
+                  "name": "#7001"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "#7001"
+                }
+              }
+            },
+            {
+              "name": "missing key",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field name is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "key-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_d4000007",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "name": "#7001"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "#7001"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field name is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-transport",
+      "kind": "immutable_record",
+      "record": {
+        "type": "transport",
+        "id": "tr_d4000004"
+      },
+      "fields": [
+        "owner",
+        "product",
+        "fromSystemId",
+        "toSystemId"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "landscape",
+      "kind": "artifact",
+      "title": "Systems and transport",
+      "objective": "Complete the ERP system record and keep the existing connector as the transport.",
+      "instructions": [
+        "Open Technical. The ERP system has no authentication model; record oauth2_m2m.",
+        "The vendor connector already moves orders. Keep it as the transport with Squire observing and proposing; do not replace it.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t1-systems",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "system",
+                  "id": "sys_d4000003"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "transport",
+                  "id": "tr_d4000004"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "t1-transport",
+          "kind": "next_safe_action",
+          "prompt": "The customer already runs a vendor connector. What does this design record?",
+          "choices": [
+            {
+              "id": "observe",
+              "text": "The connector stays the transport; Squire observes and proposes"
+            },
+            {
+              "id": "replace",
+              "text": "Squire replaces the connector"
+            },
+            {
+              "id": "remove",
+              "text": "The transport is removed from the design"
+            }
+          ],
+          "correctChoiceId": "observe"
+        }
+      ],
+      "hints": [
+        "Systems need role, vendor and auth model. Describe the authentication method; never paste an access token.",
+        "The transport record is already complete; leave its owner as is. Path endpoints refer to declared system IDs; this fixture's target is the ERP system, corresponding to legacy netsuite.",
+        "Set the ERP system authModel to oauth2_m2m."
+      ],
+      "solution": [
+        "Record the ERP system authentication model.",
+        "Keep the existing connector transport unchanged."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "keys-and-owners",
+      "kind": "artifact",
+      "title": "Keys and ownership",
+      "objective": "Add the sales-order key field and one ownership rule, then validate with the supplied tests.",
+      "instructions": [
+        "Add externalId as the key field of the ERP salesorder object.",
+        "Add one ownership rule: the ERP owns salesorder, the storefront consumes it, conflict policy source_wins.",
+        "Run Test mappings for the supplied key mapping; this also validates the whole contract.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "t1-keys",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "object",
+                  "id": "obj_d4000006"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "related": {
+                  "type": "ownership",
+                  "source": {
+                    "type": "object",
+                    "id": "obj_d4000006"
+                  },
+                  "relation": {
+                    "kind": "field",
+                    "field": "ownership.objectId",
+                    "createdEnd": "holder"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "t1-ownership",
+          "kind": "ownership_expected",
+          "args": {
+            "objectId": "obj_d4000006",
+            "ownerSystemId": "sys_d4000003",
+            "consumerSystemId": "sys_d4000002"
+          }
+        },
+        {
+          "id": "t1-contract",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_d4000007"
+            ]
+          }
+        },
+        {
+          "id": "t1-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "key-inputs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "t1-duplicate",
+          "kind": "reason",
+          "prompt": "A second ownership rule also names salesorder. What happens?",
+          "choices": [
+            {
+              "id": "conflict",
+              "text": "The contract reports a repeated entity until one rule is retired"
+            },
+            {
+              "id": "merge",
+              "text": "The two rules are merged automatically"
+            },
+            {
+              "id": "first-wins",
+              "text": "The first rule silently wins"
+            }
+          ],
+          "correctChoiceId": "conflict"
+        }
+      ],
+      "hints": [
+        "A missing key blocks the contract. An object's systemId refers to systems[].id, not a vendor name.",
+        "Exactly one ownership rule per entity. Ownership objectId refers to objects[].id; owner and consumer IDs refer to systems[].id.",
+        "Add keyFields [\"externalId\"], add ownership (ERP owner, storefront consumer, source_wins), run Test mappings."
+      ],
+      "solution": [
+        "Set the salesorder object key fields to externalId.",
+        "Add one ownership rule for the salesorder object: ERP system owner, storefront system consumer, conflictPolicy source_wins and no field overrides. Use object and system IDs in their respective fields.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-transport"
+      ]
+    }
+  ]
+}

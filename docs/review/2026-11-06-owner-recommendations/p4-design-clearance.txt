@@ -1,0 +1,67 @@
+**Verdict: CLEAR for owner design decisions.**
+
+This is not approval to implement. The review was static and read-only. I ran no tests, builds or commands.
+
+## Scope
+
+- **Current drafts, read in full:** the P4 spec (369 lines), the data-use spec, the implementation plan and the review record.
+- **draft.patch:** it has four new-file hunks, and their line counts match the documents. I spot-checked revision-3 strings in it: the §8.2 heading, `s003`/`t017`, `max(0, 10 - …)` and `status({})`. All six expected matches are there.
+- **History:** I read `historical-sol-review.md` (F1–F14) and the initial `P4-review.txt` (B1, B2, S1–S8).
+- **`P4-r2-review.txt`:** it holds only a usage-limit message ("You've hit your weekly limit"). It has no findings, so there is nothing to audit.
+- **Base source checked:** `workbench/api.ts` (lines 76–135, 255–415, 570–617), `server.ts` (body limits, actions, timeouts), `engagement/authoring.ts` (`commitMutation`, `applyEdit`), `references.ts`, `readiness.ts`, `documentBounds.ts`/`bounds.ts`, `MappingContract.ts`, `TransformationKernel.ts` (lookup and defaults), and the ownership schema in `document.ts`.
+
+## Disposition check of the initial NOT CLEAR findings
+
+| Finding | Status | Evidence |
+|---|---|---|
+| **B1:** evidence rule for P4 mutations | **Resolved** | Spec :175 admits review while checks exist and keeps both check stores, as baseline does (api.ts:386–407). It pre-measures size as `/edit` does (api.ts:293–301) and uses tracked entry/exit release accounting. Acceptance refuses `evidence_present` until the existing clear-evidence step (spec :235, :304). That matches api.ts:266–276, where clearing needs a current guard and changes no snapshot or revision. The receipt binds revision, snapshot and generations, not checks, so clearing does not stale it. Plan :35, :164, :179 and :224 replace the impossible `stale_check` edit sequence with evidence_present → clear → edit → `check_missing`. `commitMutation` → `checkDocumentBounds` already enforces the record count, embedded count and 5 MiB saved size (documentBounds.ts:174–180), so the review and accept candidates are bounded. |
+| **B2:** "status is passive" vs the generic wrapper | **Resolved as a design** | Spec §8.2 (:201) lists exactly the wrapper side effects in api.ts:597–613: admitted mutations, active operations, release-version bumps on entry and exit, cleanup-token deletion, and guard decoration on 200 and 4xx. It exempts diagnostics, drafts, preview, request, status and cancel, while keeping epoch, auth and queue checks. It keeps the suggestion sidecar out of `releaseState` (api.ts:98) and keeps catalog/bindings in it. It also notes that the accept success body has no `session` envelope, so the guard must be refreshed explicitly (the wrapper only refreshes for responses with a session envelope, api.ts:606–609). Plan :166 and :250 test polling during save, release, repair, clear-evidence and analyze, which need exact active counts (api.ts:196, :263, :271, :335, :448). |
+| **S1:** retire-then-delete cascade | **Resolved** | Spec :153 guards every far endpoint before the active-only `liveReferencesTo` check (references.ts:80–85) and the cascade (authoring.ts:402–406). Plan :132 tests it. |
+| **S2:** compiled lookup and which default | **Resolved** | Spec :225 gives literals that pass `TransformationConfigSchema` (MappingContract.ts:121–136). A digest-named `lookupTable` fails `JSON.parse`-as-object, so lookup falls through to `mappings` (MappingContract.ts:61–71). The suggestion default maps only to `transformationConfig.defaultValue` (kernel :471–476). Spec :119 and :120 describe default handling as the kernel does it: the row default is substituted before lookup (kernel :391–402). |
+| **S3:** path identity | **Resolved** | Spec :82 matches the slot logic in `validateMappingSet` (MappingContract.ts:214–223), and golden presence uses `has`/`get` as the kernel does (kernel :15). |
+| **S4:** P4-D concurrency fields and errors | **Resolved** | Spec §8.1 (:195–197) and plan :165. |
+| **S5:** lost 202 | **Resolved** | Spec :273 and :312, plan :249. |
+| **S6:** draft cap vs golden cases | **Resolved** | Spec :147 and :323 cap drafts at the remaining capacity under the 10-case worker limit. |
+| **S7:** older-reader test mechanism | **Resolved** | Plan :133 now mutates the module-local `LINK_RULES` that `validateReferences` reads (references.ts:26, :60). |
+| **S8:** small inconsistencies | **Resolved** | Data-use :68 now uses `s003`/`t017`. The limits now agree: 1,000 fields per side and 2,000 keys total (spec :209, data-use :67). Malformed JSON stays `400 {ok:false}`, and the epoch error is `mutation_epoch_changed` (spec :197, :298, matching api.ts:596). Review now goes through host-owned `commitMutation`, not the P2C normal policy (spec :168). |
+| Ownership rule (from the initial review's limits) | **Resolved** | Spec :104–105 and plan :92 handle "exactly one rule" and emit `ownership_unevaluable` instead of choosing by array order. Matches `fieldOverrides {field, owner}` (document.ts:58). |
+
+**Historical F1–F14:** F7 was the only one left open, and B2 and S5 now close it. The F2 residue is closed by S1. All others remain resolved as the initial review recorded. In the review record, the historical rows' wording "mocking the old rule" (:49) is explicitly superseded at :83, so it is not a live contradiction.
+
+## Independent pass for introduced contradictions
+
+I found no blocker or should-fix. In particular:
+
+- **Kernel semantics:** `TechnicalCheckResult` fields and the stale/fail predicates in spec :168 match readiness.ts:8 and :104–105.
+- **Catalog upload:** the catalog transport bound mirrors `LARGE_BODY` (server.ts:21). Plan :157 adds a route-specific limit for it, alongside the existing `SMALL_BODY` routes (server.ts:115).
+- **Receipts across clear-evidence:** the binding includes revision, so clearing evidence (no revision change) keeps the receipt valid. Any real edit stales it. This is consistent across spec :235, :241 and data-use :70.
+- **Error tables:** the §8.1 and §9.8 codes do not conflict with each other, though they introduce new code names (see limit 4).
+
+## Non-blocking limits and optional clarifications
+
+1. **What inert routes return on the wire.** Spec :247 says that with the inert adapter "the routes return `unavailable`". But the error table maps `503 not_configured` (spec :308), and data-use :74 says inert returns `not_configured` "without projection, dispatch or receipt creation". That makes the `AttemptStatus` reason `not_configured` (spec :286) unreachable over HTTP. Plan :247 copies the "unavailable" wording.
+   - *Impact:* low. The data-use text and the error table point to the same reading.
+   - *Optional fix:* one sentence in §9.7 saying that with inert, preview, request, selection preview and accept return `503 not_configured`, and status and cancel return `503 not_configured` (or explicit null and `attempt_missing`).
+2. **Review status when only a retired review exists.** `current` needs an *active* reserved review (spec :177). `mapping_test_review_stale` says "every test review covers an earlier digest" (spec :107). With only a retired review at the current digest, it is unclear whether status is `none` or `stale`. *Optional fix:* say that retired reviews are ignored.
+3. **`mapping_tests_unreviewed` on mappings that cannot be reviewed.** The diagnostic applies to every selected mapping (spec :106), but review is refused for `testsApplicability ≠ applicable` or zero golden cases (spec :168). Such mappings would show a permanent advisory. *Optional fix:* restrict the diagnostic to applicable mappings.
+4. **New error codes.** P4 adds `stale_snapshot`, `stale_catalog` and similar codes, while existing routes return `session_changed` for a snapshot mismatch (api.ts:354, :384). This is a deliberate new vocabulary, not a defect. The UI must handle both.
+5. **Session idling.** Passive routes, including preview and request, are excluded from activity touch (spec :201). A user working only in design aids could therefore see the session expire for inactivity. This is a UX or owner policy point.
+6. **Still unproven, and not drafting defects:**
+   - each slice compiling on its own, and the per-slice file counts;
+   - zod 4 behaviour of the new schemas;
+   - the exact UI files;
+   - whether the passive wrapper classification can be implemented without weakening existing fences.
+
+   All of these depend on future implementation, CI and tests.
+
+## Owner choices still pending (not defects)
+
+- **Q6:** whether a test review stays advisory.
+- **Q7:** what goes in packages.
+- **Q8:** whether catalogs persist.
+- **Q9:** whether builds older than P4-C may refuse files with P4 evidence.
+- **Q10:** limiting suggestions to `direct`/`lookup`.
+- **Q11:** baseline acceptance becoming non-current after a review or acceptance.
+- **Q1–Q5:** govern only the future provider adapter (A6), which stays unauthorized.
+
+Also outstanding: per-slice approval, merge and CI gates, and a remote-base refresh (still not done). Nothing here authorizes any provider, live, paid, pilot or customer-data activity. I make no claim that any test ran or that any proposed P4 symbol exists in the base. They are future symbols, not missing current code.

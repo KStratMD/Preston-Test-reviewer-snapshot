@@ -1,0 +1,24 @@
+{
+  "events": {
+    "correction-proposed": {
+      "sequence": [
+        "mismatch_detected",
+        "correction_proposed",
+        "awaiting_approval"
+      ]
+    },
+    "correction-approved": {
+      "sequence": [
+        "mismatch_detected",
+        "correction_proposed",
+        "awaiting_approval",
+        "approved_by_reviewer"
+      ]
+    },
+    "status-refresh": {
+      "sequence": [
+        "status_refreshed"
+      ]
+    }
+  }
+}

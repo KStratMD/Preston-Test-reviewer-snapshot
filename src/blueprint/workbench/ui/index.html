@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blueprint workbench</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script src="lifecycle.js" defer></script>
+  <script src="ordinary-adapter.js" defer></script>
+  <script src="view.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Blueprint workbench</h1>
+    <p>Use synthetic data only. This workbench runs locally and keeps sessions in memory; it is not an operational system.</p>
+    <p>Downloads are plaintext files. You are responsible for where they are stored and who can access them. Older browser downloads and copies remain after a session is released. Unsaved work can be lost on refresh, restart, session expiry, or release.</p>
+    <p>Before refreshing or closing, store the file and explicitly release each session. A refresh cannot recover its session credentials; an unreleased session occupies a slot until its 30-minute idle expiry or a server restart.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <button type="button" id="retry-cleanup" hidden>Retry unused-session cleanup</button>
+    <button type="button" id="switch-session" hidden>Switch to the other open session</button>
+    <section aria-labelledby="start-heading">
+      <h2 id="start-heading">Start an engagement</h2>
+      <form id="create-form">
+        <label>Title <input name="title" required maxlength="20000"></label>
+        <label>Customer reference <input name="customerRef" required maxlength="20000"></label>
+        <label>Responsible staff role <input name="responsibleStaffRole" required maxlength="20000"></label>
+        <label>Profile <select name="profile"><option value="business_only">Business only</option><option value="integration_design">Integration design</option></select></label>
+        <button type="submit">Start</button>
+      </form>
+    </section>
+    <section aria-labelledby="context-heading" id="context-section" hidden>
+      <h2 id="context-heading">Engagement</h2>
+      <p id="revision"></p>
+      <section id="repair-panel" aria-labelledby="repair-heading" hidden>
+        <h3 id="repair-heading">Review oversized document repair</h3>
+        <p>This may require external repair; retained baselines and import originals are not changed.</p>
+        <p id="repair-size"></p><ul id="repair-fields"></ul>
+        <label>Field to repair <select id="repair-path"></select></label>
+        <label>Shorter replacement <textarea id="repair-value" maxlength="20000"></textarea></label>
+        <button type="button" id="repair-preview-button">Preview repair</button>
+        <div id="repair-preview" hidden><h4>Before</h4><pre id="repair-before"></pre><h4>After</h4><pre id="repair-after"></pre><button type="button" id="repair-confirm">Confirm repair</button></div>
+        <button type="button" id="repair-cancel">Cancel repair</button><p id="repair-message" role="status" aria-live="polite"></p>
+      </section>
+      <p id="session-timing"></p><p id="idle-warning" role="status" aria-live="polite"></p><button type="button" id="keep-working">Keep working</button><button type="button" id="inspect-session">Check server session</button><button type="button" id="fence-recovery" hidden>Stop earlier session requests</button>
+      <p id="conflict-guidance" role="status" aria-live="polite"></p><details id="conflict-review-section" hidden><summary>Review local and server documents and pending context</summary><pre id="conflict-review"></pre><button type="button" id="adopt-reviewed">Use reviewed server version</button></details><button type="button" id="discard-pending">Discard unsubmitted input</button><button type="button" id="discard-session">Release and discard this session</button>
+      <details id="release-state-review-section" hidden><summary>Review local and current server state</summary><p>Review both documents, pending input, and server session state before choosing the server version. Pending input stays in this browser.</p><pre id="release-state-review"></pre><button type="button" id="adopt-release-state">Use reviewed server state</button></details>
+      <details id="large-state-review-section" hidden><summary>Review a large session state</summary><p>Review every page of the complete local and server documents, pending input, and server session state. The text remains in this browser and is not saved or sent elsewhere.</p><button type="button" id="prepare-large-review">Prepare complete review</button><p id="large-review-progress" role="status"></p><pre id="large-review-page"></pre><button type="button" id="previous-large-review" disabled>Previous page</button><button type="button" id="next-large-review" disabled>Next page</button><button type="button" id="adopt-large-review" disabled>Use reviewed server state</button><button type="button" id="cancel-large-review">Cancel review</button></details>
+      <details id="release-review-section"><summary>Review state that blocks session release</summary><p>Mapping and contract evidence is temporary session state. Clearing it removes these results and may change readiness; it does not change the engagement document. Canceling a pending save does not mark the document saved; canceling a pending import discards that staged import.</p><pre id="release-review"></pre><button type="button" id="clear-release-evidence">Clear reviewed mapping and contract evidence</button><button type="button" id="cancel-reviewed-save">Cancel reviewed pending save</button><button type="button" id="cancel-reviewed-import">Cancel reviewed pending import</button></details>
+<!-- WORKBENCH_VIEW -->      <label>Baseline for package <select id="package-baseline"></select></label>
+      <label>Package audience <select id="package-audience"><option value="internal_full">Internal</option><option value="external_review">External review</option></select></label>
+      <button type="button" id="generate-package">Generate package</button>
+      <label>Artifact <select id="package-artifact" disabled></select></label>
+      <pre id="package-preview" aria-label="Package artifact text preview"></pre>
+      <button type="button" id="download-artifact" disabled>Download displayed artifact</button>
+      <p>Download the engagement, then confirm that you stored that exact revision.</p>
+      <button type="button" id="download">Prepare download</button>
+      <button type="button" id="confirm-save" disabled>I stored the downloaded revision</button>
+      <button type="button" id="cancel-save" disabled>Cancel pending save</button>
+      <div id="stale-save-receipt-section" hidden><p>This local download receipt no longer matches the last reviewed server save. Discarding the receipt does not remove a downloaded file or cancel any server save.</p><pre id="stale-save-receipt"></pre><button type="button" id="discard-stale-save-receipt">Discard this stale local receipt</button></div>
+      <section aria-labelledby="import-heading">
+        <h3 id="import-heading">Compare an import</h3>
+        <label>Engagement or raw v1 file <input id="import-file" type="file" accept=".json,application/json"></label>
+        <button type="button" id="analyze-import">Analyze file</button>
+        <pre id="import-result" aria-live="polite"></pre>
+        <div id="stale-import-section" hidden><p>This local analysis no longer matches the reviewed server analysis. Discarding it does not cancel a server import.</p><button type="button" id="discard-stale-import">Discard stale local analysis</button></div>
+        <button type="button" id="cancel-import" disabled>Cancel analysis</button>
+        <button type="button" id="replace-import" disabled>Replace current draft</button>
+        <button type="button" id="new-import" disabled>Open as another session</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

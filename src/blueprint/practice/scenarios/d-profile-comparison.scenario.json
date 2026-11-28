@@ -1,0 +1,284 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-profile-comparison",
+  "version": 1,
+  "title": "Engagement context and profile (synthetic)",
+  "synopsis": "Record why an engagement exists and who is responsible, then compare business-only and integration profiles by declaring a justified not-applicable integration design.",
+  "path": "shared",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "D0"
+  ],
+  "sourceIds": [
+    "engagement-authoring",
+    "readiness-stages"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-technical",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "set_context",
+    "set_profile",
+    "set_technical_fields"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d0000001",
+    "revision": {
+      "number": 4,
+      "parentDigest": "1d52d7383371847fbf27abf80a9f7e6be8703f75bab255cf156f29f0bd1e520e",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-profile-ref",
+      "title": "Synthetic close checklist (profile comparison)",
+      "purpose": "",
+      "profile": "integration_design",
+      "responsibleStaffRole": "",
+      "deliveryProcess": "",
+      "currentProcess": ""
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d0000002",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d00000000000",
+          "statement": "Month-end close follows one written checklist",
+          "kind": "business",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d0000003",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d00000000001",
+          "title": "Close checklist",
+          "responsibleRole": "finance_lead"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_d0000004",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d0000002"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_d0000003"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "business-context",
+      "kind": "artifact",
+      "title": "Business context",
+      "objective": "Record the purpose, current process, delivery process and responsible staff role.",
+      "instructions": [
+        "Open Engagement. Enter why this engagement exists and what happens today.",
+        "Enter how the work is delivered through the existing Squire process.",
+        "Enter the responsible staff role: a role, never a person name.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "d0-context",
+          "kind": "context_complete",
+          "args": {
+            "fields": [
+              "context.purpose",
+              "context.currentProcess",
+              "context.deliveryProcess",
+              "context.responsibleStaffRole"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d0-role",
+          "kind": "reason",
+          "prompt": "Why record a responsible staff role?",
+          "choices": [
+            {
+              "id": "accountable",
+              "text": "Someone is accountable for moving the engagement to review"
+            },
+            {
+              "id": "login",
+              "text": "It creates a login for that person"
+            },
+            {
+              "id": "approval",
+              "text": "It approves the scope automatically"
+            }
+          ],
+          "correctChoiceId": "accountable"
+        }
+      ],
+      "hints": [
+        "Four context fields must be non-blank.",
+        "Use a role label such as engagement_lead.",
+        "Purpose says why; current process says what happens today."
+      ],
+      "solution": [
+        "Fill purpose, current process, delivery process and responsible staff role."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "applicability",
+      "kind": "artifact",
+      "title": "Business-only with a reason",
+      "objective": "Switch to the business-only profile and record why integration design is not applicable.",
+      "instructions": [
+        "This checklist engagement changes no system, so the integration design does not apply.",
+        "Open Engagement and set the profile to business_only.",
+        "Open Technical and set not-applicable to [{\"section\": \"integration_design\", \"reason\": \"…\"}] with a real reason; invalid JSON is refused and your text stays for correction.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "business-context"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "d0-not-applicable",
+          "kind": "not_applicable_justified",
+          "args": {
+            "section": "integration_design",
+            "profile": "business_only"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d0-ready",
+          "kind": "reason",
+          "prompt": "The business-only technical handoff stage now shows met. What does that mean?",
+          "choices": [
+            {
+              "id": "not-technical",
+              "text": "Integration design was declared not applicable; nothing is integration-ready"
+            },
+            {
+              "id": "integration-ready",
+              "text": "The integration is ready to build"
+            },
+            {
+              "id": "accepted",
+              "text": "The customer accepted the technical design"
+            }
+          ],
+          "correctChoiceId": "not-technical"
+        }
+      ],
+      "hints": [
+        "A profile change alone leaves a finding: the reason is missing.",
+        "The not-applicable entry needs the integration_design section and a non-blank reason.",
+        "Set profile business_only, then notApplicable [{\"section\":\"integration_design\",\"reason\":\"No system changes; checklist only\"}]."
+      ],
+      "solution": [
+        "Set the profile to business_only.",
+        "Record notApplicable integration_design with a non-blank reason."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

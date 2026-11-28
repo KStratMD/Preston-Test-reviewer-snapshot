@@ -1,0 +1,32 @@
+body { margin: 0 auto; max-width: 100rem; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; }
+header { border-bottom: 2px solid #315779; }
+/* Tasks, lesson and workbench share one row, so the lesson sits beside the forms it describes. The ordinary
+   workbench caps its page at 54rem (workbench.css); practice needs the full width for three columns. */
+main { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(18rem, 25rem) minmax(25rem, 1fr); gap: 1rem; max-width: none; }
+/* A status line above the columns. Left as an ordinary grid item it takes the first column and wraps the
+   workbench under the lesson. */
+#practice-header { grid-column: 1 / -1; }
+#practice-mode { margin: 0; }
+#session-retention-status:empty, #assessment-feedback:empty, #assessment-currency:empty, #save-recovery:empty { margin: 0; }
+#retention-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#retention-actions > a:not([hidden]) { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; max-width: 100%; overflow-wrap: anywhere; }
+#context-check-link:not([hidden]) { display: inline-flex; align-items: center; min-height: 24px; }
+:root { scroll-padding-top: var(--practice-retention-inset, 0); }
+@media (min-height: 28rem) {
+  #practice-header[data-retention] { position: sticky; top: 0; z-index: 1; background: white; border-bottom: 2px solid #315779; padding-block: .5rem; }
+}
+main[hidden] { display: none; }
+#workbench [hidden] { display: none; }
+section, nav { min-width: 0; }
+/* Source paths in course references are text nodes, so their containing
+   paragraphs can fit while the unbroken text still overflows a phone screen. */
+#course-detail { overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; }
+button { margin: .25rem; max-width: calc(100% - .5rem); overflow-wrap: anywhere; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+fieldset { min-inline-size: 0; }
+textarea { display: block; width: 100%; box-sizing: border-box; }
+#notice { min-height: 1.5em; }
+/* Three columns need 60rem: 53rem of minimum column widths, 2rem of gaps, 3rem of main padding (workbench.css)
+   and 2rem of body padding. At 60rem or narrower they stack. */
+@media (max-width: 60rem) { main { grid-template-columns: minmax(0, 1fr); } }

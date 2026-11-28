@@ -1,0 +1,170 @@
+Initial review of executor proposal (superseded only by a later verdict below):
+
+# Independent Opus review: P3 delivery-cap amendment
+
+**Spec/plan consistency: CHANGES REQUIRED.** No Critical findings. Four Important findings, all document fixes.
+**Quality: APPROVE**, provided Important finding 5 below is added.
+
+## What I checked and confirmed
+
+- **Path counts are correct.** The inventory has 47 unique paths. PR2's list has 28 and PR3's has 21. Only two paths appear in both: `tests/e2e/blueprint-workbench.spec.cjs` and `tests/scripts/blueprint-standalone.node-test.mjs`. 28 + 21 − 2 = 47.
+- **Where the 28 come from:** 12 Task 2/3 paths, 11 Task 4 paths and 5 Task 5 paths.
+- **Where the 21 come from:** 9 Task 6 paths, 1 for Task 7, 2 for Task 8, 6 for Task 9 and the 3 metric-token documents.
+- **The 44 figure is right** (47 minus the 3 token documents). Task 9 names its 6 metadata files explicitly, so the original single packaging PR can't get under 40 paths. Without any metadata it would be 38, which is why the "44" framing is the honest one.
+- **Limit:** I couldn't run `git diff 76b6..404`, so I took the "12 actual Task 2/3 paths" from the inventory. They match the files the plan names.
+- **Evidence order is kept.**
+  - The final producer runs once, at the final reviewed PR3 head, over the full combined tree (PR1 + PR2 + PR3).
+  - After that come archiving, designation, then the Windows-local A/B/E, D2 and Preston runs, all on the same frozen pair.
+  - No feature, gate, owner choice or merge authority changes.
+  - Saying "PR2 is an implementation checkpoint, not P3 acceptance" is the right call.
+  - PR2 can still do the Task 5 Step 2 red-first check (Tasks 2 and 4 are both in PR2), and the spec's red-first line still holds.
+
+## Important findings
+
+**1. Several binding documents still say "PR2" where they now mean PR3.** The amendment replaces their routing, so they must be amended explicitly, not left to be overridden by a proposal file:
+- Plan line 25 (routing) and line 26 (which PR branches from which merge).
+- Plan Task 8 Step 2, "It runs on PR 2." Change it to the final P3 code PR (PR3).
+- Spec line 326, "final-PR2-head receipt." Change it to the final PR3 head.
+- Spec line 345, "In PR 2, proofs A, B and E pass…" Change it to the final PR3 head. Otherwise the acceptance text points at a PR that by design never runs the producer.
+- Spec lines 11–14 (the "four things, in two PRs" summary) need a delivery note.
+- Owner record line 23 ("P3 code PR2 carries Tasks2–9") and line 85 (PR order).
+
+**Amendment:** Before opening PR2, add a dated executor-amendment note to the plan's status section, the spec, and the owner record's line 23 and line 85. Each note should say it was proposed by the executor and reviewed by Opus, and that there is no owner quotation choosing the split. Leave the original text as a historical record. The current proposal file sits under `.superpowers/owner-implementation/`; confirm it ends up in a tracked doc inside the foundation's path count, not in scratch space.
+
+**2. The rollback section (spec §10) no longer works.**
+- Reverting PR2 is no longer self-contained once PR3 merges, because PR3 depends on PR2's guard, smoke client and builder.
+- Reverting PR3 alone leaves an unaccepted builder and package scripts on Working-Branch.
+
+**Amendment:** Add rollback rules for each PR:
+- PR3 is reverted first.
+- Reverting PR2 requires PR3 to be reverted already.
+- After PR2 merges, nothing on Working-Branch is release-capable until PR3's final head is designated.
+
+**3. PR3's path count is understated.**
+- Task 6 has to change `tests/fixtures/blueprint-standalone/isolation-guard.cjs`: the harness sink for the timeout-preload audit, recording requested and effective entries, wrapper ordering, and the busy-worker exemption.
+- It probably also changes `held-worker.cjs`, because the held-worker wrapper must be disabled in E and must stay outermost.
+- Neither file is on PR3's list.
+- Task 8's coverage test must also name PR2's Task 5 Step 3A adapter and generator paths in the workflow filters and the verification inventory (plan line 281, spec line 340).
+
+**Amendment:**
+- Add `isolation-guard.cjs` and `held-worker.cjs` to PR3's expected paths (about 23 total, still under the cap).
+- Say explicitly that PR3's workflow coverage test lists PR2's adapter and generator paths.
+- Require the chosen adapter location to match an existing trigger glob, or add one.
+
+**4. PR2 has no review-fix headroom, and its records may not be counted.**
+- 39 against a 40-path cap leaves one slot.
+- The foundation row counts "its review record" as its own file. If PR2's independent review, Copilot or red-first records go into separate review files rather than plan evidence sections, PR2 hits the cap.
+
+**Amendment:**
+- State where PR2's review records go. If they are separate files, count them.
+- Pre-declare a fallback in case PR2's actual recount reaches the stop: split at the Task 4/Task 5 boundary. That gives Tasks 2–4 (proof A) and Task 5 (proof B plus the Step 3A adapters), each with its own metadata reserve and the same checkpoint wording.
+- With that fallback written down, a recount that reaches 40 doesn't need another routing review.
+
+**5. Quality: the interim PR2 needs guards against producing a receipt that looks final.** PR2 ships `verify.mjs --release`, but no workflow supplies a trusted `--producer-run-ref` until PR3. Someone could run release mode locally at PR2's head and get an `artifact.json` with `sourceClean: true`.
+
+**Amendment:** Add these to the PR2 merge request and the plan:
+- No `--release` invocation counts as evidence before PR3's final-head CI. Any receipt from PR2 or earlier heads can never be designated.
+- PR2's description must say "checkpoint, not P3 acceptance; no Windows/Debian/D1/D2/E claim."
+- PR2's A/B evidence is development-mode only (`development-artifact.json`), in line with Task 5 Step 4.
+
+## Minor
+
+- **Two of PR3's paths are uncertain.** The handoff path (`docs/SESSION-HANDOFF-2026-11-06.md`) is whatever the resolver picks at the time, and `busy-worker.cjs` is listed as "retain/cover," not "modify." Recount both.
+- **Name the source of the 40-path cap.** `AGENTS.md` has no matching text. Cite the rule and say whether a "stop" means split-and-proceed or stop-and-ask. Either way, I recommend saying in the next owner status update, before PR2 is opened remotely, that the plan is now three code PRs and PR2 is a non-accepting checkpoint. Local Task 4 work can continue meanwhile. This isn't asking for a quoted approval. It avoids the owner seeing a partial P3 merge request for the first time at merge.
+- **Name the base branch.** "Branches from the then-current Working-Branch after its predecessor merges" is right; also state that PR3's base must contain PR2's merge commit.
+
+## Verdict
+
+- **Spec/plan consistency: CHANGES REQUIRED.** Fix Important findings 1–4. The routing is sound; the binding documents just don't reflect it yet.
+- **Quality: APPROVE** once Important finding 5 is added.
+- **Critical findings: none.** No gate is weakened, no evidence from an earlier SHA is substituted, and no publication or Windows claim is made.
+- **Local Task 4 work can continue now.** Only opening PR2 remotely should wait for these amendments.
+
+
+Final independent re-review of the corrected tracked amendment and binding-document integration:
+
+# Opus re-review: P3 delivery-cap amendment, Important findings 1–5
+
+**Spec/plan consistency: APPROVE**
+**Quality: APPROVE**
+**New Critical or Important findings: none**
+
+**What I read:** the scratch cap review, the path inventory JSON, the routing diff, the tracked proposal in `foundation-publish`, and the preserved initial review record. I also checked that the routing diff is actually applied to the tracked plan, spec and owner record in `foundation-publish`.
+
+**Limit:** I ran no git commands, so I couldn't recount the existing 30 foundation paths directly. I'm relying on the fact that the plan, spec and owner record were already part of those 30. That makes the foundation total 30 + proposal + review record = 32.
+
+## Important 1: binding documents still said "PR2" — ADDRESSED
+
+- **Plan, Status and roles:** there is now a dated executor-amendment note that links to the proposal and its review record. It says plainly that no owner quotation chose the split.
+  - The current routing and base-branch rules are on lines 27–28. Each code PR's base must contain its predecessor's merge.
+  - The old routing is kept on line 29, labeled as historical.
+- **Plan Task 8 Step 2 (line 356):** now names the final proof PR, with the fallback case covered.
+- **Spec:**
+  - The dated note on line 9 sits above a summary relabeled as historical.
+  - §12 now says final-proof-PR-head receipt, and says the A/B/E acceptance happens at the final proof PR's head.
+- **Owner record:** the P3 section and the PR-order line both now carry the amendment and its provenance.
+- **Proposal location:** it is tracked under `docs/superpowers/plans/` and counted in the foundation total.
+- **Remaining "PR 2" mentions are covered.** The plan still says "PR 2" at lines 12, 112, 114 and 474, and the spec at lines 14–16, 118, 263 and 312. All of them fall under the notes' rule: "PR2" means the original packaging stream, and any final-head reference means the final proof PR.
+  - Line 474's "final PR 2 head" is therefore pinned to the final proof PR.
+  - Line 263's red-first check still works: the worker-launch change and Task 4's asset set both land in the checkpoint.
+
+## Important 2: rollback no longer worked — ADDRESSED
+
+- Spec §10 now has a reverse-dependency rule:
+  - Revert the final proof PR first.
+  - Revert the checkpoint only after that.
+  - Under the fallback, revert the Task 5 checkpoint before the Tasks 2–4 checkpoint.
+  - Revert PR1 last.
+- It also says nothing on Working-Branch is release-capable until the final head is designated, and that reverting only the proof PR leaves an unaccepted builder.
+- The proposal repeats the same rules. It correctly frames them as policy and gate statements, not a claim that the CLI physically can't be run.
+
+## Important 3: PR3's path count was understated — ADDRESSED
+
+- PR3 is now 23 known paths. `isolation-guard.cjs` and `held-worker.cjs` appear in both PR2 and PR3, so the 47-path union doesn't change: 28 + 23 − 4 shared = 47. The JSON and the proposal agree.
+- Task 8 Step 2 and the proposal both require the workflow filters and the coverage assertion to cover:
+  - the actual Task 5 Step 3A adapter and generator paths;
+  - the isolation guard, the held-worker wrapper and the timeout-audit inputs;
+  - a trigger glob that matches, or a new one.
+- The proposal also requires listing these in the verification inventory.
+
+## Important 4: no review-fix headroom; records might not be counted — ADDRESSED
+
+- Checkpoint review, red/green and Copilot records go in the existing plan evidence sections and external PR logs.
+- Any new record file is counted and can trigger the fallback.
+- The Task 4/Task 5 fallback is declared in advance. It keeps the same gates and metadata reserves and adds one merge decision; the final proof PR becomes code PR4.
+- It explicitly forbids silently exceeding the cap, and it needs no new routing review.
+- The cap's source is now the plan's Status and roles rule, not `AGENTS.md`. This also fixes the earlier Minor note.
+
+## Important 5: a checkpoint receipt could look final — ADDRESSED
+
+- Every checkpoint merge request must say: "checkpoint, not P3 acceptance; no Windows/Debian/D1/D2/E claim."
+- Checkpoint A/B evidence is development-only (`development-artifact.json`).
+- No `--release` run counts as evidence before the final proof PR's final-head producer CI.
+- Every earlier receipt can never be designated, even if it has `sourceClean: true` or release-shaped fields.
+- Unit tests of release refusal or the receipt schema are not a producer run or a designation.
+- Spec §12 and plan line 28 repeat this, so it is binding outside the proposal too.
+
+## Consistency check
+
+No feature, proof, acceptance gate, owner choice, platform claim or publication authority changed. The evidence order is the same as before:
+
+1. One final-head producer at the final proof PR's reviewed head.
+2. Private preservation.
+3. Designation.
+4. Windows-local A/B/E, D2 and Preston, all run on the frozen pair.
+
+Each merge still needs the owner's explicit approval. The "once approved" condition in each note is satisfied when this verdict is appended. Telling the owner before any remote P3 code PR opens settles the earlier Minor note. Local Task 4 work can continue below the cap.
+
+## Minor (not blocking)
+
+- **The tracked proposal doesn't list the per-PR paths.** It lists only the 47-path union. The PR2 (28) and PR3 (23) lists live only in the untracked JSON. This is acceptable because counts are re-checked before every PR opens, but those recounts should be checked against the plan, not the scratch JSON.
+- **Two paths are still uncertain.** `busy-worker.cjs` is not among the 47, and the handoff path may still change. Recount both when PR3 opens; the existing "check before every PR opens" rule covers this.
+- **"Once approved" vs "Current routing:".** The plan's note says the amendment applies "once approved", while line 27 says "Current routing:" with no condition. This is harmless once the approved verdict is appended before publishing.
+
+## Verdict
+
+- **Important 1–5:** all ADDRESSED.
+- **Spec/plan consistency:** APPROVE.
+- **Quality:** APPROVE.
+- **Critical findings:** none.
+- **New consequential Important findings from these document fixes:** none.

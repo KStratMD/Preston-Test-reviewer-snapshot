@@ -1,0 +1,612 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-maintainer-v1",
+  "version": 1,
+  "title": "Maintainer: legacy v1 verification freshness (simulation, synthetic)",
+  "synopsis": "Predict each of the 17 legacy verification events, then run the real approval, export and freshness functions against a fixture registry and synthetic GitHub state. The CLI is documented as a reference only and never runs from the browser.",
+  "path": "maintainer",
+  "outcomeGroup": "maintainer",
+  "outcomeIds": [
+    "maintainer-v1"
+  ],
+  "sourceIds": [
+    "legacy-freshness",
+    "legacy-review-api"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "set_context"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e6000001",
+    "revision": {
+      "number": 2,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-maintainer-ref",
+      "title": "Synthetic legacy verification (maintainer appendix)",
+      "purpose": "Learn a boundary with a synthetic example",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Learning activity only",
+      "currentProcess": "Not applicable to this activity"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "approvals",
+      "kind": "artifact",
+      "title": "Who counts as an approver",
+      "objective": "Predict eligibility for author exclusion, roles, old-head reviews and two distinct approvers.",
+      "instructions": [
+        "Open the legacy verification activity. Each event changes synthetic GitHub state after a fixture approval and export.",
+        "Choose the freshness result you predict, then run the event; the real functions decide.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "mv-clean",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "clean",
+            "outcomeId": "fresh"
+          }
+        },
+        {
+          "id": "mv-author",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "author",
+            "outcomeId": "not_executable"
+          }
+        },
+        {
+          "id": "mv-role",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "role",
+            "outcomeId": "not_executable"
+          }
+        },
+        {
+          "id": "mv-old-review",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "old-review",
+            "outcomeId": "not_executable"
+          }
+        },
+        {
+          "id": "mv-two-approvers",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "two-approvers",
+            "outcomeId": "fresh"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mv-author",
+          "kind": "reason",
+          "prompt": "The pull request author is a registered approver and approves. Why does that not count?",
+          "choices": [
+            {
+              "id": "excluded",
+              "text": "The author is excluded from their own approval"
+            },
+            {
+              "id": "role",
+              "text": "Authors never have roles"
+            },
+            {
+              "id": "counts",
+              "text": "It does count"
+            }
+          ],
+          "correctChoiceId": "excluded"
+        }
+      ],
+      "hints": [
+        "Eligibility is derived from current-head reviews. The PR author is excluded even if registered; metadata.author cannot bypass it.",
+        "Distinct eligible principals are counted, not reviews. Two reviews by one principal are not two distinct approvers.",
+        "Clean and two approvers: fresh. Author, role mismatch and old review: not executable."
+      ],
+      "solution": [
+        "clean: fresh",
+        "author: not_executable",
+        "role: not_executable",
+        "old-review: not_executable",
+        "two-approvers: fresh"
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "staleness",
+      "kind": "artifact",
+      "title": "When an envelope goes stale",
+      "objective": "Predict freshness after a withdrawal, a moved head, changed content and a fork.",
+      "instructions": [
+        "Open the legacy verification activity. Each event changes synthetic GitHub state after a fixture approval and export.",
+        "Choose the freshness result you predict, then run the event; the real functions decide.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "mv-withdrawn",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "withdrawn",
+            "outcomeId": "verification_stale"
+          }
+        },
+        {
+          "id": "mv-stale-head",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "stale-head",
+            "outcomeId": "verification_stale"
+          }
+        },
+        {
+          "id": "mv-stale-content",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "stale-content",
+            "outcomeId": "verification_stale"
+          }
+        },
+        {
+          "id": "mv-fork",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "fork",
+            "outcomeId": "verification_stale"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mv-stale",
+          "kind": "next_safe_action",
+          "prompt": "The head moved after verification. What does a consumer do?",
+          "choices": [
+            {
+              "id": "reject",
+              "text": "Reject the stale authority and verify the new content"
+            },
+            {
+              "id": "use",
+              "text": "Use the saved envelope"
+            },
+            {
+              "id": "cache",
+              "text": "Fall back to the cached approval"
+            }
+          ],
+          "correctChoiceId": "reject"
+        }
+      ],
+      "hints": [
+        "Freshness re-derives state; it never trusts the saved verdict. A later withdrawal changes review-state hash, so the recorded envelope is stale and cannot authorize execution.",
+        "A fork is rejected by the consumer.",
+        "All four are verification_stale."
+      ],
+      "solution": [
+        "withdrawn: verification_stale",
+        "stale-head: verification_stale",
+        "stale-content: verification_stale",
+        "fork: verification_stale"
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "membership",
+      "kind": "artifact",
+      "title": "Is the Blueprint in the pull request",
+      "objective": "Predict freshness when the Blueprint is absent, removed or renamed out.",
+      "instructions": [
+        "Open the legacy verification activity. Each event changes synthetic GitHub state after a fixture approval and export.",
+        "Choose the freshness result you predict, then run the event; the real functions decide.",
+        "Answer the question, then check.",
+        "The separately labelled fixture-only status reports success when no Blueprint remains. assertFresh still refuses consumption with blueprint_not_in_pull; a status success is never a fresh envelope."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "mv-missing",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "missing",
+            "outcomeId": "blueprint_not_in_pull"
+          }
+        },
+        {
+          "id": "mv-removed",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "removed",
+            "outcomeId": "blueprint_not_in_pull"
+          }
+        },
+        {
+          "id": "mv-renamed-out",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "renamed-out",
+            "outcomeId": "blueprint_not_in_pull"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mv-rename",
+          "kind": "reason",
+          "prompt": "The Blueprint was renamed out of the namespace. Does the old approval carry over?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: the old path is absent, so there is no executable Blueprint"
+            },
+            {
+              "id": "yes",
+              "text": "Yes: the content is the same"
+            },
+            {
+              "id": "partial",
+              "text": "Only for merged pull requests"
+            }
+          ],
+          "correctChoiceId": "no"
+        },
+        {
+          "id": "no-blueprint-status",
+          "kind": "reason",
+          "prompt": "The fixture-only producer status succeeds because no Blueprint remains. May a consumer treat that as a fresh Blueprint?",
+          "choices": [
+            {
+              "id": "refuse",
+              "text": "No. assertFresh refuses the missing Blueprint; the fixture status is not an envelope."
+            },
+            {
+              "id": "fresh",
+              "text": "Yes. Any successful status is fresh verification."
+            }
+          ],
+          "correctChoiceId": "refuse"
+        }
+      ],
+      "hints": [
+        "Membership is checked against changed files.",
+        "Removed files yield nothing executable.",
+        "All three are blueprint_not_in_pull."
+      ],
+      "solution": [
+        "missing: blueprint_not_in_pull",
+        "removed: blueprint_not_in_pull",
+        "renamed-out: blueprint_not_in_pull"
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "failures",
+      "kind": "artifact",
+      "title": "Fail closed",
+      "objective": "Separate an unavailable review API from an invalid request.",
+      "instructions": [
+        "Open the legacy verification activity. Each event changes synthetic GitHub state after a fixture approval and export.",
+        "Choose the freshness result you predict, then run the event; the real functions decide.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "mv-unavailable",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "unavailable",
+            "outcomeId": "verification_unavailable"
+          }
+        },
+        {
+          "id": "mv-invalid-path",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "invalid-path",
+            "outcomeId": "usage_error"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mv-unavailable",
+          "kind": "next_safe_action",
+          "prompt": "The review API is unavailable. What happens?",
+          "choices": [
+            {
+              "id": "fail-closed",
+              "text": "Fail closed: no cached approval is used"
+            },
+            {
+              "id": "cached",
+              "text": "Use the last successful result"
+            },
+            {
+              "id": "retry-forever",
+              "text": "Treat it as fresh until the API returns"
+            }
+          ],
+          "correctChoiceId": "fail-closed"
+        }
+      ],
+      "hints": [
+        "An outage is a returned failure. Fail closed when the API is unavailable; never reuse cached approval.",
+        "An invalid spec path is a usage error, thrown before checks.",
+        "Unavailable: verification_unavailable. Invalid path: usage_error."
+      ],
+      "solution": [
+        "unavailable: verification_unavailable",
+        "invalid-path: usage_error"
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "merged",
+      "kind": "artifact",
+      "title": "Merged versus open pull requests",
+      "objective": "Predict freshness for merged content and registry changes versus an open pull request.",
+      "instructions": [
+        "Open the legacy verification activity. Each event changes synthetic GitHub state after a fixture approval and export.",
+        "Choose the freshness result you predict, then run the event; the real functions decide.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "mv-merged-content",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "merged-content",
+            "outcomeId": "verification_stale"
+          }
+        },
+        {
+          "id": "mv-merged-revocation",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "merged-revocation",
+            "outcomeId": "not_executable"
+          }
+        },
+        {
+          "id": "mv-open-base-tip-revocation",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "legacy-verification",
+            "eventId": "open-base-tip-revocation",
+            "outcomeId": "fresh"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "mv-base",
+          "kind": "reason",
+          "prompt": "An approver is revoked only at the newer base tip of an open pull request. Why is it still fresh?",
+          "choices": [
+            {
+              "id": "recorded-base",
+              "text": "Open pull requests use the recorded base registry"
+            },
+            {
+              "id": "ignored",
+              "text": "Revocations are always ignored"
+            },
+            {
+              "id": "bug",
+              "text": "The check is broken"
+            }
+          ],
+          "correctChoiceId": "recorded-base"
+        }
+      ],
+      "hints": [
+        "Merged consumption uses the canonical branch. Merged content and registry come from the current canonical branch.",
+        "Open consumption uses recorded base.sha. For an open pull, use its recorded base.sha registry, not a newer base-tip registry.",
+        "Merged content: stale. Merged revocation: not executable. Open base-tip revocation: fresh."
+      ],
+      "solution": [
+        "merged-content: verification_stale",
+        "merged-revocation: not_executable",
+        "open-base-tip-revocation: fresh"
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "cli-reference",
+      "kind": "reasoning_only",
+      "title": "The CLI is a reference",
+      "objective": "Know where the trusted verifier runs.",
+      "instructions": [
+        "Read the CLI reference: the trusted verifier runs in CI with its own credentials; the browser never runs it.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "mv-cli",
+          "kind": "record",
+          "prompt": "Where does the trusted verify-and-validate command run?",
+          "choices": [
+            {
+              "id": "ci",
+              "text": "In the trusted CI workflow, not from this browser"
+            },
+            {
+              "id": "browser",
+              "text": "From this practice page"
+            },
+            {
+              "id": "anywhere",
+              "text": "Anywhere with a GitHub token pasted in"
+            }
+          ],
+          "correctChoiceId": "ci"
+        },
+        {
+          "id": "mv-fixture",
+          "kind": "reason",
+          "prompt": "Every simulated event matched its prediction. What does that authorize?",
+          "choices": [
+            {
+              "id": "nothing",
+              "text": "Nothing: fixture results grant no live authorization"
+            },
+            {
+              "id": "merge",
+              "text": "Merging the pull request"
+            },
+            {
+              "id": "execute",
+              "text": "Executing the Blueprint"
+            }
+          ],
+          "correctChoiceId": "nothing"
+        }
+      ],
+      "hints": [
+        "The trusted CLI verifier requires GITHUB_TOKEN, GITHUB_REPOSITORY, --pull with a positive pull number and --head with a full 40-character hexadecimal SHA.",
+        "Fixtures are synthetic. Never enter these credentials or coordinates into this synthetic lesson.",
+        "CI only; nothing is authorized. No CLI execution is offered here."
+      ],
+      "solution": [
+        "The trusted command runs in CI.",
+        "Fixture results authorize nothing."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

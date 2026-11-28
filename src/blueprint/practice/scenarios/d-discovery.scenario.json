@@ -1,0 +1,706 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-discovery",
+  "version": 1,
+  "title": "Discovery: questions, provenance and decisions (synthetic)",
+  "synopsis": "Use the question bank and a custom question, record attributed answers, an owned follow-up and a reference-only evidence record, promote an answer to a requirement, resolve a contradiction and supersede a decision without losing history.",
+  "path": "discovery",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "D1",
+    "D2"
+  ],
+  "sourceIds": [
+    "question-bank",
+    "engagement-authoring",
+    "engagement-references"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit",
+      "questionBank"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "retire_record",
+    "add_link",
+    "remove_link",
+    "promote_response",
+    "resolve_contradiction",
+    "supersede_decision"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d2000001",
+    "revision": {
+      "number": 15,
+      "parentDigest": "368ec932ad46758646eda4ed12c0f68f2799043e068d48501cd10a15735aef6a",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-discovery-ref",
+      "title": "Synthetic apparel returns and orders (discovery)",
+      "purpose": "Find out who owns orders and refunds before designing any integration",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Discovery then scope review through the Squire proposal process",
+      "currentProcess": "Orders flow through a vendor connector; refunds are keyed by hand"
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_d2000002",
+          "status": "active",
+          "questionId": "custom-order-owner",
+          "text": "Which system owns a paid order?",
+          "applicability": "applicable"
+        },
+        {
+          "id": "q_d2000006",
+          "status": "active",
+          "questionId": "custom-refund-owner",
+          "text": "Who approves a refund before it posts?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_d2000003",
+          "status": "active",
+          "questionId": "q_d2000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-D2",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-d2",
+          "text": "The ERP owns paid orders.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_d2000004",
+          "status": "active",
+          "questionId": "q_d2000002",
+          "respondentRole": "ecommerce_manager",
+          "respondentRef": "R-ECOM-D2",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-ecommerce-d2",
+          "text": "The storefront owns paid orders.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_d2000007",
+          "status": "active",
+          "questionId": "q_d2000006",
+          "respondentRole": "support_lead",
+          "respondentRef": "R-SUP-D2",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-support-d2",
+          "text": "Support approves refunds under 100.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_d2000008",
+          "status": "active",
+          "questionId": "q_d2000006",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-D2",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-d2b",
+          "text": "Finance approves every refund.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "contra_d2000005",
+          "status": "active",
+          "questionId": "q_d2000002",
+          "responseIds": [
+            "resp_d2000003",
+            "resp_d2000004"
+          ],
+          "state": "open"
+        },
+        {
+          "id": "contra_d2000009",
+          "status": "active",
+          "questionId": "q_d2000006",
+          "responseIds": [
+            "resp_d2000007",
+            "resp_d2000008"
+          ],
+          "state": "resolved",
+          "decisionId": "dec_d200000a"
+        }
+      ],
+      "followUps": [
+        {
+          "id": "fu_d200000e",
+          "status": "active",
+          "text": "Confirm the refund approval limit in writing",
+          "ownerRole": "",
+          "condition": "",
+          "state": "open"
+        }
+      ],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d200000b",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d20000000000",
+          "statement": "Refund approval follows the recorded decision",
+          "kind": "business",
+          "sourceResponseIds": [
+            "resp_d2000008"
+          ]
+        }
+      ],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d200000d",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d20000000001",
+          "title": "Order and refund ownership summary",
+          "responsibleRole": "engagement_lead"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [
+      {
+        "id": "dec_d200000a",
+        "status": "active",
+        "shareable": false,
+        "statement": "Finance approves every refund",
+        "rationale": "Finance owns the ledger impact of refunds",
+        "responsibleRole": "engagement_lead",
+        "decidedAt": "2026-09-16T12:00:00.000Z",
+        "selectedValue": "finance"
+      }
+    ],
+    "links": [
+      {
+        "id": "link_d200000c",
+        "kind": "decided_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_d200000b"
+        },
+        "to": {
+          "type": "decision",
+          "id": "dec_d200000a"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-order-fin",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d2000003"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-order-ecom",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d2000004"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-refund-sup",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d2000007"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-refund-fin",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d2000008"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "bank-and-custom",
+      "kind": "artifact",
+      "title": "Bank and custom questions",
+      "objective": "Add the ownership bank question and a custom returns-window question, each with an attributed response.",
+      "instructions": [
+        "Load the question bank and add the ownership question unchanged; its bank path is its question ID.",
+        "Add a custom question with question ID custom-returns-window asking how many days a return is accepted.",
+        "Record one response to each with respondent role, recorded-by role, time, source reference and evidence label reported.",
+        "Leave the existing order answers untouched. Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "d1-bank",
+          "kind": "bank_and_response_provenance",
+          "args": {
+            "fixtureResponses": [
+              "resp_d2000003",
+              "resp_d2000004"
+            ],
+            "bankPaths": [
+              "ownership"
+            ],
+            "customQuestionIds": [
+              "custom-returns-window"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d1-unanswered",
+          "kind": "reason",
+          "prompt": "A question has no response yet. What does that tell you?",
+          "choices": [
+            {
+              "id": "unknown",
+              "text": "Nothing yet: unanswered is unknown, not no"
+            },
+            {
+              "id": "no",
+              "text": "The customer said no"
+            },
+            {
+              "id": "not-needed",
+              "text": "The question does not apply"
+            }
+          ],
+          "correctChoiceId": "unknown"
+        }
+      ],
+      "hints": [
+        "Bank questions keep their bank path and exact wording.",
+        "A custom question uses a custom- question ID that no bank entry uses.",
+        "Each response needs role, recorded-by role, time, source and a reported label."
+      ],
+      "solution": [
+        "Add question ownership with the bank wording and one attributed response.",
+        "Add question custom-returns-window with one attributed response."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-refund-sup",
+        "keep-refund-fin"
+      ]
+    },
+    {
+      "id": "response-evidence",
+      "kind": "artifact",
+      "title": "Follow-up and evidence",
+      "objective": "Give the open follow-up an owner and condition, and record a reference-only evidence item linked to the refund requirement.",
+      "instructions": [
+        "Open the follow-up about the refund approval limit and name its owner role and the condition that closes it.",
+        "Add an evidence record labelled reported with the source reference of the document reviewed.",
+        "Link the refund requirement to it with evidenced_by.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "bank-and-custom"
+      ],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "d1-follow",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "follow_up",
+                  "id": "fu_d200000e"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              },
+              {
+                "related": {
+                  "type": "evidence",
+                  "source": {
+                    "type": "requirement",
+                    "id": "req_d200000b"
+                  },
+                  "relation": {
+                    "kind": "link",
+                    "link": "evidenced_by",
+                    "createdEnd": "to"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d1-evidence",
+          "kind": "reason",
+          "prompt": "The evidence record cites a refund policy PDF. What does it establish?",
+          "choices": [
+            {
+              "id": "reference",
+              "text": "What was reviewed and where; it is not proof that a live system was tested"
+            },
+            {
+              "id": "tested",
+              "text": "That the refund flow was tested in production"
+            },
+            {
+              "id": "accepted",
+              "text": "That the customer accepted the requirement"
+            }
+          ],
+          "correctChoiceId": "reference"
+        }
+      ],
+      "hints": [
+        "A follow-up without an owner has no one to close it.",
+        "Evidence labels classify the source: reported, assumed or inferred.",
+        "Link from the requirement to the new evidence record with evidenced_by."
+      ],
+      "solution": [
+        "Set the follow-up owner role and condition.",
+        "Add evidence labelled reported with a source reference and link the refund requirement to it with evidenced_by."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-order-fin",
+        "keep-order-ecom",
+        "keep-refund-sup",
+        "keep-refund-fin"
+      ]
+    },
+    {
+      "id": "promote",
+      "kind": "artifact",
+      "title": "Promote an answer",
+      "objective": "Promote the finance order answer to a requirement and link it to the deliverable.",
+      "instructions": [
+        "Promote the finance answer about paid orders to a requirement; the requirement keeps a derived_from link to that response.",
+        "Link the new requirement to the ownership summary deliverable with satisfied_by.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "bank-and-custom"
+      ],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "d1-promote",
+          "kind": "promoted_requirement",
+          "fromResponseIds": [
+            "resp_d2000003"
+          ],
+          "deliverableId": "del_d200000d"
+        }
+      ],
+      "questions": [
+        {
+          "id": "d1-derived",
+          "kind": "reason",
+          "prompt": "Why promote rather than retype the answer as a new requirement?",
+          "choices": [
+            {
+              "id": "provenance",
+              "text": "Promotion keeps the link to who said it and when"
+            },
+            {
+              "id": "faster",
+              "text": "It is only faster to type"
+            },
+            {
+              "id": "approval",
+              "text": "Promotion approves the requirement"
+            }
+          ],
+          "correctChoiceId": "provenance"
+        }
+      ],
+      "hints": [
+        "Use the promote action on the response itself.",
+        "Promotion adds derived_from; delivery coverage is a separate link. Legacy reference: a measurable flag is a declaration, not proof of measurement; a measurable criterion describes the records, interval and acceptable result.",
+        "Add satisfied_by from the new requirement to the deliverable."
+      ],
+      "solution": [
+        "Promote the finance paid-order response to a requirement.",
+        "Link it satisfied_by the ownership summary deliverable."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-order-fin",
+        "keep-order-ecom",
+        "keep-refund-sup",
+        "keep-refund-fin"
+      ]
+    },
+    {
+      "id": "resolve",
+      "kind": "artifact",
+      "title": "Resolve a contradiction",
+      "objective": "Resolve the order-ownership contradiction with a reasoned decision.",
+      "instructions": [
+        "Resolve the open contradiction about paid orders.",
+        "State the decision, the rationale and the responsible role; keep both answers.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "d2-resolve",
+          "kind": "contradiction_resolved",
+          "contradictionId": "contra_d2000005"
+        }
+      ],
+      "questions": [
+        {
+          "id": "d2-answers",
+          "kind": "next_safe_action",
+          "prompt": "After resolving, what happens to the two original answers?",
+          "choices": [
+            {
+              "id": "kept",
+              "text": "Both stay as recorded; the decision explains the choice"
+            },
+            {
+              "id": "delete-loser",
+              "text": "The losing answer is deleted"
+            },
+            {
+              "id": "edit-loser",
+              "text": "The losing answer is edited to agree"
+            }
+          ],
+          "correctChoiceId": "kept"
+        }
+      ],
+      "hints": [
+        "Resolution creates a decision; it never rewrites answers.",
+        "Rationale and responsible role are required.",
+        "Use the resolve action on the order contradiction."
+      ],
+      "solution": [
+        "Resolve the order contradiction with a decision statement, rationale and responsible role."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-order-fin",
+        "keep-order-ecom",
+        "keep-refund-sup",
+        "keep-refund-fin"
+      ]
+    },
+    {
+      "id": "supersede",
+      "kind": "artifact",
+      "title": "Supersede a decision",
+      "objective": "Replace the refund decision and move its justifying link to the new decision without deleting history.",
+      "instructions": [
+        "Supersede the refund decision: support approves refunds under 100 and finance approves the rest.",
+        "The contradiction now points to the new decision, but links do not move automatically.",
+        "Remove the refund requirement's decided_by link to the old decision and add one to the new decision.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "d2-supersede",
+          "kind": "decision_replaced",
+          "args": {
+            "contradictionId": "contra_d2000009",
+            "originalDecisionId": "dec_d200000a",
+            "links": [
+              {
+                "kind": "decided_by",
+                "from": {
+                  "type": "requirement",
+                  "id": "req_d200000b"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d2-history",
+          "kind": "reason",
+          "prompt": "What remains of the old refund decision?",
+          "choices": [
+            {
+              "id": "history",
+              "text": "It stays, marked superseded by the new decision"
+            },
+            {
+              "id": "deleted",
+              "text": "It is deleted"
+            },
+            {
+              "id": "current",
+              "text": "It remains the current justification"
+            }
+          ],
+          "correctChoiceId": "history"
+        }
+      ],
+      "hints": [
+        "Supersession keeps the old decision and names its replacement.",
+        "The requirement still points at the old decision until you move the link.",
+        "Remove the old decided_by link, then add decided_by to the new decision."
+      ],
+      "solution": [
+        "Supersede the refund decision with a new statement, rationale and role.",
+        "Remove the old decided_by link from the refund requirement and add decided_by to the new decision."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-order-fin",
+        "keep-order-ecom"
+      ]
+    }
+  ]
+}

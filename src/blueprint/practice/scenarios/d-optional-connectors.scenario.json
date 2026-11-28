@@ -1,0 +1,397 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-optional-connectors",
+  "version": 1,
+  "title": "Optional: NetSuite connector boundaries (simulation, synthetic)",
+  "synopsis": "Turn a capability intention off and on without losing the requirement it served, then classify the prepare, bind, review, stage and activate boundaries and an unlisted need against the supplied NetSuite capability card. Nothing is connected.",
+  "path": "optional",
+  "outcomeGroup": "optional",
+  "outcomeIds": [
+    "optional-connectors"
+  ],
+  "sourceIds": [
+    "netsuite-proof-card",
+    "connector-registry",
+    "engagement-records"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-scope"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": true
+  },
+  "allowedEdits": [
+    "set_capability_intention",
+    "remove_capability_intention",
+    "update_record"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e2000001",
+    "revision": {
+      "number": 6,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-optional-connectors-ref",
+      "title": "Synthetic order sync (optional connectors)",
+      "purpose": "Decide what an ERP connector could do for order sync",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Scope review through the Squire proposal process",
+      "currentProcess": "A vendor connector copies orders hourly"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_e2000002",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-e20000000000",
+          "statement": "Paid web orders reach the ERP as sales orders",
+          "kind": "integration",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_e2000003",
+          "status": "active",
+          "statement": "Whether warranty claims must sync",
+          "critical": false,
+          "ownerRole": "engagement_lead",
+          "resolutionCondition": "Customer confirms warranty scope",
+          "blocks": []
+        },
+        {
+          "id": "unk_e2000004",
+          "status": "active",
+          "statement": "Whether a connected pilot is approved",
+          "critical": true,
+          "ownerRole": "",
+          "resolutionCondition": "",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [
+      {
+        "id": "cap_e2000005",
+        "capability": "suitecentral_connected_pilot",
+        "rationale": "Pilot the connected sync",
+        "status": "proposed"
+      }
+    ],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-requirement",
+      "kind": "immutable_record",
+      "record": {
+        "type": "requirement",
+        "id": "req_e2000002"
+      },
+      "fields": [
+        "statement",
+        "kind",
+        "status"
+      ]
+    },
+    {
+      "id": "keep-unknown",
+      "kind": "immutable_record",
+      "record": {
+        "type": "unknown",
+        "id": "unk_e2000003"
+      },
+      "fields": [
+        "statement",
+        "critical",
+        "blocks",
+        "status",
+        "resolution"
+      ]
+    },
+    {
+      "id": "keep-pilot-question",
+      "kind": "immutable_record",
+      "record": {
+        "type": "unknown",
+        "id": "unk_e2000004"
+      },
+      "fields": [
+        "statement",
+        "critical",
+        "blocks",
+        "status",
+        "resolution"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "intention-toggle",
+      "kind": "artifact",
+      "title": "Intention off, requirement kept",
+      "objective": "Turn the connected-pilot intention off and on, keep the order requirement, and send the pilot approval question to discovery with an owner.",
+      "instructions": [
+        "Open Engagement. The connected-pilot capability intention is a proposal, not a connection. Remove it, then record it again with a rationale; the order requirement stays whatever you do with the intention.",
+        "Open Scope. Nobody owns the question of whether a connected pilot is approved. Record the owner role engagement_lead and the condition under which it is resolved.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "con-requirement",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "requirement",
+                  "id": "req_e2000002"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "unknown",
+                  "id": "unk_e2000004"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "con-remove",
+          "kind": "reason",
+          "prompt": "What does removing the capability intention change?",
+          "choices": [
+            {
+              "id": "intention-only",
+              "text": "Only the intention record; requirements and core grading are unchanged"
+            },
+            {
+              "id": "requirement-gone",
+              "text": "The requirement it served is removed too"
+            },
+            {
+              "id": "disconnects",
+              "text": "It disconnects a live connector"
+            }
+          ],
+          "correctChoiceId": "intention-only"
+        }
+      ],
+      "hints": [
+        "Intentions and requirements are separate records.",
+        "Nothing here calls a connector; approval of a pilot is a discovery question.",
+        "Remove and re-record the intention, leave the requirement alone, and give the pilot unknown an owner and resolution condition."
+      ],
+      "solution": [
+        "Remove and re-record the capability intention.",
+        "Leave the requirement unchanged.",
+        "Give the pilot approval unknown the owner role engagement_lead and a resolution condition."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "classify-boundaries",
+      "kind": "artifact",
+      "title": "Classify NetSuite connector boundaries",
+      "objective": "Classify all five connector stages and an unlisted need against the supplied NetSuite card.",
+      "instructions": [
+        "Open Read the full lesson and view the NetSuite connector capability card: what the proof card says, its evidence limits, and this exercise's stage table.",
+        "For each of prepare, bind, review, stage and activate, choose whether Blueprint records a proposal or review only, or the stage happens outside Blueprint under separate authorization.",
+        "A need the card does not list stays unresolved for discovery.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "con-prepare-requirement",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "prepare-requirement",
+            "outcomeId": "record-intention-only"
+          }
+        },
+        {
+          "id": "con-bind-credentials",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "bind-credentials",
+            "outcomeId": "requires-separate-authorization"
+          }
+        },
+        {
+          "id": "con-review-design",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "review-design",
+            "outcomeId": "record-intention-only"
+          }
+        },
+        {
+          "id": "con-stage-sandbox",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "stage-sandbox",
+            "outcomeId": "requires-separate-authorization"
+          }
+        },
+        {
+          "id": "con-activate-connection",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "activate-connection",
+            "outcomeId": "requires-separate-authorization"
+          }
+        },
+        {
+          "id": "con-unsupported-need",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "connector-boundary",
+            "eventId": "unsupported-need",
+            "outcomeId": "leave-unresolved"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "con-status",
+          "kind": "record",
+          "prompt": "The proof card says production_ready at evidence rung 2. What does that establish here?",
+          "choices": [
+            {
+              "id": "reference-only",
+              "text": "Source and fixture evidence only: no live acceptance, and the connector is a reference, not connected"
+            },
+            {
+              "id": "connected",
+              "text": "The connector is connected to the customer account"
+            },
+            {
+              "id": "live",
+              "text": "A live sandbox run is on record"
+            }
+          ],
+          "correctChoiceId": "reference-only"
+        }
+      ],
+      "hints": [
+        "Blueprint records proposals and reviews; it never binds, stages or activates.",
+        "Anything touching a real account or credentials happens outside Blueprint.",
+        "Prepare and review: record only. Bind, stage and activate: separate authorization. Unlisted need: leave unresolved."
+      ],
+      "solution": [
+        "Prepare and review: record in Blueprint as a proposal or review only.",
+        "Bind, stage and activate: outside Blueprint under separate authorization.",
+        "Receiving pushed changes is not listed: leave it unresolved."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

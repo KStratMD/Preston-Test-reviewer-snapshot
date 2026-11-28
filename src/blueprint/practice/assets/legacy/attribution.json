@@ -1,0 +1,15 @@
+{
+  "origin": "Ported from the source-checkout legacy tutorial simulator fixtures (synthetic data only).",
+  "entries": [
+    {
+      "asset": "approvers.json",
+      "source": "tests/fixtures/blueprints/approvers.fixture.json",
+      "sha256": "9c293134b8e5a07bcc7f1c09885a274e6c3d41b9aeb57bdd05d60e5154885cfc"
+    },
+    {
+      "asset": "order-to-cash.v1.json",
+      "source": "tests/fixtures/blueprints/shopify-netsuite-order-to-cash.v1.json",
+      "sha256": "597dd1ffa48513416b142d5ffb135ffc0c8750ac113b2201594ed1f22290dfc1"
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-scope-delivery",
+  "version": 1,
+  "title": "Scope, delivery and review packages (synthetic)",
+  "synopsis": "Complete the scope obligations with typed coverage, record delivery ownership and an explicit commercial disposition, disposition a change request, then freeze a baseline and export both audience packages without private content.",
+  "path": "discovery",
+  "outcomeGroup": "lesson",
+  "outcomeIds": [
+    "D3",
+    "D4",
+    "D5"
+  ],
+  "sourceIds": [
+    "engagement-records",
+    "engagement-references",
+    "readiness-stages",
+    "package-projection"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "baseline",
+      "packages"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "retire_record",
+    "delete_record",
+    "add_link",
+    "remove_link",
+    "mark_shareable",
+    "set_delivery_fields"
+  ],
+  "privateValues": [
+    "PRIVATE-MARGIN-SENTINEL-D3",
+    "PRIVATE-INTERVIEW-SENTINEL-D3"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d3000001",
+    "revision": {
+      "number": 20,
+      "parentDigest": "7e13d97c741c05d3c17daf77c07ad7cf19f6c2c383becb54f35fcd6173570e84",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-scope-ref",
+      "title": "Synthetic outdoor gear order flow (scope and delivery)",
+      "purpose": "Scope how paid web orders reach the ERP before close",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Scope review then technical handoff through the Squire proposal process",
+      "currentProcess": "A vendor connector copies orders; finance fixes gaps by hand"
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_d3000002",
+          "status": "active",
+          "questionId": "custom-order-flow",
+          "text": "What must be true of paid orders at close?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_d3000003",
+          "status": "active",
+          "questionId": "q_d3000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-D3",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-d3",
+          "text": "Every paid order must be in the ERP at close.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-D3"
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_d3000004",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000000",
+          "statement": "Every paid web order is created in the ERP before close",
+          "kind": "integration",
+          "sourceResponseIds": [
+            "resp_d3000003"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_d3000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000001",
+          "statement": ""
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_d3000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000002",
+          "statement": "Paid web order to ERP sales order design",
+          "disposition": {
+            "kind": "unresolved",
+            "ownerRole": "engagement_lead",
+            "condition": "Deliverable agreed"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_d3000008",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000003",
+          "statement": ""
+        }
+      ],
+      "options": [
+        {
+          "id": "opt_d3000009",
+          "status": "active",
+          "statement": ""
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "asm_d300000a",
+          "status": "active",
+          "statement": "The connector schedule stays hourly",
+          "ownerRole": "",
+          "condition": "",
+          "reviewable": false
+        }
+      ],
+      "constraints": [
+        {
+          "id": "con_d300000b",
+          "status": "active",
+          "statement": ""
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "dep_d300000c",
+          "status": "active",
+          "statement": ""
+        }
+      ],
+      "risks": [
+        {
+          "id": "risk_d300000d",
+          "status": "active",
+          "statement": "Connector retries may duplicate orders",
+          "severity": "medium"
+        }
+      ],
+      "unknowns": [
+        {
+          "id": "unk_d300000e",
+          "status": "active",
+          "statement": "Amount tolerance for the order tie-out",
+          "critical": false,
+          "ownerRole": "",
+          "resolutionCondition": "",
+          "blocks": []
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d3000005",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000004",
+          "title": "Order-to-ERP integration design",
+          "responsibleRole": ""
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ms_d3000010",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000005",
+          "title": "Scope review"
+        }
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_d300000f",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d30000000006",
+          "statement": "Paid-order totals tie out between storefront and ERP",
+          "tolerance": {
+            "required": false
+          }
+        }
+      ],
+      "changeRequests": [
+        {
+          "id": "cr_d3000011",
+          "status": "active",
+          "statement": "Customer asked to add gift-card orders",
+          "state": "open"
+        }
+      ],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-D3"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "scope-records",
+      "kind": "artifact",
+      "title": "Scope records",
+      "objective": "Complete the outcome, exclusion, option, assumption, constraint, dependency and risk drafts.",
+      "instructions": [
+        "Each draft record needs its structured content: statements, the assumption owner, condition and reviewable flag, and the risk disposition.",
+        "Write the exclusion as returns and exchanges handling so it stays visible.",
+        "Do not delete a draft to make a finding disappear.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "d3-records",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "outcome",
+                  "id": "out_d3000006"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "exclusion",
+                  "id": "exc_d3000008"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "option",
+                  "id": "opt_d3000009"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "assumption",
+                  "id": "asm_d300000a"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "constraint",
+                  "id": "con_d300000b"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "dependency",
+                  "id": "dep_d300000c"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "risk",
+                  "id": "risk_d300000d"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d3-exclude",
+          "kind": "reason",
+          "prompt": "Returns are out of scope. What keeps that decision visible to the customer?",
+          "choices": [
+            {
+              "id": "exclusion",
+              "text": "An explicit shared exclusion"
+            },
+            {
+              "id": "omit",
+              "text": "Leaving returns out of the document"
+            },
+            {
+              "id": "note",
+              "text": "A private interview note"
+            }
+          ],
+          "correctChoiceId": "exclusion"
+        }
+      ],
+      "hints": [
+        "Seven drafts, each with an empty or missing part.",
+        "The assumption needs owner, condition and reviewable true; the risk needs a disposition.",
+        "Fill every statement, the assumption owner/condition/reviewable, and the risk disposition."
+      ],
+      "solution": [
+        "Write the outcome, exclusion, option, constraint and dependency statements.",
+        "Give the assumption an owner, condition and reviewable true; give the risk a disposition."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "coverage",
+      "kind": "artifact",
+      "title": "Unknowns and typed coverage",
+      "objective": "Make the tolerance unknown critical and owned, require a tolerance on the criterion, and cover requirement, criterion and inclusion with typed links.",
+      "instructions": [
+        "Mark the tolerance unknown critical, blocking technical handoff, with an owner role and resolution condition. Leave it unresolved.",
+        "Require a tolerance on the tie-out criterion and point it at the integration design deliverable.",
+        "Link the requirement satisfied_by the deliverable; link the inclusion delivers the deliverable and change its disposition to linked.",
+        "A coverage justification in free text is not a link. Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "d3-coverage",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "unknown",
+                  "id": "unk_d300000e"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value",
+                  "technical_blocker"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "acceptance_criterion",
+                  "id": "ac_d300000f"
+                },
+                "obligations": [
+                  "active",
+                  "required_tolerance",
+                  "typed_coverage"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "requirement",
+                  "id": "req_d3000004"
+                },
+                "obligations": [
+                  "active",
+                  "typed_coverage"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "inclusion",
+                  "id": "inc_d3000007"
+                },
+                "obligations": [
+                  "active",
+                  "inclusion_disposition"
+                ],
+                "disposition": "linked"
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "d3-free-text",
+          "kind": "reason",
+          "prompt": "Can a coverage justification sentence stand in for a satisfied_by link?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: coverage is proved by typed links to active records"
+            },
+            {
+              "id": "yes",
+              "text": "Yes, if the sentence is detailed"
+            }
+          ],
+          "correctChoiceId": "no"
+        }
+      ],
+      "hints": [
+        "Critical unknowns stay unresolved here, but they must be owned.",
+        "required_tolerance means tolerance.required is true; the value can stay empty.",
+        "Add satisfied_by and delivers links, then set the inclusion disposition to linked."
+      ],
+      "solution": [
+        "Set the unknown critical, blocking technical_handoff, with owner and resolution condition.",
+        "Set the criterion tolerance required and its deliverable; add satisfied_by and delivers links; set the inclusion disposition linked."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "delivery",
+      "kind": "artifact",
+      "title": "Delivery ownership",
+      "objective": "Name the deliverable owner, target the milestone and record the estimate basis, support role and handoff role.",
+      "instructions": [
+        "Give the integration design deliverable a responsible role and the scope review milestone a target.",
+        "Record the estimate basis and the support and handoff roles in Delivery.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-delivery",
+      "criteria": [
+        {
+          "id": "d4-owners",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "deliverable",
+                  "id": "del_d3000005"
+                },
+                "obligations": [
+                  "active",
+                  "owner"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "milestone",
+                  "id": "ms_d3000010"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "d4-basis",
+          "kind": "field_nonempty",
+          "path": "delivery.estimateBasis"
+        },
+        {
+          "id": "d4-handoff",
+          "kind": "field_nonempty",
+          "path": "delivery.handoffRole"
+        },
+        {
+          "id": "d4-support",
+          "kind": "field_nonempty",
+          "path": "delivery.supportRole"
+        }
+      ],
+      "questions": [
+        {
+          "id": "d4-process",
+          "kind": "reason",
+          "prompt": "Where does this delivery plan go next?",
+          "choices": [
+            {
+              "id": "proposal",
+              "text": "Into Squire's existing proposal and SOW process for review"
+            },
+            {
+              "id": "contract",
+              "text": "It is a signed contract"
+            },
+            {
+              "id": "invoice",
+              "text": "Straight to invoicing"
+            }
+          ],
+          "correctChoiceId": "proposal"
+        }
+      ],
+      "hints": [
+        "Owners are roles, not people.",
+        "The milestone needs a target such as a week.",
+        "Fill the deliverable responsible role, milestone target, estimate basis and handoff role. Legacy SOW section names are stored declarations, not guaranteed visible proposal headings."
+      ],
+      "solution": [
+        "Set the deliverable responsible role and the milestone target.",
+        "Record the estimate basis, support role and handoff role."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "change",
+      "kind": "artifact",
+      "title": "Change and commercial disposition",
+      "objective": "Disposition the gift-card change request and defer commercial inputs without inventing a price.",
+      "instructions": [
+        "Disposition the change request with a statement of what happens to scope.",
+        "Set commercial inputs to deferred with a basis explaining what is still unknown; do not enter a price nobody agreed.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-delivery",
+      "criteria": [
+        {
+          "id": "d4-change",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "change_request",
+                  "id": "cr_d3000011"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "d4-commercial",
+          "kind": "field_equals",
+          "path": "delivery.commercialInputs.disposition",
+          "anyOf": [
+            "deferred"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "d4-price",
+          "kind": "next_safe_action",
+          "prompt": "Pricing has not been discussed. What do you record?",
+          "choices": [
+            {
+              "id": "deferred",
+              "text": "Deferred, with the basis still to be agreed"
+            },
+            {
+              "id": "estimate-as-price",
+              "text": "The internal estimate as the agreed price"
+            },
+            {
+              "id": "zero",
+              "text": "A price of zero"
+            }
+          ],
+          "correctChoiceId": "deferred"
+        }
+      ],
+      "hints": [
+        "An open change request blocks review. A prose owner is not a trusted approver; operator-recorded external acceptance is not an execution attestation.",
+        "Unknown price stays unknown; deferred records that on purpose.",
+        "Set the change request dispositioned with a statement, and commercial inputs deferred with a basis."
+      ],
+      "solution": [
+        "Disposition the change request with its scope outcome.",
+        "Set commercial inputs deferred with a basis; leave price empty."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "review",
+      "kind": "artifact",
+      "title": "Review baseline",
+      "objective": "Clear the business review findings and freeze a current baseline.",
+      "instructions": [
+        "Open Readiness and clear any remaining business review finding.",
+        "Create a baseline; a later edit makes it stale until you create another.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [
+        "scope-records",
+        "coverage",
+        "delivery",
+        "change"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "d5-ready",
+          "kind": "readiness_stage",
+          "stage": "business_review_ready"
+        },
+        {
+          "id": "d5-baseline",
+          "kind": "baseline_current"
+        }
+      ],
+      "questions": [
+        {
+          "id": "d5-ready-means",
+          "kind": "reason",
+          "prompt": "Business review ready means…",
+          "choices": [
+            {
+              "id": "review",
+              "text": "Ready to review, not accepted or approved"
+            },
+            {
+              "id": "accepted",
+              "text": "The customer accepted the scope"
+            },
+            {
+              "id": "technical",
+              "text": "The technical design is ready"
+            }
+          ],
+          "correctChoiceId": "review"
+        }
+      ],
+      "hints": [
+        "Readiness lists the remaining findings by name.",
+        "The baseline must match the current draft.",
+        "Create the baseline after the last edit."
+      ],
+      "solution": [
+        "Clear business review findings, then create a baseline."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "packages",
+      "kind": "artifact",
+      "title": "Coordinated packages",
+      "objective": "Generate internal and external packages from the current baseline and confirm private content stays out of the external one.",
+      "instructions": [
+        "Generate the internal full package and the external review package from the current baseline.",
+        "Open the external package: the interview notes and margin note must not appear.",
+        "Incomplete drafts can also be exported; the lesson reference shows one. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "review"
+      ],
+      "section": "section-packages",
+      "criteria": [
+        {
+          "id": "d5-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        },
+        {
+          "id": "d5-private",
+          "kind": "external_package_excludes"
+        }
+      ],
+      "questions": [
+        {
+          "id": "d5-common",
+          "kind": "reason",
+          "prompt": "What do the two packages share?",
+          "choices": [
+            {
+              "id": "baseline",
+              "text": "The same baseline and manifest format; each audience sees its own projection"
+            },
+            {
+              "id": "content",
+              "text": "Identical content"
+            },
+            {
+              "id": "nothing",
+              "text": "Nothing; they are separate engagements"
+            }
+          ],
+          "correctChoiceId": "baseline"
+        }
+      ],
+      "hints": [
+        "Both packages must come from the latest baseline.",
+        "Generate one package per audience.",
+        "The external projection omits private notes by design; check the files."
+      ],
+      "solution": [
+        "Generate internal_full and external_review packages from the current baseline."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}
