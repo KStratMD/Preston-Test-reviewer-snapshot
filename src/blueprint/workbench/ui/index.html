@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blueprint workbench</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script src="lifecycle.js" defer></script>
+  <script src="ordinary-adapter.js" defer></script>
+  <script src="view.js" defer></script>
+  <script src="delivery.js" defer></script>
+  <script src="materials.js" defer></script>
+  <script src="resume.js" defer></script>
+  <script src="agenda.js" defer></script>
+  <script src="intake.js" defer></script>
+  <script src="ai.js" defer></script>
+  <script src="package-reader.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="bp-welcome-head">
+      <div>
+        <h1>Blueprint workbench</h1>
+        <p class="bp-intro">Turn meeting notes into a plan for review.</p>
+      </div>
+      <p id="workbench-ai-banner" class="bp-hint">Running locally on this computer. AI is off.</p>
+    </div>
+    <p class="bp-notice"><strong>Synthetic data by default. Use real engagement data only when you are authorized. AI features need AI consent for each engagement.</strong> Downloads are plaintext files. Store them securely and release each session before closing. Refresh, restart, expiry or release can erase unsaved work.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <button type="button" id="retry-cleanup" hidden>Retry unused-session cleanup</button>
+    <button type="button" id="switch-session" hidden>Switch to the other open session</button>
+    <section id="start-panel" aria-labelledby="start-heading">
+      <h2 id="start-heading" tabindex="-1">Start or open an engagement</h2>
+      <div class="bp-entry-grid">
+        <div class="bp-case-card">
+          <p class="bp-activity-kind">Northwind · Fictional case</p>
+          <h3>Can every paid order make the daily close?</h3>
+          <p id="northwind-brief">Finance checks a nightly file by hand. In Purpose, describe what should happen to each paid order.</p>
+          <button type="button" id="open-example-northwind" class="bp-primary" aria-describedby="northwind-brief">Open synthetic example (Northwind)</button>
+          <div class="bp-order-route" aria-hidden="true">
+            <span><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 10 5 4h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M4 13v7h16v-7M10 20v-5h4v5"/></svg>Storefront</span>
+            <span><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>Paid order</span>
+            <span><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M9 9v11M13 13h5M13 16h3"/></svg>ERP</span>
+          </div>
+        </div>
+        <div class="bp-file-options">
+          <h3>Continue your work</h3>
+          <p id="open-file-hint" class="bp-hint">Choose a private file to resume. A Workbench file also restores tracking dates.</p>
+          <div class="bp-start-open">
+            <label>Open saved engagement or older Blueprint v1 file <input id="open-file" type="file" aria-describedby="open-file-hint" accept=".json,application/json"></label>
+            <button type="button" id="open-file-button">Open file</button>
+          </div>
+          <details class="bp-notice-more">
+            <summary>Or create a blank engagement</summary>
+            <form id="create-form">
+              <label>Title <input name="title" required maxlength="20000"></label>
+              <label>Customer reference <input name="customerRef" required maxlength="20000"></label>
+              <label>Responsible staff role <input name="responsibleStaffRole" required maxlength="20000"></label>
+              <label>Profile <select name="profile"><option value="business_only">Business only</option><option value="integration_design">Integration design</option></select></label>
+              <button type="submit" class="bp-primary">Start</button>
+            </form>
+          </details>
+          <div class="bp-secondary-example">
+            <p class="bp-activity-kind">Alder Supply · Purchase to pay (fictional)</p>
+            <p id="p2p-brief" class="bp-hint">Match approved vendor bills to purchase orders and receipts before AP posting.</p>
+            <button type="button" id="open-example-p2p" aria-describedby="p2p-brief">Open purchase-to-pay example (Alder Supply)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bp-launch-tools">
+    <details id="open-practice-help" class="bp-notice-more bp-companion">
+      <summary>Try Guided Practice</summary>
+      <p>Keep this tab open. Save your engagement first. If your kit includes <strong>Start Guided Practice.cmd</strong>, open it and follow the printed Practice address in a separate tab. Start orientation there. No work or permissions move between apps.</p>
+    </details>
+    <details id="ai-setup" class="bp-notice-more bp-setup">
+      <summary>Set up AI</summary>
+      <p>Optional. You can use Discovery, read findings and prepare packages locally with AI off.</p>
+      <ol>
+        <li><strong>Choose a service.</strong> Use only an address and model approved by your team. A <strong>Generator</strong> drafts records. An optional <strong>Screener</strong> checks claims with a second model. Each receives its own approved material.</li>
+        <li><strong>Apply settings for this launch.</strong> Check the base address, model and limits. Supply any required key in its own key field. Saving preferences is separate. <button type="button" id="ai-setup-settings" disabled>Review settings</button></li>
+        <li><strong>Check the destination.</strong> If you choose a connection test, inspect the full request address and fictional prompt before approving each test. A successful connection says nothing about answer quality. <button type="button" id="ai-setup-tests" disabled>Find connection tests</button></li>
+        <li><strong>Review this engagement.</strong> Check consent for each recipient and task. Gate 1 requires approval of what leaves Workbench. Gate 2 requires review before applying changes. <button type="button" id="ai-setup-consent" disabled>Review engagement consent</button></li>
+      </ol>
+      <p id="ai-setup-state" class="bp-hint" role="status">Settings are unavailable for this launch. You can continue locally. Ask your training lead about an approved setup.</p>
+      <details class="bp-notice-more"><summary>Details for your training lead</summary>
+        <p class="bp-hint" id="ai-policy">AI link ranking requires the BLUEPRINT_AI_LINK_RANKER launch option and an approved model. Restarting cannot grant model approval. Ask your training lead about restricted features.</p>
+      </details>
+    </details>
+    <div id="workbench-ai" hidden>
+      <section id="ai-readiness-drawer" class="bp-readiness-drawer" aria-labelledby="ai-readiness-drawer-title" hidden>
+        <div class="bp-readiness-drawer-head">
+          <h3 id="ai-readiness-drawer-title" tabindex="-1">AI readiness</h3>
+          <button type="button" id="ai-readiness-close" class="bp-link">Close</button>
+        </div>
+        <p id="ai-readiness-summary" class="bp-readiness-summary" role="status"></p>
+        <ul id="ai-readiness-items" class="bp-readiness-items"></ul>
+        <div id="ai-readiness-actions" class="bp-readiness-actions"></div>
+        <p id="ai-readiness-note" class="bp-hint">Complete recipient disclosure and Gate 1 (outbound material approval) remain required before sending (exact payload preview for single-call tasks; manifest disclosure of recipients, sources, questions, tools, and scope for Discovery). Connection tests stay separate under AI settings.</p>
+      </section>
+      <details class="bp-notice-more" id="ai-settings">
+        <summary>AI settings</summary>
+        <div id="ai-task-triggers" class="bp-ai-task-triggers" hidden>
+          <button type="button" id="ai-ready-discovery" data-ai-task="discovery">Check Discovery AI readiness</button>
+          <button type="button" id="ai-ready-qa" data-ai-task="qa">Check Q&amp;A AI readiness</button>
+        </div>
+        <p>While AI is idle, Workbench sends no provider requests. After you approve a request, the Workbench host resolves the configured server and may send the approved data. Provider charges can apply.</p>
+        <p id="ai-settings-notice" hidden></p>
+        <form id="ai-settings-form" class="bp-service-settings">
+          <label><input type="checkbox" name="enabled">Enable AI for this launch</label>
+          <div id="ai-generator-config"></div>
+          <label><input type="checkbox" name="withScreener">Configure a separate screening recipient</label>
+          <div id="ai-screener-config" hidden></div>
+          <fieldset>
+            <legend>Launch limits</legend>
+            <p id="ai-budget-summary" class="bp-budget"></p>
+            <label>Maximum requests <input type="number" name="requests" min="1" required></label>
+            <label>Maximum total request size (MB) <input type="number" name="bodyBytes" min="0.000001" step="any" required></label>
+            <label>Maximum estimated tokens <input type="number" name="estimatedTokens" min="1" required></label>
+          </fieldset>
+          <button type="submit" class="bp-primary">Apply AI settings</button>
+        </form>
+        <p>Save preferences writes the applied destinations, models, and limits to a private settings file on this computer. Keys, consent, and permission to send stay in memory.</p>
+        <button type="button" id="ai-save-preferences" disabled>Save AI preferences</button>
+        <p id="ai-settings-status" role="status"></p>
+        <div id="ai-enabled-controls" hidden>
+          <div id="ai-keys"></div>
+          <p>Connection tests use fictional examples. Review the final destination and request before approving each test. A pass confirms connectivity only.</p>
+          <button type="button" id="ai-prepare-probes">Prepare connection tests</button>
+          <button type="button" id="ai-launch-log">Download launch activity</button>
+          <div id="ai-probes"></div>
+          <p id="ai-probe-status" role="status"></p>
+        </div>
+      </details>
+      <details class="bp-notice-more" id="ai-consent" hidden>
+        <summary>AI consent</summary>
+        <p>Review each recipient and select the features, data classes, and optional fields you authorize for this engagement.</p>
+        <ul>
+          <li>D1 covers catalog object and field names, types, relationships, and capability metadata.</li>
+          <li>D2 covers operator-supplied business and technical text, including mapping enum values and descriptions when selected.</li>
+          <li>D3 covers extracted file text, imported text, accepted quotes, commercial fields, and sensitive questions when authorized for the specific request.</li>
+          <li>D4 credentials and secret material are prohibited.</li>
+        </ul>
+        <p>Free text can contain sensitive information. Review it before sending. Discovery sends text from the files you approve and shows an overall manifest for the run. Saved AI attribution is shown as recorded, not protected.</p>
+        <form id="ai-consent-form">
+          <label>Authorizer <input name="authorizer" maxlength="2048" required></label>
+          <label>Authority basis <input name="basis" maxlength="2048" required></label>
+          <div id="ai-consent-features"></div>
+          <div id="ai-consent-recipients"></div>
+          <button type="submit" class="bp-primary">Grant AI consent</button>
+        </form>
+        <button type="button" id="ai-revoke-consent">Revoke AI consent</button>
+        <button type="button" id="ai-session-log">Download session activity</button>
+        <p id="ai-consent-status" role="status"></p>
+      </details>
+    </div>
+    <details class="bp-notice-more"><summary>About sessions, downloads and data</summary>
+      <p>Workbench runs locally and keeps sessions in memory. Use it to author and review integration designs.</p>
+      <p>Downloads are plaintext files. You are responsible for where they are stored and who can access them. Older browser downloads and copies remain after a session is released. Unsaved work can be lost on refresh, restart, session expiry, or release.</p>
+      <p>Before refreshing or closing, store the file and explicitly release each session. A refresh cannot recover its session credentials; an unreleased session occupies a slot until its 30-minute idle expiry or a server restart.</p>
+    </details>
+    </div>
+    <section aria-labelledby="context-heading" id="context-section" hidden>
+      <header class="bp-record-head">
+        <p class="bp-record-type">Engagement record</p>
+        <h2 id="context-heading" tabindex="-1">Engagement</h2>
+        <p id="record-summary" class="bp-record-summary"></p>
+        <button type="button" id="switch-start" aria-expanded="false" aria-controls="start-panel" class="bp-link">Open another engagement</button>
+      </header>
+      <div id="workbar" class="bp-workbar">
+        <button type="button" id="find-task" aria-haspopup="dialog" aria-controls="task-finder" aria-keyshortcuts="Alt+J" aria-label="Find a task">
+          <svg class="bp-choice-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <span>Find<span class="bp-find-wide"> a task</span></span><kbd class="bp-find-wide">Alt J</kbd>
+        </button>
+        <div class="bp-record-status" id="record-status">
+          <p id="revision"></p>
+          <span id="save-state" role="status"></span>
+          <button type="button" id="pending-chip" hidden></button>
+          <button type="button" id="dates-reminder" class="bp-link" title="Tracking dates have not been saved yet — save or download separately" hidden>Dates unsaved</button>
+          <button type="button" id="estimate-reminder" class="bp-link" title="Estimate worksheet has unsaved changes — download separately" hidden>Estimate unsaved</button>
+          <button type="button" id="intake-reminder" class="bp-link" title="Meeting intake has unreviewed or unsaved items" hidden>Intake unsaved</button>
+          <span id="session-timing" role="timer" title="Estimate from the last server response. Connection delays can affect timing."></span>
+          <button type="button" id="keep-working" class="bp-link">Keep working</button>
+          <button type="button" id="undo-last-edit" class="bp-link" aria-keyshortcuts="Alt+Z" hidden>Undo last edit</button>
+          <button type="button" id="show-shortcuts" class="bp-link bp-shortcuts-btn" aria-keyshortcuts="?" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><span class="bp-shortcuts-label">Shortcuts</span><kbd aria-hidden="true">?</kbd></button>
+          <button type="button" id="idle-save-now" hidden>Save now</button>
+          <button type="button" id="session-details" aria-expanded="false" aria-controls="record-status save-reminder idle-warning">Session ▾</button>
+          <span class="bp-status-end"><a id="go-to-save" href="#save-guidance">Go to save options</a></span>
+        </div>
+        <div id="save-reminder" role="status" hidden>
+          <span class="bp-reminder-full">You’ve had unsaved changes for at least 15 minutes.</span>
+          <span class="bp-reminder-short" aria-hidden="true">Unsaved 15+ min</span>
+          <button type="button" id="reminder-save-now">Save now</button>
+          <button type="button" class="bp-link" id="reminder-later">Remind me in 15 minutes</button>
+        </div>
+        <p id="expiry-strip" role="status" hidden></p>
+        <p id="idle-warning" role="status" aria-live="polite"></p>
+      </div>
+      <dialog id="task-finder" aria-labelledby="task-finder-title">
+        <div class="bp-finder-head">
+          <h2 id="task-finder-title">Find a task</h2>
+          <button type="button" id="task-close">Close</button>
+        </div>
+        <input id="task-query" type="search" aria-label="Search task names" placeholder="Try purpose, freeze or receipt" maxlength="100" autocomplete="off" spellcheck="false" autocapitalize="off" autofocus>
+        <p id="task-count" role="status" aria-live="polite"></p>
+        <div id="task-results" role="group" aria-label="Matching tasks"></div>
+        <p class="bp-hint">Searches this task list only. Enter jumps to the first match. Esc returns to your work.</p>
+      </dialog>
+      <dialog id="shortcuts-dialog" class="bp-shortcuts-dialog" aria-labelledby="shortcuts-title">
+        <div class="bp-finder-head">
+          <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+          <button type="button" id="shortcuts-close">Close</button>
+        </div>
+        <dl class="bp-shortcut-list">
+          <dt><kbd>Alt + J</kbd></dt><dd>Open Find a task to jump to any field or action</dd>
+          <dt><kbd>Alt + Z</kbd></dt><dd>Undo the last applied edit as a new normal edit (when no edits are pending)</dd>
+          <dt><kbd>?</kbd></dt><dd>Open this keyboard shortcuts list (when not typing in a field)</dd>
+          <dt><kbd>Alt + 1</kbd> – <kbd>Alt + 9</kbd></dt><dd>Switch directly to Workbench sections 1 through 9</dd>
+          <dt><kbd>↑</kbd> / <kbd>↓</kbd> + <kbd>Enter</kbd></dt><dd>Move through and pick results inside Find a task</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Close an open dialog or collapse the mobile session menu</dd>
+        </dl>
+        <p class="bp-hint">Undo always sends a new forward edit at the next revision. It never rewrites history, frozen baselines, or stored files.</p>
+      </dialog>
+      <section class="bp-next" aria-labelledby="next-heading">
+        <div class="bp-next-top">
+          <h3 id="next-heading">Next step</h3>
+          <div class="bp-goal-picker" role="group" aria-labelledby="goal-label">
+            <span id="goal-label" class="bp-goal-label">Guidance goal</span>
+            <button type="button" id="goal-first-review" data-goal="first_review" aria-pressed="true">Prepare my first review</button>
+            <button type="button" id="goal-pickup-colleague" data-goal="pickup_colleague" aria-pressed="false">Pick up a colleague’s file</button>
+          </div>
+        </div>
+        <p id="next-progress" class="bp-next-progress"></p>
+        <p id="next-reason"></p>
+        <div class="bp-finish-actions">
+          <button type="button" id="next-step" class="bp-primary">Review findings</button>
+          <button type="button" id="home-review">Check changes and package</button>
+          <button type="button" id="home-blockers">See blockers and owners</button>
+        </div>
+      </section>
+      <div id="save-prompt" class="bp-save-prompt" role="status" hidden>
+        <p id="save-prompt-text"></p>
+        <button type="button" id="save-prompt-go">Go to Save private work</button>
+      </div>
+      <details id="resume-panel" class="bp-delivery">
+        <summary>Where this engagement stands</summary>
+        <p class="bp-hint">Use this after you open a saved file. Mapping check results, AI permission and chosen files never carry over from an earlier session.</p>
+        <div class="bp-finish-actions"><button type="button" id="resume-refresh">Show the current state</button></div>
+        <p id="resume-message" role="status" aria-live="polite"></p>
+        <div id="resume-body" hidden>
+          <ul id="resume-facts"></ul>
+          <h3>Check again</h3><ul id="resume-recheck"></ul>
+          <h3>Other follow-ups</h3><p>See <a href="#readiness-heading">Readiness</a> for everything blocking a milestone.</p><ol id="resume-next"></ol>
+          <details id="resume-more" hidden><summary></summary><ol></ol></details>
+        </div>
+      </details>
+      <button type="button" id="reopen-repair" hidden>Reopen repair draft</button>
+      <button type="button" id="clear-repair-draft" hidden>Clear repair draft</button>
+      <section id="repair-panel" aria-labelledby="repair-heading" hidden>
+        <h3 id="repair-heading">Review oversized document repair</h3>
+        <p>This may require external repair; retained baselines and import originals are not changed.</p>
+        <p id="repair-size"></p><ul id="repair-fields"></ul>
+        <label>Field to repair <select id="repair-path"></select></label>
+        <label>Shorter replacement <textarea id="repair-value" maxlength="20000"></textarea></label>
+        <button type="button" id="repair-preview-button">Preview repair</button>
+        <div id="repair-preview" class="bp-repair-card" hidden>
+          <p id="repair-preview-meta" class="bp-repair-meta"></p>
+          <div class="bp-repair-compare">
+            <div class="bp-repair-pane" data-side="before">
+              <h4 class="bp-repair-pane-title">Current value</h4>
+              <pre id="repair-before" class="bp-repair-value" tabindex="0"></pre>
+            </div>
+            <div class="bp-repair-pane" data-side="after">
+              <h4 class="bp-repair-pane-title">Proposed value</h4>
+              <pre id="repair-after" class="bp-repair-value" tabindex="0"></pre>
+            </div>
+          </div>
+          <div class="bp-repair-actions">
+            <button type="button" id="repair-confirm" class="bp-primary">Apply this repair</button>
+          </div>
+        </div>
+        <button type="button" id="repair-cancel">Cancel repair</button><p id="repair-message" role="status" aria-live="polite"></p>
+      </section>
+      <p id="conflict-guidance" role="status" aria-live="polite"></p><details id="conflict-review-section" hidden><summary>Review local and server documents and pending context</summary><pre id="conflict-review"></pre><button type="button" id="adopt-reviewed">Use reviewed server version</button></details>
+      <details id="release-state-review-section" hidden><summary>Review local and current server state</summary><p>Review both documents, pending input, and server session state before choosing the server version. Pending input stays in this browser.</p><pre id="release-state-review"></pre><button type="button" id="adopt-release-state">Use reviewed server state</button></details>
+      <details id="large-state-review-section" hidden><summary>Review a large session state</summary><p>Review every page of the complete local and server documents, pending input, and server session state. The text remains in this browser and is not saved or sent elsewhere.</p><button type="button" id="prepare-large-review">Prepare complete review</button><p id="large-review-progress" role="status"></p><pre id="large-review-page"></pre><button type="button" id="previous-large-review" disabled>Previous page</button><button type="button" id="next-large-review" disabled>Next page</button><button type="button" id="adopt-large-review" disabled>Use reviewed server state</button><button type="button" id="cancel-large-review">Cancel review</button></details>
+      <details id="release-review-section" data-page="engagement-heading"><summary>Review state that blocks session release</summary><p>Mapping and contract evidence is temporary session state. Clearing it removes these results and may change readiness; it does not change the engagement document. Canceling a pending save does not mark the document saved; canceling a pending import discards that staged import.</p><pre id="release-review"></pre><button type="button" id="clear-release-evidence">Clear reviewed mapping and contract evidence</button><button type="button" id="cancel-reviewed-save">Cancel reviewed pending save</button><button type="button" id="cancel-reviewed-import">Cancel reviewed pending import</button></details>
+      <details id="intake-panel" class="bp-delivery">
+        <summary>Prepare a meeting from an intake file or form</summary>
+        <p id="intake-pattern-hint" class="bp-hint">This form suggests questions about orders and payments. Review them before adding anything. Everything stays on this computer and no AI is used.</p>
+        <form id="intake-guided" novalidate>
+          <div class="bp-intake-top">
+            <div><p id="intake-current-process" class="bp-pane-label"></p><h3>Meeting intake</h3></div>
+            <button type="button" id="intake-example">Try fictional details</button>
+          </div>
+          <p>Customer reference <strong id="intake-customer"></strong> · Leave unknown details blank.</p>
+          <div class="bp-intake-grid">
+            <label>Meeting pattern <select name="process" id="intake-process-select">
+              <option value="order_to_cash">Order to cash (orders and payments)</option>
+              <option value="purchase_to_pay">Purchase to pay (purchase orders, receipts and vendor bills)</option>
+            </select></label>
+          </div>
+          <fieldset>
+            <legend>1. Which systems are involved?</legend>
+            <div class="bp-intake-grid">
+              <label>Source system <input name="source" maxlength="500" placeholder="e.g. Northwind Storefront"></label>
+              <label>Target system <input name="target" maxlength="500" placeholder="e.g. Order processing"></label>
+              <label>ERP for the questions <select name="erp">
+                <option value="">Unknown · use general questions</option>
+                <option value="netsuite">NetSuite</option><option value="business_central">Business Central</option><option value="other">Other ERP</option>
+              </select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. What would make this work?</legend>
+            <p class="bp-hint">Use one line per item. Stated facts still need a person to confirm them.</p>
+            <div class="bp-intake-grid">
+              <label>Goals <textarea name="outcomes" rows="3" placeholder="Reconcile every paid order"></textarea></label>
+              <label>Outside scope <textarea name="exclusions" rows="3" placeholder="Store hardware"></textarea></label>
+              <label>Samples to request <textarea name="missingSamples" rows="3" placeholder="Partial refund export"></textarea></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Volumes and cutoff</legend>
+            <div class="bp-intake-grid">
+              <label>Legal entities <input name="entityCount" inputmode="numeric" maxlength="10"></label>
+              <label><span id="intake-volume-label">Orders per month</span> <input name="monthlyVolume" inputmode="numeric" maxlength="10"></label>
+              <label>Currency codes <input name="currencies" placeholder="USD, CAD"></label>
+              <label><span id="intake-cutoff-label">Daily close time</span> <input name="time" type="time"></label>
+              <label>Time zone <input name="timeZone" maxlength="64" placeholder="America/Denver"></label>
+            </div>
+          </fieldset>
+          <div class="bp-finish-actions">
+            <button type="submit" class="bp-primary" id="intake-preview">Review meeting intake</button>
+            <button type="button" id="intake-clear">Clear form</button>
+          </div>
+          <p class="bp-hint">This form is separate from the engagement. After review, use Download private intake to keep it.</p>
+        </form>
+        <form id="intake-form">
+          <h3>Already have an intake file?</h3>
+          <label>Intake file · JSON or CSV <input id="intake-file" type="file" accept=".json,.csv,application/json,text/csv" required></label>
+          <p class="bp-hint">For CSV, use the two columns in the template. Include customerRef and enter each goal, exclusion and missing sample on its own row. Use an ERP code of netsuite, business_central or other. 64 KiB maximum.</p>
+          <div class="bp-finish-actions">
+            <button type="submit" id="intake-check">Check intake file</button>
+            <button type="button" id="intake-blank">Download blank intake form</button>
+            <button type="button" id="intake-csv">Blank CSV template</button>
+          </div>
+        </form>
+        <p id="intake-message" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="intake-review" hidden>
+          <h3 id="intake-review-title" tabindex="-1">Review meeting intake</h3>
+          <div class="bp-finish-actions">
+            <button type="button" id="intake-save">Download private intake</button>
+            <button type="button" id="intake-list">Download preparation list (internal)</button>
+          </div>
+          <p class="bp-hint">The intake file contains the original inputs. Your wording becomes part of the engagement only when you add it. The preparation list includes only questions already added.</p>
+          <div id="intake-process">
+            <h4>Proposed engagement text</h4><ul id="intake-context"></ul>
+          </div>
+          <div class="bp-intake-top">
+            <h4 id="intake-questions-title">Proposed questions</h4>
+            <div class="bp-finish-actions">
+              <button id="intake-select-questions" type="button">Select all questions</button>
+              <button id="intake-clear-questions" type="button">Clear question selection</button>
+            </div>
+          </div>
+          <ul id="intake-questions"></ul>
+          <div class="bp-finish-actions">
+            <button type="button" id="intake-apply" class="bp-primary">Add chosen items</button>
+            <span id="intake-selected" role="status"></span>
+          </div>
+          <div id="intake-notes"></div>
+        </div>
+      </details>
+      <details id="agenda-panel" class="bp-delivery">
+        <summary>Open decisions and follow-ups</summary>
+        <p class="bp-hint">Lists what still needs a person, worked out from the records. To change an item, change its record. Dates and draft wording stay on this page until you download them. Nothing is sent.</p>
+        <div class="bp-finish-actions">
+          <button type="button" id="agenda-refresh">List open decisions</button>
+          <button type="button" id="agenda-meeting" aria-controls="meeting-preview" aria-expanded="false" disabled>Meeting agenda</button>
+          <button type="button" id="agenda-draft">Prepare drafts</button>
+          <button type="button" id="agenda-dates">Download dates file</button>
+          <label>Load dates file <input id="agenda-file" type="file" accept=".json,application/json"></label>
+        </div>
+        <p id="agenda-message" role="status" aria-live="polite"></p>
+        <div id="agenda-ineligible-dates" class="bp-version bp-version-warning" role="status" hidden>
+          <p id="agenda-ineligible-dates-text"></p>
+          <button type="button" id="agenda-remove-ineligible-dates">Remove these dates</button>
+        </div>
+        <section id="meeting-preview" class="bp-internal" hidden aria-labelledby="meeting-title">
+          <p class="bp-pane-label">Internal only · Keep this view private</p>
+          <h3 id="meeting-title" tabindex="-1">Decisions for the meeting</h3>
+          <p id="meeting-count"></p>
+          <div class="bp-finish-actions">
+            <button type="button" id="copy-meeting-summary">Copy plain-text summary</button>
+          </div>
+          <div id="meeting-items"></div>
+          <button type="button" id="agenda-return" hidden>Back to agenda</button>
+        </section>
+        <ol id="agenda-list"></ol>
+        <div id="agenda-drafts" hidden></div>
+      </details>
+<!-- WORKBENCH_VIEW -->      <div class="bp-finish-grid">
+        <section id="save-private-card" class="bp-finish-card" aria-labelledby="save-private-heading">
+          <h3 id="save-private-heading">Save private work</h3>
+          <p id="save-guidance" tabindex="-1">Keep this file private. Store it in an approved location, then confirm below.</p>
+          <div id="private-dates-option">
+            <label id="include-dates-label" hidden><input id="include-dates" type="checkbox" checked aria-describedby="private-dates-scope private-dates-detail"> Include tracking dates</label>
+            <p id="private-dates-scope" role="status">No open tracking dates to include (0 included · 0 omitted)</p>
+            <p id="private-dates-detail" hidden></p>
+            <div class="bp-finish-actions">
+              <button type="button" id="refresh-save-dates" hidden>Refresh open decisions</button>
+              <button type="button" id="save-dates-separately" class="bp-link" hidden>Go to separate dates download</button>
+            </div>
+          </div>
+          <p class="bp-hint">Download estimates separately. Follow-up recipients, drafts and review choices stay on this page.</p>
+          <div id="pending-fields" class="bp-version bp-version-warning" hidden>
+            <strong>Apply these fields before saving</strong>
+            <div id="pending-actions" class="bp-finish-actions"></div>
+          </div>
+          <div class="bp-finish-actions">
+            <button type="button" id="download" class="bp-primary" aria-describedby="private-dates-scope save-step">Prepare download</button>
+            <button type="button" id="save-folder" hidden aria-describedby="private-dates-scope folder-hint">Save to a folder</button>
+            <button type="button" id="confirm-save" disabled>I stored the downloaded revision</button>
+            <button type="button" id="cancel-save" disabled>Cancel pending save</button>
+          </div>
+          <p id="folder-hint" hidden class="bp-hint">Choose a private, approved folder. Each save creates a new file. A shared or synced folder may expose your work.</p>
+          <p id="save-message" tabindex="-1" role="status"></p>
+          <p class="bp-hint" id="save-step">Prepare a download first. Confirm only after storing that exact file.</p>
+          <div id="verify-saved-copy" class="bp-verify-copy" hidden>
+            <h4>Check my saved copy (optional, local only)</h4>
+            <p class="bp-hint">Pick the file you stored to verify it matches the exact saved bytes, including any tracking dates. Checking never replaces your open draft and never confirms storage for you.</p>
+            <div class="bp-verify-controls">
+              <label>Saved file to check <input id="verify-copy-file" type="file" accept=".json,application/json"></label>
+              <button type="button" id="verify-copy-button">Check my saved copy</button>
+            </div>
+            <p id="verify-copy-result" role="status" aria-live="polite"></p>
+          </div>
+          <div id="stale-save-receipt-section" hidden><p>This local download receipt no longer matches the last reviewed server save. Discarding the receipt does not remove a downloaded file or cancel any server save.</p><pre id="stale-save-receipt"></pre><button type="button" id="discard-stale-save-receipt">Discard this stale local receipt</button></div>
+        </section>
+        <section id="external-review-card" class="bp-finish-card" aria-labelledby="external-review-heading">
+          <h3 id="packages-heading"><span id="external-review-heading">Create a review package</span></h3>
+          <p class="bp-hint" id="package-includes">Choose a frozen version and who will read it. Check the files before downloading.</p>
+          <label>Baseline for package <select id="package-baseline"></select></label>
+          <label>Package audience <select id="package-audience" required><option value="" selected>Select an audience</option><option value="internal_full">Internal</option><option value="external_review">External review</option></select></label>
+          <div id="package-version" class="bp-version" hidden>
+            <strong id="package-version-text" role="status"></strong>
+            <details id="package-changes" hidden><summary>Review changes</summary><p id="package-differences"></p></details>
+            <div id="package-version-actions" hidden>
+              <button type="button" id="package-freeze">Freeze updated version</button>
+              <button type="button" id="package-use-earlier">Use this earlier version</button>
+            </div>
+          </div>
+          <p id="package-next" class="bp-hint" role="status" hidden></p>
+          <button type="button" id="generate-package" disabled aria-describedby="package-version-text package-next package-refreeze-notice">Generate package</button>
+          <p id="package-audience-banner" role="status"></p>
+          <p id="package-refreeze-notice" class="bp-sensitivity-refreeze" role="status" aria-live="polite" hidden></p>
+          <label><span id="package-file-label">Artifact</span><select id="package-artifact" disabled></select></label>
+          <p id="reader-status" role="status"></p>
+          <div id="package-reader" hidden>
+            <div class="bp-reader-bar">
+              <div><p id="reader-progress"></p><h4 id="reader-title" tabindex="-1"></h4></div>
+              <div><button type="button" id="reader-previous">← Previous</button>
+                <button type="button" id="reader-next">Next →</button></div>
+            </div>
+            <div id="reader-guide"></div>
+            <article id="package-document" aria-labelledby="reader-title"></article>
+            <details id="reader-raw"><summary>Show the raw file</summary>
+              <pre id="package-preview" aria-label="Package artifact text preview"></pre>
+            </details>
+          </div>
+          <p id="download-version" class="bp-version" hidden></p>
+          <section id="export-check-card" class="bp-export-check-card" aria-label="Pre-export check" hidden>
+            <p id="export-check-summary" class="bp-export-check-summary"></p>
+            <p id="export-check-detail" class="bp-hint"></p>
+          </section>
+          <div class="bp-finish-actions">
+            <button type="button" id="open-recipient-view" class="bp-primary" hidden>What the recipient sees</button>
+            <button type="button" id="copy-package-summary" disabled>Copy plain-text summary</button>
+            <button type="button" id="download-artifact" disabled>Download displayed artifact</button>
+            <button type="button" id="download-package-zip" disabled>Download package (.zip)</button>
+          </div>
+          <details id="delivery-panel" class="bp-delivery">
+            <summary>Formal issue and delivery check (private)</summary>
+            <p class="bp-hint">Use this when you send a package and expect a formal response. To share a package for discussion only, download it above. Receipts are private records: keep them with the private master and do not send them. The names are what you type here. They do not prove who prepared, reviewed or answered.</p>
+            <form id="delivery-issue-form">
+              <h4>1. Prepare for issue</h4>
+              <p class="bp-hint">Use the exact external ZIP you will send for the baseline chosen above.</p>
+              <div id="delivery-generated" hidden>
+                <label><input id="delivery-use-generated" type="checkbox" aria-describedby="delivery-generated-name"> Use the generated external ZIP</label>
+                <p id="delivery-generated-name"></p>
+                <small>This uses the same bytes as Download package. You still need to store the ZIP and review it before sending.</small>
+              </div>
+              <label>External review ZIP to send <input id="delivery-issue-zip" type="file" accept=".zip,application/zip" required></label>
+              <label>Prepared by <input id="delivery-preparer" maxlength="2000" required></label>
+              <label>Reviewed by (someone else) <input id="delivery-reviewer" maxlength="2000" required></label>
+              <label>Review date <input id="delivery-review-date" type="date" required></label>
+              <label>Delivery reference (the message or ticket that will carry the ZIP) <input id="delivery-reference" maxlength="2000" required></label>
+              <label><input id="delivery-preview-reviewed" type="checkbox" required> The reviewer read the package preview</label>
+              <button type="submit">Download issue receipt</button>
+            </form>
+            <form id="delivery-check-form">
+              <h4>2. Check a delivered ZIP</h4>
+              <label>Delivered ZIP (or its package-manifest.json) <input id="delivery-check-package" type="file" accept=".zip,application/zip,.json,application/json" required></label>
+              <label>Issue receipt <input id="delivery-check-issue" type="file" accept=".json,application/json" required></label>
+              <label>Response receipt (if there is a response) <input id="delivery-check-response" type="file" accept=".json,application/json"></label>
+              <label>Delivery reference, copied from the sent message or ticket <input id="delivery-check-reference" maxlength="2000"></label>
+              <button type="submit">Check delivery</button>
+            </form>
+            <details>
+              <summary>Rebuild a response receipt</summary>
+              <form id="delivery-rebuild-form">
+                <p class="bp-hint">Use this only if the receipt was lost after the response was saved. It records no new response. If two packages were generated before the response, the Workbench cannot tell which one was answered, so check the reply yourself.</p>
+                <label>Saved External response <select id="delivery-rebuild-acceptance" required></select></label>
+                <label>The ZIP it answered <input id="delivery-rebuild-zip" type="file" accept=".zip,application/zip" required></label>
+                <label>Issue receipt for that ZIP <input id="delivery-rebuild-issue" type="file" accept=".json,application/json" required></label>
+                <label>Date of the response <input id="delivery-rebuild-date" type="date" required></label>
+                <label><input id="delivery-rebuild-confirmed" type="checkbox" required> A reviewer compared the reply, its date and this exact ZIP</label>
+                <button type="submit">Download response receipt</button>
+              </form>
+            </details>
+            <p id="delivery-result" role="status" aria-live="polite"></p>
+          </details>
+          <details id="materials-panel" class="bp-delivery">
+            <summary>Prepare delivery materials</summary>
+            <p class="bp-hint">Makes files from the baseline chosen above. Nothing is sent, and no task is created anywhere else. The panel also reads the files chosen under "Check a delivered ZIP".</p>
+            <h4>For the client</h4>
+            <p class="bp-hint">One printable page that goes with the External package and does not replace it. Squire has not approved this layout yet, so the page says so.</p>
+            <div class="bp-finish-actions"><button type="button" id="materials-brief">Preview client brief</button></div>
+            <h4>For Squire only</h4>
+            <p class="bp-hint">Effort in minutes for each piece of work in the baseline. No rates or prices. The worksheet is not stored in the engagement, so download it before you change the baseline or close the session.</p>
+            <label>Continue from a saved worksheet <input id="materials-estimate-file" type="file" accept=".json,application/json"></label>
+            <div class="bp-finish-actions"><button type="button" id="materials-estimate-open">Open estimate worksheet</button></div>
+            <form id="materials-estimate" hidden></form>
+            <p class="bp-hint">The delivery pack holds work items, settings and acceptance tests as CSV files, with a walkthrough. It stays an internal draft until the client response and the readiness checks are current. It does not change any system.</p>
+            <div class="bp-finish-actions"><button type="button" id="materials-pack">Preview delivery pack</button></div>
+            <p class="bp-hint">The change report compares an earlier baseline with the one chosen above. It lists the work, estimates and tests to check again.</p>
+            <label>Earlier baseline <select id="materials-before"></select></label>
+            <div class="bp-finish-actions"><button type="button" id="materials-impact">Compare baselines</button></div>
+            <p id="materials-message" role="status" aria-live="polite"></p>
+            <div id="materials-output" hidden></div>
+          </details>
+        </section>
+      </div>
+      <section aria-labelledby="import-heading">
+        <h3 id="import-heading">Compare an import</h3>
+        <label>Engagement or older Blueprint v1 file <input id="import-file" type="file" accept=".json,application/json"></label>
+        <button type="button" id="analyze-import">Analyze file</button>
+        <p id="import-comparison" role="status" hidden></p>
+        <pre id="import-result" aria-live="polite"></pre>
+        <div id="stale-import-section" hidden><p>This local analysis no longer matches the reviewed server analysis. Discarding it does not cancel a server import.</p><button type="button" id="discard-stale-import">Discard stale local analysis</button></div>
+        <div class="bp-finish-actions"><button type="button" id="cancel-import" disabled>Cancel analysis</button>
+        <button type="button" id="replace-import" disabled>Replace current draft</button>
+        <button type="button" id="new-import" disabled>Open as another session</button></div>
+      </section>
+      <section id="session-actions" aria-labelledby="session-actions-heading">
+        <h3 id="session-actions-heading">Finish this session</h3>
+        <div class="bp-finish-actions"><button type="button" id="inspect-session">Check server session</button><button type="button" id="fence-recovery" hidden>Stop earlier session requests</button></div>
+        <p>Save a private copy first. Discard clears the fields waiting for Apply. Release closes this session and removes its working copy from memory.</p>
+        <div class="bp-finish-actions"><button type="button" id="discard-pending" class="bp-danger">Discard unsubmitted input</button><button type="button" id="discard-session" class="bp-danger">Release and discard this session</button></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="recipient-rehearsal-dialog" class="bp-recipient-dialog" aria-labelledby="recipient-view-title">
+    <header id="recipient-version-bar" class="bp-recipient-header">
+      <div class="bp-recipient-meta">
+        <p class="bp-pane-label">External review · Read-only recipient preview</p>
+        <h2 id="recipient-view-title">What the recipient sees</h2>
+        <p id="recipient-version-summary" class="bp-recipient-version"></p>
+      </div>
+      <div class="bp-recipient-exit">
+        <button type="button" id="close-recipient-view">Exit recipient view</button>
+      </div>
+    </header>
+    <p class="bp-recipient-notice" id="recipient-non-approval-note">For business review only — built strictly from verified External package files. Private notes and unshared records are excluded, and viewing or rehearsing never approves or signs off on work.</p>
+    <div class="bp-recipient-layout">
+      <aside class="bp-recipient-sidebar" aria-label="Sponsor review route">
+        <section class="bp-recipient-briefing" aria-labelledby="recipient-briefing-heading">
+          <h3 id="recipient-briefing-heading">What you are being asked to review</h3>
+          <ul id="recipient-briefing-list"></ul>
+        </section>
+        <nav class="bp-recipient-stops" id="recipient-stops" aria-label="Review stops"></nav>
+        <section class="bp-recipient-stop-detail" aria-live="polite">
+          <h3 id="recipient-stop-heading"></h3>
+          <p id="recipient-stop-prompt" class="bp-hint"></p>
+          <div id="recipient-stop-passages" class="bp-recipient-passages"></div>
+        </section>
+      </aside>
+      <section class="bp-recipient-reader" aria-labelledby="recipient-passage-banner">
+        <p id="recipient-passage-banner" class="bp-recipient-passage-banner"></p>
+        <article id="recipient-passage-doc" class="bp-recipient-doc"></article>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

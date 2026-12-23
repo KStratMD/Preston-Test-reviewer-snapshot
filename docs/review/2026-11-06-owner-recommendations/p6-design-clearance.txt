@@ -1,0 +1,45 @@
+Now the hosting spec and plan.Now let me verify a few specific source claims: persistence.ts (H0 importer), the records.ts for external alias format, and check the P6-r2-review.txt.I have completed a full static read of all five current P6 documents, the historical Sol report, the initial Opus review, and the relevant base source. Here is my verdict.
+
+---
+
+## Verdict: CLEAR
+
+The P6 correction set is technically coherent as an owner-decision proposal. Both prior blockers (B1, B2) and all ten should-fixes (SF1–SF10) plus the minor notes are resolved as documentation corrections. No introduced contradiction or actionable static drafting defect remains. The open items are explicitly owner/counsel/engineering gates, not defects.
+
+### Blocker verification
+
+**B1 (bridge revival) — resolved.** P2's `acceptanceState` filters to `!revokedAt && !supersededById` per baseline and picks the last array entry regardless of participant (`baselines.ts:83–85`); `supersedes` requires an unsuperseded same-baseline predecessor (`baselines.ts:74`). The draft now specifies a selected-only bridge: only the currently selected participant's events produce P2 rows (P6:102); the first bridge refuses any live unmapped row with `bridge_mapping_invalid` (P6:102); thereafter at most one live mapped row per baseline (P6:102); an already-revoked selected row is not revived (P6:104). Plan:209 adds the B-unselected-reject→withdraw, manual-row, already-superseded-predecessor and per-batch live-row regression tests. This is internally consistent: if only selected events create rows and first-bridge sweeps unmapped rows, the P2 last-entry will always be the selected participant's current row.
+
+**B2 (retired-engagement erasure deadlock) — resolved.** Terminal retirement atomically deletes every engagement identity/principal/actor/reverse mapping before grants end, retaining only counts/head/reference checkpoint and a non-identifying generation marker (Hosting:90, P6:126). A retired unmapped registration is excluded from erasure's affected-authority set (P6:116, Hosting:90). Plan:228 tests the one-retired-plus-one-open regression succeeding with open-only authority. This breaks the deadlock: a retired engagement has no identity mappings to require authority over.
+
+### Should-fix verification (source-checked)
+
+- **SF1:** Deployment events use random per-segment `dpa_` aliases with deletable private mappings; unknown/retired-resource refusals use anonymous codes; both alias scopes are in the erasure inventory (P6:122, Hosting:90, Plan:126). No stable cross-segment pseudonym is implied.
+- **SF2:** Bridge mapping is staff-local alongside the P2 file, excluded from `transact`/`StoreDelta` (P6:100, Plan:144, Hosting:90). The prior contradiction between Plan staging and P6 custody is gone.
+- **SF3:** Single signature `contributionToResponseEdit(contribution, { questionId, recordedByRole })` consistent between P6:88 and Plan:187. Dual validation with `draftSchema('response')` (authoring.ts:25 exports it) AND `EngagementEditSchema` (authoring.ts:40). The `add_record` generic map at authoring.ts:46 does not validate response fields, so the dual check is genuinely necessary. `evidenceLabel:'reported'` is valid (document.ts:8). `sourceRef:'collab:'+id` fits `Text` (≤20,000 chars).
+- **SF4:** Permission matrix now has `close_engagement` (admin), `expire_deployment_segment` (deployment authority, no role) and `export_participant` (maintenance admin) rows (P6:43–44, 61; Plan:125).
+- **SF5:** Guarded `end_grant` for another maintenance admin while one qualifying admin remains (`endsAt > finalExpiry`, strict); self/last-admin removal refused (P6:67, Plan:125).
+- **SF6:** `DecisionFence` adds `commandId`, `expectedLatestDecisionId`, `expectedDecisionVersion`; compared inside the transaction; reused/stale commands refuse (P6:96, Plan:204).
+- **SF7:** `exportParticipant` returns one participant's filtered record via own-export filter, audited as admin, never customer impersonation (P6:130, Hosting:86, Plan:211).
+- **SF8:** Verification is read-only, returns proposed principal/index delta; staging happens only in the successful registration/redemption transaction (P6:73, Plan:85).
+- **SF9:** Selection is per baseline; no cross-baseline revocation (P6:106). P2 `revoke_acceptance` (authoring.ts:453–457) is used only on the selected same-baseline row.
+- **SF10:** Publisher rejects empty/unsorted/duplicate `deliverableRefs` and blank tolerance `value`, preserving nonblank original bytes. Verified against projection.ts:186–189 which sorts, uniques and omits blank values identically (P6:34, Plan:156).
+
+**Minor notes:** Hosting:3 now names the actual NOT CLEAR review rather than implying clearance. ID prefixes `cnd_`, `cmd_`, `reg_`, `dpa_` are pinned (Plan:83) and do not collide with existing P2 prefixes (records.ts:10–25). Redeemed token hash/identifier association deleted in the successful transaction (Plan:174, Hosting:74). `exportOwn`/`exportParticipant` completion deferred to PR-B (Plan:147, 211). Lazy principal kind checks at authorization use, not only context construction (Plan:148).
+
+### Independent contradiction pass
+
+- All source references in the design-review record (baselines.ts:74,83–85; projection.ts:186–189; authoring.ts:25,46; document.ts:25) are accurate.
+- `applyEdit` (authoring.ts:331), `draftSchema` (authoring.ts:25), `EngagementEditSchema` (authoring.ts:40), `recordAcceptance`/`acceptanceState`/`AcceptanceInput` (baselines.ts:62,64,80), `projectBaseline`/`audienceProjectionDigest`/`ProjectedPackageModel` (projection.ts:199,209,28) all exist and are exported. The engagement index.ts re-exports them via `export *`.
+- `MAX_STRING_CHARS = 20000` (bounds.ts:6) matches the draft's contribution bound. `AUDIT_CAPACITY = 100_000` is internally consistent. Token TTL math (259,200,000 ms / 604,800,000 ms) is correct.
+- `persistence.ts:19–25,50–54` confirms no response-file importer exists, validating the S11/H0 correction.
+- ZOD-EXPORTS-EVIDENCE.json confirms zod 4.6.7 is installed with `./v4` and `./v4/core` source exports. The plan correctly treats zod as an existing dependency and proposes no new dependency.
+- The draft.patch line counts (175/152/269/73/24) match the current files exactly.
+- Half-open interval semantics (`createdAt <= now < endsAt`, `endsAt > finalExpiry`) are applied consistently across P6:65–67, Plan:34, 125.
+- The per-publication acceptance model (collaboration store) vs per-baseline acceptance (P2) is bridged coherently: the store tracks per-publication sequences that don't cross-supersede; the bridge selects one at a time and manages P2 supersession explicitly.
+
+### Non-blocking limits and owner choices (not defects)
+
+The following remain explicitly open and are not static drafting defects: K1–K11 owner decisions; counsel confirmation of retention maxima and free-text erasure; runtime boundary enforcement mechanism (Plan:246 explicitly says stop if it cannot be enforced); durable staff-local pair installation; lost-admin recovery; deployment-segment rollover/capacity; durable registration generation allocation; Copilot request method. The draft correctly labels these as preimplementation gates and does not claim they are resolved by inference.
+
+No tests ran; this is a static documentation review against source at base SHA `2b6da03c`.

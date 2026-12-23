@@ -1,0 +1,56 @@
+# Opus 5.5 final confirmation: Codex recommendations v3 (evidence snapshot Nov 2)
+
+## Verdict: AGREE. Full recommendation agreement
+
+All five wording fixes from the round-2 review are in v3. Comparing v2 and v3 line by line, the only other change is the header label. The condition for full agreement is met.
+
+## Fix-by-fix check against v3
+
+| # | Item | v3 text | Result |
+|---|---|---|---|
+| 1 | **P4‑Q5** (v3:26) | "lean toward full data-use spec section6 admission: answer every row; locally inapplicable rows are marked N/A with a reason, never removed. A lighter local-only review remains a labelled owner alternative." | **Met.** The ambiguous word "adapted" is gone. The question stays deferred. The Reason line was only reworded ("local execution changes risks but does not remove…"); its meaning is the same. |
+| 2 | **K3** (v3:47) | "Retain separate hosted content and evidence keys as reviewed; the offline exact evidence interval is 2,191 days, pending counsel confirmation of the proposed six-year period." | **Met.** The two-key design is kept and the interval matches P6P:26. "Proposed six-year" is slightly more careful than my wording. |
+| 3 | **K7** (v3:51) | (a) "blockers3–7 AS WRITTEN IN FULL, including blocker5 bridge-signature re-review, K11 authority/adoption, durable local-pair installation, registration-generation allocation and finite non-identifying retired metadata". (b) "No existing authorization covers P6 implementation as of this review". | **Met.** The parenthetical was replaced as specified. Removing the old blocker 3/4/6/7 summary loses nothing: "as written in full" covers those blockers, and v3:61–64 still states each one. The added "as of this review" is consistent with our rule of making no claims about live state. "Existing explicit authorization persists within its scope", "do not create repeated permission requests" and "or require owner to type hashes" are unchanged. |
+| 4 | **Documentation-only proposals** (v3:64) | "…registration generation allocation/restart/overflow,finite non-identifying retired-registration metadata,runtime FS/process/network denial…" | **Met.** |
+| 5 | **Numeric policy** (v3:62) | "…for Opus review and owner approval before P6 implementation." | **Met.** It is now consistent with K7. |
+
+## Check for unrelated changes
+
+Comparing v2 and v3 line by line, the only differences are lines 26, 47, 51, 62, 64 and the header (v3:2, "revision 2" → "revision 3"). Everything else is byte-identical: P3, P4 Q1–Q4 and Q6–Q11, P5 D0–D11, K1, K2, K4–K6, K8–K11, the effect statements, business readiness, predecessor cleanup, maintenance recovery, erasure, the Copilot route, the closing note and the priority proposal. This matches disposition-r2's statement "All other advice unchanged".
+
+One non-blocking nit: v3:2 still reads "revision 3 … after the first Opus review", where "after the second Opus review" would be accurate. It is only a label and affects no advice, so it doesn't block agreement.
+
+## Preservation checks
+
+- **Owner choices remain OPEN:**
+  - v3:2 says "None is selected or authorized", and v3:67 says "No option recorded".
+  - All six owner forks are intact:
+    1. P4‑Q3 is still a lean, not a selection (v3:24).
+    2. P4‑Q4 A/B, where any existing-agreement exception needs an owner/counsel amendment (v3:25).
+    3. D3/D2 A/B at L0 (v3:32–33).
+    4. K8 A / hold / B, where B commissions a plan revision (v3:52).
+    5. Gate mapping, which needs a reviewed plan revision (v3:61, 63, 64).
+    6. The D8 and D10 values, reconfirmed at the gate (v3:38, 40).
+- **Preimplementation gates are kept:**
+  - The global gate is unchanged (v3:51, 56, 61–64, 73).
+  - Counsel and erasure must still be settled before P6 implementation. Synthetic work is not exempt (v3:63).
+  - K11 must still be settled before implementation starts (v3:73).
+  - The fixes make the gate list *more* complete, not less.
+- **No repeated routine approvals and no owner-typed hashes:** this is kept word for word in K7 (v3:51). Agents record the plan identities, and the owner approves that identified scope.
+- **Per-merge, per-slice, publication and live approvals:** all still require their own approval (v3:12, 27, 42, 51, 67, 74).
+
+## Spot checks
+
+I did not reopen the source packet. Each fix uses wording from the round-2 review, which already cited the sources (DU:103; HOST:146, 76‑77, 122; P6P:26; P6R:61–62; HOST:102; P6D:126). Phrasing K7 as "AS WRITTEN IN FULL" means it does not depend on my list of blocker 5's parts being complete.
+
+## Scope of this agreement
+
+This records full **recommendation agreement** between Codex and Opus on v3 of the advice, and nothing more:
+
+- It is not an owner selection on any item.
+- It is not approval to run, merge, publish or implement anything, and it is not counsel approval.
+- It makes no claim about the current state of repositories, PRs, credentials or CI.
+
+The owner alone decides the six forks and every gate.
+
+**No remaining delta.**

@@ -1,0 +1,106 @@
+{
+  "attachments": [],
+  "capabilities": [],
+  "context": {
+    "currentProcess": "Saves are emailed between staff",
+    "customerRef": "synthetic-custody-ref",
+    "deliveryProcess": "Scope review",
+    "profile": "business_only",
+    "purpose": "Practise comparing saved engagement files",
+    "responsibleStaffRole": "engagement_lead",
+    "title": "Synthetic custody comparison engagement"
+  },
+  "decisions": [],
+  "delivery": {
+    "acceptanceCriteria": [],
+    "changeRequests": [],
+    "commercialInputs": {
+      "disposition": "unknown"
+    },
+    "deliverables": [],
+    "milestones": []
+  },
+  "discovery": {
+    "contradictions": [],
+    "followUps": [],
+    "interviewNotes": "",
+    "questions": [],
+    "responses": []
+  },
+  "engagementId": "eng_dc000001",
+  "engagementSchemaVersion": 1,
+  "evidence": [],
+  "format": "squire-engagement",
+  "history": {
+    "acceptances": [],
+    "baselines": []
+  },
+  "links": [],
+  "revision": {
+    "number": 4,
+    "parentDigest": null,
+    "savedAt": "2026-09-16T12:30:00.000Z",
+    "updatedAt": "2026-09-16T12:00:00.000Z"
+  },
+  "scope": {
+    "assumptions": [],
+    "constraints": [],
+    "dependencies": [],
+    "exclusions": [
+      {
+        "id": "exc_dc000003",
+        "shareable": false,
+        "statement": "Payroll",
+        "status": "active"
+      }
+    ],
+    "inclusions": [],
+    "options": [],
+    "outcomes": [
+      {
+        "id": "out_dc000002",
+        "shareable": false,
+        "statement": "One authoritative engagement save per engagement",
+        "status": "active"
+      }
+    ],
+    "requirements": [],
+    "risks": [],
+    "unknowns": []
+  },
+  "technical": {
+    "architecture": {
+      "diagramText": "",
+      "summary": ""
+    },
+    "implementationNotes": "",
+    "importDispositions": [],
+    "mappings": [],
+    "notApplicable": [],
+    "objects": [],
+    "operatingNotes": "",
+    "ownership": [],
+    "rules": [],
+    "securityRequirements": [],
+    "systems": [],
+    "transports": [],
+    "v1": {
+      "adapterRequirements": [],
+      "backlog": [],
+      "blockers": [],
+      "exceptions": [],
+      "exclusions": [],
+      "goals": [],
+      "metadata": {},
+      "openQuestions": [],
+      "outcomes": [],
+      "testPlan": {
+        "acceptance": [],
+        "fixtureSets": [],
+        "goldenRecords": [],
+        "tolerances": {}
+      },
+      "transformations": []
+    }
+  }
+}

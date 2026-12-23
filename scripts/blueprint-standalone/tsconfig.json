@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [],
+  "files": [
+    "../../src/blueprint/collaboration/validateExternalProjection.ts",
+    "../../src/blueprint/discovery/extraction/workerJob.ts",
+    "../../src/blueprint/practice/server.ts",
+    "../../src/blueprint/practice/worker.ts",
+    "../../src/blueprint/workbench/server.ts",
+    "../../src/blueprint/workbench/worker.ts",
+    "../../src/blueprint/workbench/api.ts",
+    "../../src/blueprint/workbench/sessions.ts",
+    "../../src/blueprint/workbench/compute.ts",
+    "../../src/blueprint/engagement/authoring.ts",
+    "../../src/blueprint/standalone/launch.ts"
+  ],
+  "compilerOptions": {
+    "rootDir": "../../src",
+    "declaration": false,
+    "sourceMap": false
+  }
+}

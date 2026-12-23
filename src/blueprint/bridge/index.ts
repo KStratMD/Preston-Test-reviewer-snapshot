@@ -1,0 +1,14 @@
+export { createBridgeCoordinator, BridgePrecommitError } from './coordinator';
+export type { BridgeCoordinator, CommandResult, PrepareResult, RunView, OperationView } from './coordinator';
+export { createInertAdapter } from './inertAdapter';
+export type { BridgeAdapter, AdapterIdentity, InertWorld, AuthorityPort, KillSwitchPort, GrantRef, Resource } from './ports';
+export { refuseAllAuthority, engagedKillSwitch } from './ports';
+export { bindRun, reviewRun, stageRun, reconcileRun, withdrawRun } from './commands';
+export { activateRun } from './activate';
+export { observeRun } from './observe';
+export { deactivateRun } from './deactivate';
+export { prepareRun } from './prepare';
+export { verifyRunChain } from './records';
+export type { ChainResult } from './records';
+export { projectMapping, checkMappingEligibility, reconstructFieldMappings, ADMITTED_TRANSFORMATIONS } from './projection';
+export type { BridgeRecord, Descriptor, Anchor, RunState, RefusalCode } from './contracts';

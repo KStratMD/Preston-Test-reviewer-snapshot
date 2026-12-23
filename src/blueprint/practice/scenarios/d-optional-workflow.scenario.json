@@ -1,0 +1,270 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-optional-workflow",
+  "version": 1,
+  "title": "Optional: workflow approval boundary (simulation, synthetic)",
+  "synopsis": "Classify a static sequence of workflow events and the correction approval boundary. No workflow, task or session is created.",
+  "path": "optional",
+  "outcomeGroup": "optional",
+  "outcomeIds": [
+    "optional-workflow"
+  ],
+  "sourceIds": [
+    "workflow-central"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "set_context"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e4000001",
+    "revision": {
+      "number": 2,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-optional-workflow-ref",
+      "title": "Synthetic correction approvals (optional workflow)",
+      "purpose": "Learn a boundary with a synthetic example",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Learning activity only",
+      "currentProcess": "Not applicable to this activity"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "boundary",
+      "kind": "reasoning_only",
+      "title": "Who approves a correction",
+      "objective": "Separate recording an approval from executing a change.",
+      "instructions": [
+        "Read the workflow reference: the workflow service is an existing independent suite feature, reference only.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "wf-create",
+          "kind": "reason",
+          "prompt": "Does this activity create a workflow task or session?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: it classifies a static, bundled event sequence"
+            },
+            {
+              "id": "yes-task",
+              "text": "Yes, a task per event"
+            },
+            {
+              "id": "yes-session",
+              "text": "Yes, a workflow session"
+            }
+          ],
+          "correctChoiceId": "no"
+        },
+        {
+          "id": "wf-approve",
+          "kind": "next_safe_action",
+          "prompt": "A correction was proposed. What happens before any change?",
+          "choices": [
+            {
+              "id": "human",
+              "text": "A human approves it outside Blueprint"
+            },
+            {
+              "id": "auto",
+              "text": "Blueprint applies it automatically"
+            },
+            {
+              "id": "ignore",
+              "text": "Nothing; corrections apply themselves"
+            }
+          ],
+          "correctChoiceId": "human"
+        }
+      ],
+      "hints": [
+        "Simulations never create runtime objects.",
+        "Blueprint records; it never executes.",
+        "No task is created; a human approves outside Blueprint."
+      ],
+      "solution": [
+        "No task or session is created.",
+        "A human approves any correction outside Blueprint."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "classify-sequence",
+      "kind": "artifact",
+      "title": "Classify the event sequence",
+      "objective": "Classify three static event sequences.",
+      "instructions": [
+        "Open the workflow activity. Each event is a bundled static sequence.",
+        "Choose the safe next step for each.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [
+        {
+          "id": "wf-correction-proposed",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "workflow-sequence",
+            "eventId": "correction-proposed",
+            "outcomeId": "wait-for-human-approval"
+          }
+        },
+        {
+          "id": "wf-correction-approved",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "workflow-sequence",
+            "eventId": "correction-approved",
+            "outcomeId": "record-approval-only"
+          }
+        },
+        {
+          "id": "wf-status-refresh",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "workflow-sequence",
+            "eventId": "status-refresh",
+            "outcomeId": "no-task-created"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "wf-approved",
+          "kind": "reason",
+          "prompt": "A reviewer approved the correction. What does Blueprint do?",
+          "choices": [
+            {
+              "id": "record",
+              "text": "Record the approval; executing the change is outside Blueprint"
+            },
+            {
+              "id": "execute",
+              "text": "Execute the change"
+            },
+            {
+              "id": "notify",
+              "text": "Email the customer"
+            }
+          ],
+          "correctChoiceId": "record"
+        }
+      ],
+      "hints": [
+        "Waiting for approval means waiting.",
+        "Approval recorded is not approval executed.",
+        "Proposed: wait. Approved: record only. Status refresh: no task."
+      ],
+      "solution": [
+        "Proposed: wait for human approval.",
+        "Approved: record the approval only.",
+        "Status refresh: no task created."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

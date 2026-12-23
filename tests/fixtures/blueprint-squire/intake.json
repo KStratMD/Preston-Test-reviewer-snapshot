@@ -1,0 +1,15 @@
+{
+  "intakeVersion": 1,
+  "customerRef": "NORTHWIND",
+  "source": "Shopify Plus",
+  "target": "NetSuite",
+  "erp": "netsuite",
+  "process": "order_to_cash",
+  "entityCount": 3,
+  "monthlyVolume": 12000,
+  "cutoff": { "time": "23:00", "timeZone": "UTC" },
+  "currencies": ["USD", "CAD", "GBP"],
+  "outcomes": ["Finance closes daily revenue without manual journals"],
+  "exclusions": ["Store point-of-sale hardware"],
+  "missingSamples": ["Signed warehouse EDI sample", "Partial refund export"]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c1-package-external",
+  "title": "External review package from the same baseline",
+  "kind": "package_external",
+  "files": [
+    {
+      "name": "discovery.md",
+      "mediaType": "text/markdown",
+      "text": "# Discovery: Synthetic outfitters order flow (orientation)\n\n> Synthetic practice — not customer acceptance or runtime authority\n\n> Draft for review · baseline x-c1e000000001 · external review package · generated 2026-09-16T12:45:00.000Z · not a signed or legally approved document.\n\n## Purpose\n\nConfirm how paid web orders reach the ERP before month-end close\n\n## Outcomes\n\n- x-d10000000001: No paid web order is missing at close\n\n## Open items\n\nNo open items in the shared scope.\n\n## Questionnaire, responses, contradictions and provenance\n\nThis section is not included in the external review package.\n"
+    },
+    {
+      "name": "scope-proposal.md",
+      "mediaType": "text/markdown",
+      "text": "# Scope and proposal: Synthetic outfitters order flow (orientation)\n\n> Synthetic practice — not customer acceptance or runtime authority\n\n> Draft for review · baseline x-c1e000000001 · external review package · generated 2026-09-16T12:45:00.000Z · not a signed or legally approved document.\n\n> Generic headings; this is not a Squire template rendering.\n\n## Included work\n\n- x-d10000000002: Web order to ERP sales order design\n\n## Excluded work\n\n- x-d10000000003: Returns and exchanges\n\n## Requirements\n\n| Ref | Kind | Statement |\n|---|---|---|\n| x-d10000000000 | integration | Every paid web order appears in the ERP before close |\n\n## Decisions\n\nNo shared decisions.\n\n## Deliverables and responsibilities\n\n| Ref | Deliverable | Responsible role |\n|---|---|---|\n| x-d10000000004 | Order flow design | integration&#95;architect |\n\n## Milestones\n\nNo shared milestones.\n\n## Acceptance matrix\n\n| Ref | Criterion | Deliverable | Tolerance |\n|---|---|---|---|\n| x-d10000000005 | Paid-order counts match at close | x-d10000000004 | not required |\n\n## Traceability\n\n| From | Link | To |\n|---|---|---|\n| x-d10000000000 | satisfied&#95;by | x-d10000000004 |\n| x-d10000000002 | delivers | x-d10000000004 |\n\n## Open items\n\nNo open items in the shared scope.\n\n## Estimate basis and commercial inputs\n\nThis section is not included in the external review package.\n"
+    },
+    {
+      "name": "technical-handoff.md",
+      "mediaType": "text/markdown",
+      "text": "# Technical handoff: Synthetic outfitters order flow (orientation)\n\n> Synthetic practice — not customer acceptance or runtime authority\n\n> Draft for review · baseline x-c1e000000001 · external review package · generated 2026-09-16T12:45:00.000Z · not a signed or legally approved document.\n\n## Requirements to be delivered\n\n| Ref | Kind | Statement |\n|---|---|---|\n| x-d10000000000 | integration | Every paid web order appears in the ERP before close |\n\n## Systems, transport, ownership, mappings, tests, architecture and operating notes\n\nThis section is not included in the external review package.\n"
+    },
+    {
+      "name": "package-manifest.json",
+      "mediaType": "application/json",
+      "text": "{\n  \"manifestVersion\": 1,\n  \"packageId\": \"pkg_c1example_external_review\",\n  \"audience\": \"external_review\",\n  \"profile\": \"integration_design\",\n  \"baselineRef\": \"x-c1e000000001\",\n  \"generatorVersion\": 1,\n  \"templateVersion\": 1,\n  \"projectionVersion\": 1,\n  \"generatedAt\": \"2026-09-16T12:45:00.000Z\",\n  \"audienceProjectionDigest\": {\n    \"value\": \"5216367867845ad770a39064b19592b9e2e431adb84f3209e1e01a7c6be230de\",\n    \"covers\": \"typed projected content, profile, audience, projection/template versions and external references; excludes generation time, artifact checksums, this manifest and readiness display\"\n  },\n  \"artifactChecksums\": [\n    {\n      \"name\": \"discovery.md\",\n      \"sha256\": \"1beb8c0d9cff075714a4b6e69b4e438a781fc41e20eb4da10d8d2503a59c5283\",\n      \"bytes\": 609,\n      \"covers\": \"exact UTF-8 bytes of this file; changes whenever generation inputs or time change\"\n    },\n    {\n      \"name\": \"scope-proposal.md\",\n      \"sha256\": \"18f93e874c1d3a4c27f3f5ce046f73ce1036c2e69d63842f023b967fefbf8612\",\n      \"bytes\": 1355,\n      \"covers\": \"exact UTF-8 bytes of this file; changes whenever generation inputs or time change\"\n    },\n    {\n      \"name\": \"technical-handoff.md\",\n      \"sha256\": \"3703b401d775f116a2e72fcea1194e669f60a48a242c7e2a6e58fa981eff5f71\",\n      \"bytes\": 606,\n      \"covers\": \"exact UTF-8 bytes of this file; changes whenever generation inputs or time change\"\n    },\n    {\n      \"name\": \"index.html\",\n      \"sha256\": \"2af6f80b04b4d37f50edec9fcb288c56a5c8183e0358e68bb304d42400ec6ccf\",\n      \"bytes\": 4479,\n      \"covers\": \"exact UTF-8 bytes of this file; changes whenever generation inputs or time change\"\n    }\n  ],\n  \"gapSummary\": []\n}\n"
+    }
+  ]
+}

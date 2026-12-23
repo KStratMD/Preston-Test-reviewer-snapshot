@@ -1,0 +1,1108 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-capstone-combined",
+  "version": 1,
+  "title": "Combined capstone: bike rentals (synthetic)",
+  "synopsis": "Take one fresh engagement from discovery through scope, delivery, technical design, mapping verification and coordinated export, then handle a late change. All end-state criteria must hold together at one snapshot; no optional capability is used.",
+  "path": "combined",
+  "outcomeGroup": "combined",
+  "outcomeIds": [
+    "K3"
+  ],
+  "sourceIds": [
+    "engagement-authoring",
+    "readiness-stages",
+    "technical-contract",
+    "mapping-contract",
+    "package-projection",
+    "v1-projection"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-technical",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "questionBank",
+      "testMappings",
+      "baseline",
+      "packages",
+      "v1Projection"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "set_context",
+    "set_delivery_fields",
+    "set_technical_fields",
+    "add_record",
+    "update_record",
+    "retire_record",
+    "add_link",
+    "remove_link",
+    "promote_response",
+    "resolve_contradiction"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-K3",
+    "PRIVATE-MARGIN-SENTINEL-K3"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_db000001",
+    "revision": {
+      "number": 23,
+      "parentDigest": "184629d88ea352f272c3dcd2775f541ce00bbd36ac9715d21401afbea369c862",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-k3-ref",
+      "title": "Synthetic bike rentals (combined capstone)",
+      "purpose": "",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "",
+      "currentProcess": ""
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_db000002",
+          "status": "active",
+          "questionId": "custom-rental-close",
+          "text": "When is a rental closed in the ERP?",
+          "applicability": "applicable"
+        },
+        {
+          "id": "q_db000006",
+          "status": "active",
+          "questionId": "custom-deposit-tolerance",
+          "text": "What deposit difference is acceptable at tie-out?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_db000003",
+          "status": "active",
+          "questionId": "q_db000002",
+          "respondentRole": "fleet_manager",
+          "respondentRef": "R-FLEET-K3",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-fleet-k3",
+          "text": "When the bike is checked in at the shop.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_db000004",
+          "status": "active",
+          "questionId": "q_db000002",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-K3",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-k3",
+          "text": "When the deposit is refunded.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_db000007",
+          "status": "active",
+          "questionId": "q_db000006",
+          "respondentRole": "finance_lead",
+          "respondentRef": "R-FIN-K3",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-finance-k3b",
+          "text": "Deposits must match exactly.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "contra_db000005",
+          "status": "active",
+          "questionId": "q_db000002",
+          "responseIds": [
+            "resp_db000003",
+            "resp_db000004"
+          ],
+          "state": "open"
+        }
+      ],
+      "followUps": [],
+      "interviewNotes": "Internal notes (never shared): PRIVATE-INTERVIEW-SENTINEL-K3"
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [
+        {
+          "id": "out_db000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-db0000000000",
+          "statement": ""
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_db00000a",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-db0000000001",
+          "statement": "Rental to ERP order design",
+          "disposition": {
+            "kind": "unresolved",
+            "ownerRole": "engagement_lead",
+            "condition": "Deliverable agreed"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_db00000b",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-db0000000002",
+          "statement": ""
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_db00000c",
+          "status": "active",
+          "statement": "Deposit tie-out tolerance",
+          "critical": true,
+          "ownerRole": "",
+          "resolutionCondition": "",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_db000008",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-db0000000003",
+          "title": "Rental close integration design",
+          "responsibleRole": ""
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_db00000d",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-db0000000004",
+          "statement": "Closed rentals and refunded deposits tie out",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-K3"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_db00000e",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "RentDesk (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_db00000f",
+          "status": "active",
+          "role": "erp",
+          "vendor": "Ledger ERP (synthetic)",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_db000010",
+          "status": "active",
+          "fromSystemId": "sys_db00000e",
+          "toSystemId": "sys_db00000f",
+          "owner": "customer_built",
+          "product": "Shop POS export (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_db000011",
+          "status": "active",
+          "systemId": "sys_db00000e",
+          "apiObject": "Rental",
+          "keyFields": [
+            "rental_no"
+          ]
+        },
+        {
+          "id": "obj_db000012",
+          "status": "active",
+          "systemId": "sys_db00000f",
+          "apiObject": "salesorder",
+          "keyFields": []
+        }
+      ],
+      "ownership": [],
+      "mappings": [
+        {
+          "id": "map_db000013",
+          "status": "active",
+          "sourceObjectId": "obj_db000011",
+          "targetObjectId": "obj_db000012",
+          "fieldMappings": [
+            {
+              "sourceField": "rental_state",
+              "targetField": "orderStatus",
+              "transformationType": "lookup",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "lookup",
+                "lookupTable": "rentalState",
+                "mappings": {
+                  "returned": "Pending Return",
+                  "out": "On Rent"
+                }
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "returned rental",
+              "input": {
+                "fields": {
+                  "rental_state": "returned"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "orderStatus": "Closed"
+                }
+              }
+            },
+            {
+              "name": "lost rental",
+              "input": {
+                "fields": {
+                  "rental_state": "lost"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "orderStatus is missing or empty"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_db000014",
+          "status": "active",
+          "sourceObjectId": "obj_db000011",
+          "targetObjectId": "obj_db000012",
+          "fieldMappings": [
+            {
+              "sourceField": "rental_no",
+              "targetField": "externalId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "rental number",
+              "input": {
+                "fields": {
+                  "rental_no": "R-3301"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "externalId": "R-3301"
+                }
+              }
+            },
+            {
+              "name": "missing rental number",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field rental_no is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_db000015",
+        "kind": "tested_by",
+        "from": {
+          "type": "acceptance_criterion",
+          "id": "ac_db00000d"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_db000013"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-fleet",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_db000003"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-finance",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_db000004"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "status-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_db000013",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "rental_state": "returned"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "orderStatus": "Closed"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "rental_state": "lost"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "orderStatus is missing or empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_db000014",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "rental_no": "R-3301"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "externalId": "R-3301"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field rental_no is missing"
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "discovery",
+      "kind": "artifact",
+      "title": "Discovery",
+      "objective": "Record the context, answer the systems bank question and resolve when a rental closes.",
+      "instructions": [
+        "Record purpose, current process and delivery process.",
+        "Add the systems bank question with one attributed response.",
+        "Resolve the rental-close contradiction with a decision; keep both answers. Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "k3-context",
+          "kind": "context_complete",
+          "args": {
+            "fields": [
+              "context.purpose",
+              "context.currentProcess",
+              "context.deliveryProcess"
+            ]
+          }
+        },
+        {
+          "id": "k3-answers",
+          "kind": "bank_and_response_provenance",
+          "args": {
+            "fixtureResponses": [
+              "resp_db000003",
+              "resp_db000004"
+            ],
+            "bankPaths": [
+              "systems"
+            ],
+            "customQuestionIds": []
+          }
+        },
+        {
+          "id": "k3-resolved",
+          "kind": "contradiction_resolved",
+          "contradictionId": "contra_db000005"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-keep",
+          "kind": "next_safe_action",
+          "prompt": "Fleet and finance disagree. What do you record?",
+          "choices": [
+            {
+              "id": "decide",
+              "text": "Both answers and a reasoned decision"
+            },
+            {
+              "id": "overwrite",
+              "text": "Only the answer you prefer"
+            }
+          ],
+          "correctChoiceId": "decide"
+        }
+      ],
+      "hints": [
+        "Context, bank answer, decision.",
+        "Bank wording stays exact.",
+        "Resolve with rationale and responsible role."
+      ],
+      "solution": [
+        "Fill the three context fields.",
+        "Add the systems bank question with an attributed response; resolve the contradiction."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "scope-delivery",
+      "kind": "artifact",
+      "title": "Scope and delivery",
+      "objective": "Complete scope and delivery obligations with typed coverage and a deferred commercial disposition.",
+      "instructions": [
+        "Write the outcome and exclusion; own the deposit unknown with a resolution condition.",
+        "Link the inclusion to the deliverable and set it linked; own the deliverable; point the criterion at it.",
+        "Defer commercial inputs with a basis. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "discovery"
+      ],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "k3-scope",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "outcome",
+                  "id": "out_db000009"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "exclusion",
+                  "id": "exc_db00000b"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "unknown",
+                  "id": "unk_db00000c"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "inclusion",
+                  "id": "inc_db00000a"
+                },
+                "obligations": [
+                  "active",
+                  "inclusion_disposition"
+                ],
+                "disposition": "linked"
+              },
+              {
+                "ref": {
+                  "type": "deliverable",
+                  "id": "del_db000008"
+                },
+                "obligations": [
+                  "active",
+                  "owner"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "acceptance_criterion",
+                  "id": "ac_db00000d"
+                },
+                "obligations": [
+                  "active",
+                  "required_tolerance",
+                  "typed_coverage"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k3-commercial",
+          "kind": "field_equals",
+          "path": "delivery.commercialInputs.disposition",
+          "anyOf": [
+            "deferred"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-unknown",
+          "kind": "reason",
+          "prompt": "The deposit tolerance is still unknown during scope. What happens?",
+          "choices": [
+            {
+              "id": "explicit",
+              "text": "It stays an owned critical unknown until design resolves it"
+            },
+            {
+              "id": "invent",
+              "text": "Scope enters a guessed value"
+            }
+          ],
+          "correctChoiceId": "explicit"
+        }
+      ],
+      "hints": [
+        "Six scope and delivery records.",
+        "Typed links, not free text.",
+        "Deferred with a basis."
+      ],
+      "solution": [
+        "Complete outcome, exclusion, unknown owner and condition; link and set the inclusion linked.",
+        "Own the deliverable, point the criterion at it, defer commercial inputs."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-fleet",
+        "keep-finance",
+        "status-inputs",
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "design",
+      "kind": "artifact",
+      "title": "Technical design",
+      "objective": "Complete the landscape, resolve the tolerance from the finance answer and record the technical declarations.",
+      "instructions": [
+        "Record the ERP auth model and sales-order key; add one ownership rule.",
+        "Promote the finance deposit answer to a decision, resolve the unknown with it and enter the stated tolerance, 0 minor units.",
+        "Fill architecture, notes and one v1 exception; leave v1 metadata absent. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "scope-delivery"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "k3-landscape",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "system",
+                  "id": "sys_db00000f"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "object",
+                  "id": "obj_db000012"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "related": {
+                  "type": "ownership",
+                  "source": {
+                    "type": "object",
+                    "id": "obj_db000012"
+                  },
+                  "relation": {
+                    "kind": "field",
+                    "field": "ownership.objectId",
+                    "createdEnd": "holder"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k3-ownership",
+          "kind": "ownership_expected",
+          "args": {
+            "objectId": "obj_db000012",
+            "ownerSystemId": "sys_db00000f",
+            "consumerSystemId": "sys_db00000e"
+          }
+        },
+        {
+          "id": "k3-tolerance",
+          "kind": "tolerance_resolved",
+          "args": {
+            "criterionId": "ac_db00000d",
+            "unknownId": "unk_db00000c",
+            "sourceResponseId": "resp_db000007",
+            "acceptedValues": [
+              "0 minor units",
+              "0 minor unit"
+            ]
+          }
+        },
+        {
+          "id": "k3-declared",
+          "kind": "technical_fields_complete",
+          "args": {
+            "fields": [
+              "architecture.summary",
+              "architecture.diagramText",
+              "operatingNotes",
+              "implementationNotes",
+              "v1.exceptions"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-transport",
+          "kind": "reason",
+          "prompt": "The shop already exports rentals to the ERP. What does the design do with it?",
+          "choices": [
+            {
+              "id": "keep",
+              "text": "Keeps it as the transport; Squire observes and proposes"
+            },
+            {
+              "id": "replace",
+              "text": "Replaces it"
+            }
+          ],
+          "correctChoiceId": "keep"
+        }
+      ],
+      "hints": [
+        "Landscape plus a tolerance decision.",
+        "An assumption never resolves a technical unknown.",
+        "Declarations are text and typed JSON, not executed."
+      ],
+      "solution": [
+        "Complete the ERP authentication model, salesorder key externalId and ownership (ERP owner, storefront consumer, source_wins). Promote the tolerance answer to a decision, resolve the unknown with it and set the criterion tolerance to 0 minor units.",
+        "Record architecture, notes and one exception.",
+        "Promote the finance response to an integration requirement; link it satisfied_by the design deliverable and tested_by the status mapping."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-fleet",
+        "keep-finance",
+        "status-inputs",
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "mapping-verification",
+      "kind": "artifact",
+      "title": "Mapping and verification",
+      "objective": "Repair the rental-state lookup and prove both mappings with current checks.",
+      "instructions": [
+        "Returned rentals close the ERP order; the lookup maps them to Pending Return.",
+        "Keep the golden canon; run Test mappings for both mappings. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "design"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "k3-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "status-inputs"
+        },
+        {
+          "id": "k3-key-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "key-inputs"
+        },
+        {
+          "id": "k3-verified",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_db000013",
+              "map_db000014"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-rewrite",
+          "kind": "next_safe_action",
+          "prompt": "The test expects Closed but gets Pending Return. What do you change?",
+          "choices": [
+            {
+              "id": "table",
+              "text": "The lookup table"
+            },
+            {
+              "id": "expected",
+              "text": "The expected result"
+            }
+          ],
+          "correctChoiceId": "table"
+        }
+      ],
+      "hints": [
+        "Canon is fixed.",
+        "Fix the transform.",
+        "Run Test mappings for both."
+      ],
+      "solution": [
+        "Map returned to Closed; run Test mappings for both mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-fleet",
+        "keep-finance"
+      ]
+    },
+    {
+      "id": "review-export",
+      "kind": "artifact",
+      "title": "Review and export",
+      "objective": "Show business and technical readiness at one baseline with both packages and the v1 metadata refusal.",
+      "instructions": [
+        "Clear business review and technical handoff findings; create a baseline.",
+        "Generate both packages; the external one omits private notes.",
+        "Run the v1 projection and confirm the metadata refusal. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "mapping-verification"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "k3-business",
+          "kind": "readiness_stage",
+          "stage": "business_review_ready"
+        },
+        {
+          "id": "k3-technical",
+          "kind": "technical_ready",
+          "args": {}
+        },
+        {
+          "id": "k3-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        },
+        {
+          "id": "k3-private",
+          "kind": "external_package_excludes"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-optional",
+          "kind": "reason",
+          "prompt": "Which optional capability did this capstone need?",
+          "choices": [
+            {
+              "id": "none",
+              "text": "None: customer access, AI assistance and suite connections all stayed off"
+            },
+            {
+              "id": "ai",
+              "text": "AI field mapping"
+            }
+          ],
+          "correctChoiceId": "none"
+        }
+      ],
+      "hints": [
+        "Two readiness stages at one baseline. Reference only: legacy evidence rungs 1 through 6 and approved metadata grant no local execution approval. Never delete a real blocker for a green result.",
+        "Packages after the baseline.",
+        "Metadata stays absent."
+      ],
+      "solution": [
+        "Clear both readiness stages, create a baseline, generate both packages."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-fleet",
+        "keep-finance",
+        "status-inputs",
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "late-change",
+      "kind": "artifact",
+      "title": "Late change",
+      "objective": "Apply the point-of-sale rename, recheck, rebaseline and regenerate so every task is current together.",
+      "instructions": [
+        "The shop renamed its point-of-sale export after review. Update the transport product to exactly: Shop POS export 2 (synthetic).",
+        "Add an evidence record labelled reported for the shop notice and link the transport to it with evidenced_by.",
+        "Rerun Test mappings, create a new baseline, regenerate both packages, run the v1 projection and confirm it still refuses, then check all tasks at once. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "review-export"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "k3-change",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "related": {
+                  "type": "evidence",
+                  "source": {
+                    "type": "transport",
+                    "id": "tr_db000010"
+                  },
+                  "relation": {
+                    "kind": "link",
+                    "link": "evidenced_by",
+                    "createdEnd": "to"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k3-renamed",
+          "kind": "baseline_change",
+          "args": {
+            "record": {
+              "type": "transport",
+              "id": "tr_db000010"
+            },
+            "field": "transport.product",
+            "before": "Shop POS export (synthetic)",
+            "after": "Shop POS export 2 (synthetic)"
+          }
+        },
+        {
+          "id": "k3-refusal",
+          "kind": "projection_state",
+          "args": {
+            "state": "refused_missing_metadata"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k3-together",
+          "kind": "reason",
+          "prompt": "Why check all tasks after the late change?",
+          "choices": [
+            {
+              "id": "one-snapshot",
+              "text": "The capstone passes only when every criterion holds at one snapshot"
+            },
+            {
+              "id": "optional",
+              "text": "Earlier passes still count after edits"
+            }
+          ],
+          "correctChoiceId": "one-snapshot"
+        }
+      ],
+      "hints": [
+        "Contract edits stale the checks.",
+        "Checks, baseline, packages.",
+        "Link the transport evidenced_by the shop notice, then check all."
+      ],
+      "solution": [
+        "Rename the transport product, add the reported shop-notice evidence with its source reference and link the transport to that evidence with evidenced_by.",
+        "Rerun checks, rebaseline, regenerate packages and confirm the projection refusal."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-fleet",
+        "keep-finance",
+        "status-inputs",
+        "key-inputs"
+      ]
+    }
+  ]
+}

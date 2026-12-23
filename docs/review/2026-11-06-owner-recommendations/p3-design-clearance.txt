@@ -1,0 +1,92 @@
+**Verdict: CLEAR.** Revision 8 fixes X1, the only finding left open by the latest direct review (`P3-r6-review.txt`). No earlier finding has come back. My bounded independent pass found no new blocker or should-fix issue. The draft is a coherent technical basis for the owner's design decisions. The pending owner choices (Q1–Q6), future implementation and CI proofs, and the separately gated live work are not defects in the draft and are not approved by this verdict.
+
+## Scope and method
+
+This was a static, read-only review. I ran nothing and edited nothing.
+
+- **Read in full:**
+  - the current spec (353 lines, revision 8);
+  - the current plan (480 lines);
+  - `P3-r6-review.txt`;
+  - `P3-abacus-r1-review.txt`.
+- **Checked by heading or finding structure:** `P3-r2-review.txt`, `P3-r4-review.txt` and `P3-r5-review.txt`. `P3-r3-review.txt` is a quota error, not a verdict, as earlier passes recorded.
+- **Not re-read:** `P3-review.txt` and the historical Sol review. I relied on the plan's disposition tables (plan :375–429) and on r6's no-regression audit, which I re-spot-checked against the base source.
+- **`draft.patch`:** it has two new-file hunks, `+1,480` and `+1,353`. These match the current file lengths. Patch line 285 is byte-identical to plan :279, and patch line 397 matches plan :391. The same +6 offset puts the Task 6 Step 3 match at patch :314, which lines up with plan :308. I did not byte-compare the whole patch.
+- **Base source re-checked at `2b6da03`:**
+  - `githubReviews.ts:2–6, 7–19, 45–100`: the pure block is lines 7–42, and the schemas start at line 45 (spec :94 says 44, but line 44 is just before them).
+  - `timeout-preload.cjs:1–11`: the redirect is decided from `workerData.raw` and the marker only, so it is independent of the requested filename's extension.
+  - `api.test.ts:384–386` (the `fileBase64` upload) and `:785` (the `keyFields = ['externalId']` repair inside `computeSetup` at :783).
+
+## Latest residual finding: X1 is resolved
+
+| Location | r6 problem | Current text |
+|---|---|---|
+| Plan :279 (Task 5 Step 4) | "must rerun Windows/Linux A/B/E" | "Task 9 adopts the designated producer's Linux A/B/E and runs Windows-local A/B/E against that receipt." This is r6's suggested wording, word for word. |
+| Plan :308 (Task 6 Step 3) | Required a post-designation invocation "for Windows-local **and Linux**" | It now applies to Windows-local acceptance only. "Linux E is the designated producer's provisional E, or the approved no-build fallback consumer under Task 9 Step 3, and is adopted when its logged identity matches the designation." |
+
+The rest of the documents agree with the fix:
+
+- Spec :150: "they need no redundant rerun."
+- Spec :326: "do not rerun those merely to add designation"; post-designation runs are only Windows-local A/B/E, D2 and Preston.
+- Plan :336: "count without redundant reruns."
+- Plan :366: "no redundant Linux rerun is required."
+- Plan :318 (Task 7 Step 2): provisional C, adopted after designation.
+- Spec :345: "supplied-artifact A/B and E modes on additional platforms."
+
+I searched every "Linux" occurrence in both documents. No current instruction still requires a post-designation Linux rerun. r6's counterexample (a mandated Linux E rerun that fails and becomes an acceptance "gap") can no longer happen.
+
+## Earlier findings: no regressions
+
+| Finding | Status | Current evidence |
+|---|---|---|
+| Abacus S1: canonical A/B artifact identity on every acceptance path | Holds | Every build gets a unique `outRoot` and controls never become the candidate (spec :136, :146; plan :185, :212). The receipt is written only after both A and B pass, with `sourceSha`, `sourceClean`, `producerRunRef` and a detached `manifestDigest` (spec :146; plan :186). There are exactly two identity modes (spec :154). C, D, E and Preston are bound to the receipt (spec :223–225, :243, :255; plan :299, :315, :342, :366–367). |
+| Abacus S2: timeout preload, worker exception, wrapper composition, trigger coverage | Holds | The marker-based redirect matches the base source (spec :253; plan :287). The busy-worker exception is limited to that one test, using its initial acknowledgement plus parent-confirmed termination (spec :252–253; plan :294). Wrapper order is guard innermost, then the timeout preload, then held-worker for shutdown runs only (spec :254; plan :304). Both fixture paths are in the triggers and coverage inventory (spec :156; plan :332, :347). |
+| Abacus S3: synchronized status, anchors and dates | Holds | Spec :3 and plan :18 both say revision 8 and link to `#revision-8-disposition--2026-11-02-americadenver`, which matches the GitHub slug of the heading at plan :470. The review chain at plan :18, :391 and :468–472 is consistent. The dispositions come before "Red-first evidence" (:474). All current labels use America/Denver. |
+| r4 R1, r5 N1(a–c), r5 N2 | Hold | The trusted expected source and digest come from the designation (spec :148; plan :187, :366). The checkout is the PR head (spec :150; plan :336). The bundle is archived privately (plan :365). The Task 9 order is fix, then final CI, then archive, then designation, then consumers, then the merge request (plan :363–369). |
+| r6 non-blocking 3 (where negative-control results are recorded) | Resolved | Spec :347 now separates pre-final controls recorded in the plan from final-run controls kept in the external record. |
+| F1–F4, B1–B3, S1–S9, P3-01 to P3-11, Astra | No regression | The source citations above still match. The zod handling (spec :141; plan :207) is unchanged. |
+
+## Bounded independent pass
+
+I looked specifically for:
+
+- leftover rerun or "post-designation Linux" wording;
+- identity-mode conflicts between producer and consumer runs;
+- drift in revision, anchor or review-chain references;
+- spec §12 versus Task 9 consistency;
+- whether the patch matches the documents.
+
+I found no actionable contradiction. One fallback-path detail is listed below as non-blocking, because it fails closed: if a run uses the wrong identity mode, setup fails (spec :148, :154). It cannot produce a false acceptance.
+
+## Non-blocking comments
+
+1. **Fallback Linux E consumer timing (plan :308, :365).**
+   - A no-build fallback consumer that runs separately from the producer cannot satisfy provisional mode. Its trusted current run would differ from the receipt's `producerRunRef`, so it can only run in post-designation mode, which belongs in Step 4.
+   - Step 4 (plan :366) lists only Windows-local, D2 and Preston.
+   - Suggested clarification: "a separate fallback consumer uses post-designation mode in Step 4." This only matters if the owner picks a fallback route.
+2. **Q4 D2-only versus the release producer** (carried over from r6). Task 8 is approval-gated (plan :323), but its `build-linux` job is the release producer. Plan :365 ("chosen clean Linux producer") covers the D2-only case only loosely. Settle this once Q4 is answered.
+3. **Windows source-byte comparisons and CRLF** (carried over from r6). These checks would fail loudly rather than pass falsely. Comparing against Git blobs at `sourceSha` would be more robust.
+4. **Historical wording.** The revision-6 disposition at plan :459 says "rerun/consume". It is clearly marked as historical and is superseded by :468 and :472. Optional: add "(superseded by revision 8)".
+5. **Push and `workflow_dispatch` PR-head resolution** (plan :336) is still vague. This is harmless, because those runs stay undesignated.
+
+## Limits
+
+- **Unexecuted static contracts.** The drafts acknowledge these:
+  - worker and Playwright preload propagation;
+  - BroadcastChannel flush;
+  - the `Atomics.wait` hold;
+  - Docker tmpfs exec and noexec;
+  - npm bin modes;
+  - GitHub checkout, artifact and attempt semantics.
+- **Outside the snapshot:** `.github/workflows/**`, `.gitattributes`, the zod package itself and the `.cjs` test fixtures other than `timeout-preload.cjs`.
+- **Patch check:** I compared hunk lengths and selected changed lines only, not the full patch bytes.
+
+## Owner and governance items (not drafting defects)
+
+- **Q1–Q6:** naming, platforms, distribution, the D1/D2 choice, the PR 1 split, and the Node prerequisite.
+- **Task 1A:** approval of its declaration move as a separate review line.
+- **Reviewer policy:** whether a substitute reviewer counts, and same-provider Opus consensus versus cross-provider review.
+- **Retention period:** the CI retention period.
+- **Still separately gated:** publication, workflow runs, the D2 manual run, the Preston run and merges.
+
+This CLEAR covers static design consistency of the current revision-8 bytes only. It is not owner approval and not implementation verification.

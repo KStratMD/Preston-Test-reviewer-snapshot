@@ -1,0 +1,845 @@
+{
+  "checkpoint": {
+    "attachments": [],
+    "capabilities": [],
+    "context": {
+      "currentProcess": "",
+      "customerRef": "synthetic-customer-ref-c1",
+      "deliveryProcess": "Discovery → scope review → technical handoff through the existing Squire proposal process",
+      "profile": "integration_design",
+      "purpose": "",
+      "responsibleStaffRole": "engagement_lead",
+      "title": "Synthetic order-to-cash discovery (practice)"
+    },
+    "decisions": [],
+    "delivery": {
+      "acceptanceCriteria": [
+        {
+          "deliverableId": "del_c000000b",
+          "externalAlias": "x-c1000000000f",
+          "id": "ac_c000000c",
+          "shareable": true,
+          "statement": "Paid-order totals tie out between storefront and ERP",
+          "status": "active",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-C1"
+      },
+      "deliverables": [
+        {
+          "externalAlias": "x-c1000000000e",
+          "id": "del_c000000b",
+          "responsibleRole": "integration_architect",
+          "shareable": true,
+          "status": "active",
+          "title": "Order-to-sales-order integration design"
+        }
+      ],
+      "milestones": []
+    },
+    "discovery": {
+      "contradictions": [
+        {
+          "id": "contra_c0000005",
+          "questionId": "q_c0000002",
+          "responseIds": [
+            "resp_c0000003",
+            "resp_c0000004"
+          ],
+          "state": "open",
+          "status": "active"
+        }
+      ],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-C1",
+      "questions": [
+        {
+          "applicability": "applicable",
+          "id": "q_c0000002",
+          "questionId": "ownership",
+          "status": "active",
+          "text": "Which system owns the customer record, and who consumes it?"
+        }
+      ],
+      "responses": [
+        {
+          "evidenceLabel": "reported",
+          "id": "resp_c0000003",
+          "questionId": "q_c0000002",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "recordedByRole": "consultant",
+          "respondentRef": "R-FIN-1",
+          "respondentRole": "finance_lead",
+          "sourceRef": "interview-finance-1",
+          "status": "active",
+          "text": "The ERP owns the customer record; finance edits it."
+        },
+        {
+          "evidenceLabel": "reported",
+          "id": "resp_c0000004",
+          "questionId": "q_c0000002",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "recordedByRole": "consultant",
+          "respondentRef": "R-ECOM-1",
+          "respondentRole": "ecommerce_manager",
+          "sourceRef": "interview-ecommerce-1",
+          "status": "active",
+          "text": "The storefront owns the customer record; the ERP copies it."
+        }
+      ]
+    },
+    "engagementId": "eng_c0000001",
+    "engagementSchemaVersion": 1,
+    "evidence": [],
+    "format": "squire-engagement",
+    "history": {
+      "acceptances": [],
+      "baselines": []
+    },
+    "links": [
+      {
+        "from": {
+          "id": "req_c0000006",
+          "type": "requirement"
+        },
+        "id": "link_c0000015",
+        "kind": "satisfied_by",
+        "to": {
+          "id": "del_c000000b",
+          "type": "deliverable"
+        }
+      },
+      {
+        "from": {
+          "id": "req_c0000006",
+          "type": "requirement"
+        },
+        "id": "link_c0000016",
+        "kind": "tested_by",
+        "to": {
+          "id": "map_c0000013",
+          "type": "mapping"
+        }
+      },
+      {
+        "from": {
+          "id": "inc_c0000008",
+          "type": "inclusion"
+        },
+        "id": "link_c0000017",
+        "kind": "delivers",
+        "to": {
+          "id": "del_c000000b",
+          "type": "deliverable"
+        }
+      }
+    ],
+    "revision": {
+      "number": 26,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T09:00:00.000Z"
+    },
+    "scope": {
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "exclusions": [
+        {
+          "externalAlias": "x-c1000000000d",
+          "id": "exc_c0000009",
+          "shareable": true,
+          "statement": "Returns and exchanges handling",
+          "status": "active"
+        }
+      ],
+      "inclusions": [
+        {
+          "disposition": {
+            "kind": "linked"
+          },
+          "externalAlias": "x-c1000000000c",
+          "id": "inc_c0000008",
+          "shareable": true,
+          "statement": "Order to sales-order integration design",
+          "status": "active"
+        }
+      ],
+      "options": [],
+      "outcomes": [
+        {
+          "externalAlias": "x-c1000000000b",
+          "id": "out_c0000007",
+          "shareable": true,
+          "statement": "No paid order is missing from the ERP at period close",
+          "status": "active"
+        }
+      ],
+      "requirements": [
+        {
+          "externalAlias": "x-c1000000000a",
+          "id": "req_c0000006",
+          "kind": "integration",
+          "shareable": true,
+          "sourceResponseIds": [],
+          "statement": "Paid storefront orders create ERP sales orders carrying the storefront order key",
+          "status": "active"
+        }
+      ],
+      "risks": [],
+      "unknowns": [
+        {
+          "blocks": [
+            "technical_handoff"
+          ],
+          "critical": true,
+          "id": "unk_c000000a",
+          "ownerRole": "finance_lead",
+          "resolutionCondition": "Finance confirms a minor-unit tolerance",
+          "statement": "Amount tolerance for the order tie-out is unresolved",
+          "status": "active"
+        }
+      ]
+    },
+    "technical": {
+      "architecture": {
+        "diagramText": "",
+        "summary": ""
+      },
+      "implementationNotes": "",
+      "importDispositions": [],
+      "mappings": [
+        {
+          "fieldMappings": [
+            {
+              "isRequired": true,
+              "sourceField": "financial_status",
+              "targetField": "orderStatus",
+              "transformationConfig": {
+                "lookupTable": "paymentStatus",
+                "mappings": {
+                  "paid": "Billed",
+                  "pending": "Pending Billing"
+                },
+                "type": "lookup"
+              },
+              "transformationType": "lookup"
+            }
+          ],
+          "goldenCases": [
+            {
+              "expected": {
+                "fields": {
+                  "orderStatus": "Billed"
+                }
+              },
+              "input": {
+                "fields": {
+                  "financial_status": "paid"
+                },
+                "metadata": {}
+              },
+              "name": "paid order status"
+            }
+          ],
+          "id": "map_c0000013",
+          "selectedForDelivery": true,
+          "sourceObjectId": "obj_c0000010",
+          "status": "active",
+          "targetObjectId": "obj_c0000011",
+          "testsApplicability": "applicable"
+        },
+        {
+          "fieldMappings": [
+            {
+              "isRequired": true,
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct"
+            }
+          ],
+          "goldenCases": [
+            {
+              "expected": {
+                "fields": {
+                  "externalId": "#1001"
+                }
+              },
+              "input": {
+                "fields": {
+                  "name": "#1001"
+                },
+                "metadata": {}
+              },
+              "name": "order key copied"
+            }
+          ],
+          "id": "map_c0000014",
+          "selectedForDelivery": true,
+          "sourceObjectId": "obj_c0000010",
+          "status": "active",
+          "targetObjectId": "obj_c0000011",
+          "testsApplicability": "applicable"
+        }
+      ],
+      "notApplicable": [],
+      "objects": [
+        {
+          "apiObject": "Order",
+          "id": "obj_c0000010",
+          "keyFields": [
+            "id",
+            "name"
+          ],
+          "status": "active",
+          "systemId": "sys_c000000d"
+        },
+        {
+          "apiObject": "salesorder",
+          "id": "obj_c0000011",
+          "keyFields": [],
+          "status": "active",
+          "systemId": "sys_c000000e"
+        }
+      ],
+      "operatingNotes": "",
+      "ownership": [
+        {
+          "conflictPolicy": "source_wins",
+          "consumerSystemIds": [
+            "sys_c000000d"
+          ],
+          "fieldOverrides": [],
+          "id": "own_c0000012",
+          "objectId": "obj_c0000011",
+          "ownerSystemId": "sys_c000000e",
+          "status": "active"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "systems": [
+        {
+          "authModel": "oauth",
+          "id": "sys_c000000d",
+          "role": "commerce",
+          "status": "active",
+          "vendor": "Storefront (synthetic)"
+        },
+        {
+          "authModel": "oauth2_m2m",
+          "id": "sys_c000000e",
+          "role": "erp",
+          "status": "active",
+          "vendor": "ERP (synthetic)"
+        }
+      ],
+      "transports": [
+        {
+          "fromSystemId": "sys_c000000d",
+          "id": "tr_c000000f",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose",
+          "status": "active",
+          "toSystemId": "sys_c000000e"
+        }
+      ],
+      "v1": {
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "exceptions": [],
+        "exclusions": [],
+        "goals": [],
+        "metadata": {},
+        "openQuestions": [],
+        "outcomes": [],
+        "testPlan": {
+          "acceptance": [],
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "tolerances": {}
+        },
+        "transformations": []
+      }
+    }
+  },
+  "curriculumVersion": 1,
+  "document": {
+    "attachments": [],
+    "capabilities": [],
+    "context": {
+      "currentProcess": "A vendor connector moves orders; finance reconciles missing orders by hand each month",
+      "customerRef": "synthetic-customer-ref-c1",
+      "deliveryProcess": "Discovery → scope review → technical handoff through the existing Squire proposal process",
+      "profile": "integration_design",
+      "purpose": "Confirm how paid orders reach the ERP so billing is complete at period close",
+      "responsibleStaffRole": "engagement_lead",
+      "title": "Synthetic order-to-cash discovery (practice)"
+    },
+    "decisions": [],
+    "delivery": {
+      "acceptanceCriteria": [
+        {
+          "deliverableId": "del_c000000b",
+          "externalAlias": "x-c1000000000f",
+          "id": "ac_c000000c",
+          "shareable": true,
+          "statement": "Paid-order totals tie out between storefront and ERP",
+          "status": "active",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-C1"
+      },
+      "deliverables": [
+        {
+          "externalAlias": "x-c1000000000e",
+          "id": "del_c000000b",
+          "responsibleRole": "integration_architect",
+          "shareable": true,
+          "status": "active",
+          "title": "Order-to-sales-order integration design"
+        }
+      ],
+      "milestones": []
+    },
+    "discovery": {
+      "contradictions": [
+        {
+          "id": "contra_c0000005",
+          "questionId": "q_c0000002",
+          "responseIds": [
+            "resp_c0000003",
+            "resp_c0000004"
+          ],
+          "state": "open",
+          "status": "active"
+        }
+      ],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-C1",
+      "questions": [
+        {
+          "applicability": "applicable",
+          "id": "q_c0000002",
+          "questionId": "ownership",
+          "status": "active",
+          "text": "Which system owns the customer record, and who consumes it?"
+        }
+      ],
+      "responses": [
+        {
+          "evidenceLabel": "reported",
+          "id": "resp_c0000003",
+          "questionId": "q_c0000002",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "recordedByRole": "consultant",
+          "respondentRef": "R-FIN-1",
+          "respondentRole": "finance_lead",
+          "sourceRef": "interview-finance-1",
+          "status": "active",
+          "text": "The ERP owns the customer record; finance edits it."
+        },
+        {
+          "evidenceLabel": "reported",
+          "id": "resp_c0000004",
+          "questionId": "q_c0000002",
+          "recordedAt": "2026-09-16T09:00:00.000Z",
+          "recordedByRole": "consultant",
+          "respondentRef": "R-ECOM-1",
+          "respondentRole": "ecommerce_manager",
+          "sourceRef": "interview-ecommerce-1",
+          "status": "active",
+          "text": "The storefront owns the customer record; the ERP copies it."
+        }
+      ]
+    },
+    "engagementId": "eng_c0000001",
+    "engagementSchemaVersion": 1,
+    "evidence": [],
+    "format": "squire-engagement",
+    "history": {
+      "acceptances": [],
+      "baselines": []
+    },
+    "links": [
+      {
+        "from": {
+          "id": "req_c0000006",
+          "type": "requirement"
+        },
+        "id": "link_c0000015",
+        "kind": "satisfied_by",
+        "to": {
+          "id": "del_c000000b",
+          "type": "deliverable"
+        }
+      },
+      {
+        "from": {
+          "id": "req_c0000006",
+          "type": "requirement"
+        },
+        "id": "link_c0000016",
+        "kind": "tested_by",
+        "to": {
+          "id": "map_c0000013",
+          "type": "mapping"
+        }
+      },
+      {
+        "from": {
+          "id": "inc_c0000008",
+          "type": "inclusion"
+        },
+        "id": "link_c0000017",
+        "kind": "delivers",
+        "to": {
+          "id": "del_c000000b",
+          "type": "deliverable"
+        }
+      }
+    ],
+    "revision": {
+      "number": 27,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T10:00:00.000Z"
+    },
+    "scope": {
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "exclusions": [
+        {
+          "externalAlias": "x-c1000000000d",
+          "id": "exc_c0000009",
+          "shareable": true,
+          "statement": "Returns and exchanges handling",
+          "status": "active"
+        }
+      ],
+      "inclusions": [
+        {
+          "disposition": {
+            "kind": "linked"
+          },
+          "externalAlias": "x-c1000000000c",
+          "id": "inc_c0000008",
+          "shareable": true,
+          "statement": "Order to sales-order integration design",
+          "status": "active"
+        }
+      ],
+      "options": [],
+      "outcomes": [
+        {
+          "externalAlias": "x-c1000000000b",
+          "id": "out_c0000007",
+          "shareable": true,
+          "statement": "No paid order is missing from the ERP at period close",
+          "status": "active"
+        }
+      ],
+      "requirements": [
+        {
+          "externalAlias": "x-c1000000000a",
+          "id": "req_c0000006",
+          "kind": "integration",
+          "shareable": true,
+          "sourceResponseIds": [],
+          "statement": "Paid storefront orders create ERP sales orders carrying the storefront order key",
+          "status": "active"
+        }
+      ],
+      "risks": [],
+      "unknowns": [
+        {
+          "blocks": [
+            "technical_handoff"
+          ],
+          "critical": true,
+          "id": "unk_c000000a",
+          "ownerRole": "finance_lead",
+          "resolutionCondition": "Finance confirms a minor-unit tolerance",
+          "statement": "Amount tolerance for the order tie-out is unresolved",
+          "status": "active"
+        }
+      ]
+    },
+    "technical": {
+      "architecture": {
+        "diagramText": "",
+        "summary": ""
+      },
+      "implementationNotes": "",
+      "importDispositions": [],
+      "mappings": [
+        {
+          "fieldMappings": [
+            {
+              "isRequired": true,
+              "sourceField": "financial_status",
+              "targetField": "orderStatus",
+              "transformationConfig": {
+                "lookupTable": "paymentStatus",
+                "mappings": {
+                  "paid": "Billed",
+                  "pending": "Pending Billing"
+                },
+                "type": "lookup"
+              },
+              "transformationType": "lookup"
+            }
+          ],
+          "goldenCases": [
+            {
+              "expected": {
+                "fields": {
+                  "orderStatus": "Billed"
+                }
+              },
+              "input": {
+                "fields": {
+                  "financial_status": "paid"
+                },
+                "metadata": {}
+              },
+              "name": "paid order status"
+            }
+          ],
+          "id": "map_c0000013",
+          "selectedForDelivery": true,
+          "sourceObjectId": "obj_c0000010",
+          "status": "active",
+          "targetObjectId": "obj_c0000011",
+          "testsApplicability": "applicable"
+        },
+        {
+          "fieldMappings": [
+            {
+              "isRequired": true,
+              "sourceField": "name",
+              "targetField": "externalId",
+              "transformationType": "direct"
+            }
+          ],
+          "goldenCases": [
+            {
+              "expected": {
+                "fields": {
+                  "externalId": "#1001"
+                }
+              },
+              "input": {
+                "fields": {
+                  "name": "#1001"
+                },
+                "metadata": {}
+              },
+              "name": "order key copied"
+            }
+          ],
+          "id": "map_c0000014",
+          "selectedForDelivery": true,
+          "sourceObjectId": "obj_c0000010",
+          "status": "active",
+          "targetObjectId": "obj_c0000011",
+          "testsApplicability": "applicable"
+        }
+      ],
+      "notApplicable": [],
+      "objects": [
+        {
+          "apiObject": "Order",
+          "id": "obj_c0000010",
+          "keyFields": [
+            "id",
+            "name"
+          ],
+          "status": "active",
+          "systemId": "sys_c000000d"
+        },
+        {
+          "apiObject": "salesorder",
+          "id": "obj_c0000011",
+          "keyFields": [],
+          "status": "active",
+          "systemId": "sys_c000000e"
+        }
+      ],
+      "operatingNotes": "",
+      "ownership": [
+        {
+          "conflictPolicy": "source_wins",
+          "consumerSystemIds": [
+            "sys_c000000d"
+          ],
+          "fieldOverrides": [],
+          "id": "own_c0000012",
+          "objectId": "obj_c0000011",
+          "ownerSystemId": "sys_c000000e",
+          "status": "active"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "systems": [
+        {
+          "authModel": "oauth",
+          "id": "sys_c000000d",
+          "role": "commerce",
+          "status": "active",
+          "vendor": "Storefront (synthetic)"
+        },
+        {
+          "authModel": "oauth2_m2m",
+          "id": "sys_c000000e",
+          "role": "erp",
+          "status": "active",
+          "vendor": "ERP (synthetic)"
+        }
+      ],
+      "transports": [
+        {
+          "fromSystemId": "sys_c000000d",
+          "id": "tr_c000000f",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose",
+          "status": "active",
+          "toSystemId": "sys_c000000e"
+        }
+      ],
+      "v1": {
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "exceptions": [],
+        "exclusions": [],
+        "goals": [],
+        "metadata": {},
+        "openQuestions": [],
+        "outcomes": [],
+        "testPlan": {
+          "acceptance": [],
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "tolerances": {}
+        },
+        "transformations": []
+      }
+    }
+  },
+  "epoch": 5,
+  "format": "squire-practice",
+  "graderVersion": 1,
+  "path": "discovery",
+  "practiceSchemaVersion": 1,
+  "progress": {
+    "currentTaskId": "capture-third-response",
+    "tasks": {
+      "record-purpose": {
+        "answers": {
+          "choices": {
+            "purpose-effect": "clears-finding"
+          },
+          "reflection": "Synthetic C v1 compatibility reflection"
+        },
+        "assisted": false,
+        "attempts": [
+          {
+            "assisted": false,
+            "at": "2026-09-16T10:01:00.000Z",
+            "attempt": 1,
+            "coveredDigest": "a066c3e096b6e622e4d7596b4079682b65c3fb4491e78697fef5b7abc6fc8af5",
+            "criteria": [
+              {
+                "id": "purpose-recorded",
+                "status": "not_met"
+              },
+              {
+                "id": "current-process-recorded",
+                "status": "not_met"
+              }
+            ],
+            "curriculumVersion": 1,
+            "epoch": 1,
+            "evidenceGen": 0,
+            "failedAnchors": [],
+            "graderVersion": 1,
+            "hintsUsed": 1,
+            "outcome": "not_met",
+            "questions": [
+              {
+                "id": "purpose-effect",
+                "status": "incorrect"
+              }
+            ],
+            "restored": false,
+            "revision": 26,
+            "scenarioVersion": 1,
+            "selectedChoices": {
+              "purpose-effect": "customer-approved"
+            },
+            "taskId": "record-purpose"
+          },
+          {
+            "assisted": false,
+            "at": "2026-09-16T10:05:00.000Z",
+            "attempt": 2,
+            "coveredDigest": "c8d46a98dc610cb8d3044516a11907bd76f6eb6ba384c8f11fbcb5d6df4b093a",
+            "criteria": [
+              {
+                "id": "purpose-recorded",
+                "status": "met"
+              },
+              {
+                "id": "current-process-recorded",
+                "status": "met"
+              }
+            ],
+            "curriculumVersion": 1,
+            "epoch": 4,
+            "evidenceGen": 0,
+            "failedAnchors": [],
+            "graderVersion": 1,
+            "hintsUsed": 1,
+            "outcome": "passed",
+            "questions": [
+              {
+                "id": "purpose-effect",
+                "status": "correct"
+              }
+            ],
+            "restored": false,
+            "revision": 27,
+            "scenarioVersion": 1,
+            "selectedChoices": {
+              "purpose-effect": "clears-finding"
+            },
+            "taskId": "record-purpose"
+          }
+        ],
+        "hintsUsed": 1,
+        "totalAttempts": 2
+      }
+    }
+  },
+  "savedAt": "2026-09-16T10:06:00.000Z",
+  "scenario": {
+    "id": "order-to-cash-discovery",
+    "version": 1
+  }
+}

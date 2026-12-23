@@ -1,0 +1,58 @@
+{
+  "card": {
+    "connector": "NetSuite connector (capability card for this exercise)",
+    "status": "existing independent suite feature / reference only",
+    "stages": [
+      {
+        "stage": "prepare",
+        "boundary": "proposal_only"
+      },
+      {
+        "stage": "bind",
+        "boundary": "separate_authorization"
+      },
+      {
+        "stage": "review",
+        "boundary": "proposal_only"
+      },
+      {
+        "stage": "stage",
+        "boundary": "separate_authorization"
+      },
+      {
+        "stage": "activate",
+        "boundary": "separate_authorization"
+      }
+    ],
+    "capabilities": [
+      "record-crud",
+      "suiteql-query"
+    ]
+  },
+  "events": {
+    "prepare-requirement": {
+      "stage": "prepare",
+      "capability": "record-crud"
+    },
+    "bind-credentials": {
+      "stage": "bind",
+      "capability": "record-crud"
+    },
+    "review-design": {
+      "stage": "review",
+      "capability": "record-crud"
+    },
+    "stage-sandbox": {
+      "stage": "stage",
+      "capability": "record-crud"
+    },
+    "activate-connection": {
+      "stage": "activate",
+      "capability": "record-crud"
+    },
+    "unsupported-need": {
+      "stage": "prepare",
+      "capability": "change-push"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="practice-token" content="__PRACTICE_TOKEN__">
+  <title>Blueprint guided practice</title>
+  <link rel="stylesheet" href="/workbench.css"><link rel="stylesheet" href="/practice.css">
+  <script defer src="/view.js"></script><script defer src="/practice-adapter.js"></script>
+  <script defer src="/practice-shell-state.js"></script><script defer src="/course.js"></script>
+  <script defer src="/coach.js"></script><script defer src="/practice.js"></script>
+</head>
+<body>
+  <header><h1>Guided practice</h1><p>Use synthetic information only. Lessons and checks run locally. The optional AI coach starts off.</p></header>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <p id="direct-file-notice">Opened this page directly as a file? Open the exact URL printed by the practice server in your browser, including its port.</p>
+  <section id="practice-start" aria-labelledby="practice-start-heading">
+    <div class="bp-welcome-head">
+      <h2 id="practice-start-heading">What would you like to try?</h2>
+      <a href="#course-title">Browse all lessons</a>
+    </div>
+    <div class="bp-activities">
+      <div class="bp-case-card">
+        <p class="bp-activity-kind"><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg>First visit</p>
+        <h3>Find your bearings</h3>
+        <p id="orientation-brief">Explore a fictional engagement. Learn which files belong to you and which a customer can review.</p>
+        <button id="start-orientation" type="button" class="bp-primary" aria-describedby="orientation-brief">Start orientation (recommended first)</button>
+      </div>
+      <div class="bp-activity">
+        <p class="bp-activity-kind"><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 4h13v10H9l-5 4zM8 8h5M8 11h2M20 9h1v12l-5-4h-4"/></svg>Guided exercise</p>
+        <h3>Run a discovery meeting</h3>
+        <p id="discovery-brief">Turn the customer’s goal into a clear purpose. Ask questions and compare answers as you work.</p>
+        <button id="start" type="button" aria-describedby="discovery-brief">Start discovery practice</button>
+      </div>
+      <div class="bp-activity">
+        <p class="bp-activity-kind"><svg class="bp-choice-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5a2 2 0 1 0 0 .01M20 19a2 2 0 1 0 0 .01M4 5h10a3.5 3.5 0 1 1 0 7H9a3.5 3.5 0 1 0 0 7h9M18 3h4M20 1v4"/></svg>Free practice</p>
+        <h3>Try your own approach</h3>
+        <p id="playground-brief">Experiment with fictional records and see how they affect readiness. Nothing here is graded.</p>
+        <button id="playground" type="button" aria-describedby="playground-brief">Open ungraded playground</button>
+      </div>
+    </div>
+    <div class="bp-start-open">
+      <label>Practice file <input id="restore-file" type="file" accept=".json,application/json"></label>
+      <button id="restore" type="button">Restore</button>
+    </div>
+    <label class="bp-replace-choice"><input id="replace-consent" type="checkbox"> Discard current practice and unsubmitted input when replacing</label>
+    <details id="open-workbench-help" class="bp-notice-more bp-companion">
+      <summary>Try this in Workbench</summary>
+      <p>Save Practice progress and keep this tab open. If your kit includes <strong>Start Workbench.cmd</strong>, open it and follow the printed Workbench address in a separate tab. Open the Northwind example there. The two apps do not exchange files or permissions.</p>
+    </details>
+  </section>
+  <section aria-labelledby="course-title"><h2 id="course-title" tabindex="-1">Course and reference</h2>
+    <p id="course-status" role="status">Loading course...</p>
+    <nav id="course-paths" aria-label="Course paths"></nav><ol id="course-modules"></ol><div id="course-detail"></div>
+  </section>
+  <main id="practice" hidden>
+    <div id="practice-header">
+      <p id="practice-mode" role="status"></p>
+      <div id="practice-jumps" role="group" aria-label="Move within this lesson">
+        <button type="button" id="jump-task">Task</button>
+        <button type="button" id="jump-workspace">Workspace</button>
+        <button type="button" id="jump-save">Save</button>
+        <button type="button" id="jump-check">Check options</button>
+      </div>
+      <p id="session-retention-status" role="status" tabindex="-1"></p>
+      <div id="retention-actions" hidden>
+        <button id="keep-working" type="button">Keep working</button>
+        <a id="retention-save" href="#save-ack">Go to save options</a>
+        <a id="retention-restore" href="#restore-file" hidden>Go to restore</a>
+      </div>
+    </div>
+    <nav><h2>Tasks</h2><p id="task-progress" class="bp-progress-line" hidden><span id="task-progress-text"></span> <span id="restored-note" role="status" hidden>Previous results are historical.</span> <progress id="task-progress-bar" aria-labelledby="task-progress-text" max="1" value="0"></progress></p><ol id="tasks"></ol><div class="bp-finish-actions"><button id="reset-task" type="button" class="bp-danger-subtle">Reset task</button><button id="reset-course" type="button" class="bp-danger-subtle">Reset course</button></div></nav>
+    <section id="lesson-panel" aria-labelledby="task-title"><p class="bp-pane-label">Your lesson task</p><h2 id="task-title" tabindex="-1"></h2><p id="objective"></p>
+      <div id="step-card">
+        <p id="instruction-count" role="status"></p>
+        <ol id="instructions" aria-live="polite"></ol>
+        <div id="step-controls">
+          <button id="instruction-prev" type="button" aria-controls="instructions">Previous step</button>
+          <button id="instruction-next" type="button" aria-controls="instructions">Next step</button>
+        </div>
+      </div>
+      <button type="button" id="workspace-toggle" class="bp-link" aria-controls="workspace-panel" aria-expanded="false" hidden>Show workspace</button>
+      <form id="answers"><div id="questions"></div><label id="reflection-label" for="reflection">Reflection</label><textarea id="reflection" maxlength="500"></textarea></form>
+      <p id="check-status" role="status" hidden></p>
+      <div class="bp-finish-actions"><button id="check" type="button" class="bp-primary">Check task</button><button id="check-all" type="button">Check all</button></div><div class="bp-finish-actions"><button id="hint" type="button" class="bp-link">Show hint</button><button id="reveal" type="button" class="bp-link" aria-describedby="reveal-note">Reveal solution</button></div>
+      <span id="reveal-note" class="bp-hint">Revealing the solution marks this task as assisted.</span>
+      <p id="assistance"></p><button id="run-mappings" type="button" hidden>Test mappings</button><div id="mapping-diagnostics" class="bp-mapping-diagnostics" aria-live="polite"></div><details id="mapping-results-raw" class="bp-notice-more" hidden><summary>Raw check details (JSON)</summary><pre id="mapping-results"></pre></details>
+      <ul id="hints"></ul><ol id="solution"></ol>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p id="result"></p>
+        <p id="assessment-currency"></p>
+        <ul id="assessment-feedback" aria-label="Assessment feedback"></ul>
+      </div>
+      <section id="practice-reteach" class="bp-practice-reteach" aria-labelledby="reteach-heading" hidden></section>
+      <p><button id="next-task" type="button" class="bp-primary" hidden></button></p>
+      <div class="bp-practice-transfer">
+        <p id="practice-transfer" hidden></p>
+        <button id="practice-bridge" type="button" class="bp-link">Try this in Workbench</button>
+        <button id="open-independent-check" type="button" class="bp-link">Independent check (different fictional case)</button>
+      </div>
+      <section id="independent-check-panel" class="bp-independent-panel" aria-labelledby="independent-check-heading" hidden></section>
+      <section id="practice-coach" data-availability="__PRACTICE_AI_STATE__" data-enabled="__PRACTICE_AI_ENABLED__" data-classifier-availability="__PRACTICE_CLASSIFIER_STATE__" aria-labelledby="coach-title" hidden>
+        <h3 id="coach-title">Practice AI coach</h3>
+        <p id="coach-network" role="status">Coach is off. Lessons and checks run locally.</p>
+        <details id="coach-settings">
+          <summary>Practice AI settings</summary>
+          <p>Optional. Lessons and checks work with the coach off. Keep practice synthetic. Use only an approved service. The coach and Workbench have separate settings and keys.</p>
+          <ol class="bp-coach-steps">
+            <li>Choose a provider, base address and model. Apply settings for this launch.</li>
+            <li>Review the destination and supply a key if required. Acknowledge the destination separately.</li>
+            <li>Check the exact request before approving a test or question. A connection test cannot judge answer quality.</li>
+          </ol>
+          <form id="coach-settings-form" class="bp-service-settings">
+            <label><input id="coach-enabled" type="checkbox"> Enable coach</label>
+            <fieldset><legend>Generator destination</legend>
+            <label>Provider <select id="coach-provider">
+              <option value="openai_compatible">OpenAI-compatible</option><option value="anthropic">Anthropic</option>
+              <option value="openai">OpenAI</option><option value="gemini">Gemini</option>
+            </select></label>
+            <label>Endpoint <input id="coach-endpoint" type="text" maxlength="2048" spellcheck="false"></label>
+            <label>Model <input id="coach-model" type="text" maxlength="128" spellcheck="false"></label>
+            <label>Version label (optional) <input id="coach-version" type="text" maxlength="128" spellcheck="false"></label>
+            </fieldset>
+            <label><input id="coach-remember" type="checkbox"> Save Practice AI preferences privately on this computer</label>
+            <button type="submit">Apply Practice AI settings</button>
+          </form>
+          <form id="coach-key-form" hidden>
+            <label>Practice provider key <input id="coach-key" type="password" maxlength="4096" autocomplete="off"></label>
+            <button type="submit">Apply Practice key</button>
+            <button id="coach-clear-key" type="button">Clear key and disable coach</button>
+            <p id="coach-key-status"></p>
+          </form>
+        </details>
+        <section id="coach-disclosure" aria-label="Practice AI destination" hidden>
+          <p>Use synthetic information only. Coach sends the current lesson, already revealed hints, a selected question and current criterion-level results. Connection checks send fixed synthetic probes.</p>
+          <pre id="coach-recipient"></pre>
+          <p id="coach-recipient-note"></p>
+          <button id="coach-acknowledge" type="button">I acknowledge this destination</button>
+        </section>
+        <div id="coach-controls" hidden>
+          <button id="coach-probe" type="button" disabled>Test Practice connection</button>
+          <div id="coach-probe-previews"></div>
+          <label>Practice coach question <select id="coach-question">
+            <option>Why did this check fail?</option><option>Explain this step</option><option>Give me a hint</option>
+          </select></label>
+          <button id="coach-preview" type="button" disabled>Preview coach request</button>
+          <div id="coach-send-panel" hidden>
+            <details class="bp-tech-details">
+              <summary>Inspect exact request body &amp; SHA-256 digest</summary>
+              <pre id="coach-preview-body"></pre><pre id="coach-preview-digest"></pre>
+            </details>
+            <button id="coach-send" type="button">Send coach request</button>
+          </div>
+          <div id="coach-answer" hidden>
+            <p id="coach-attribution"></p><pre id="coach-reply"></pre>
+            <button id="coach-keep" type="button">Keep coach reply</button>
+            <button id="coach-dismiss" type="button">Dismiss coach reply</button>
+          </div>
+          <!-- practice:classifier -->
+        </div>
+        <p id="coach-status" role="status"></p>
+      </section>
+      <section id="projection-panel" hidden aria-labelledby="projection-title"><h3 id="projection-title">v1 projection and round trip</h3><p>Inspect the current design and its differences from the preserved original. This does not change either document.</p><button id="project-v1" type="button">Inspect v1 projection</button><pre id="projection-result" aria-live="polite"></pre></section>
+      <section id="legacy-export-panel" hidden aria-labelledby="legacy-export-title"><h3 id="legacy-export-title">Five legacy exports</h3><p>Export does not approve execution. These synthetic artifacts use only the current document and its explicit v1 declarations. Previews are text. Downloads use opaque names; identify them by the artifact label. After an edit, regenerate and inspect all five again. Previously downloaded files cannot establish current credit.</p><button id="produce-legacy-exports" type="button">Produce five legacy exports</button><p id="legacy-export-status" role="status"></p><div id="legacy-export-results"></div></section>
+      <section id="simulation-panel" hidden aria-label="Fixture-only activities"><h3>Fixture-only simulation</h3><p>No service is called and no fixture result grants execution authority. Results are not restored from practice files.</p><div id="simulation-activities"></div></section>
+      <div data-page="packages-heading"><h3 id="packages-heading">Packages</h3><label>Baseline <select id="baseline"></select></label><label>Audience <select id="audience" required><option value="" selected>Select an audience</option><option value="internal_full">Internal</option><option value="external_review">External review</option></select></label><p id="package-reason" role="status"></p><button id="package-earlier" type="button" hidden>Use this earlier version</button><button id="package" type="button" disabled aria-describedby="package-reason">Generate package</button><p id="package-audience-banner" role="status"></p><button id="download-package-zip" type="button" hidden>Download package (.zip)</button><div id="package-result"></div>
+      </div>
+      <div data-page="save-private-heading"><h3 id="save-private-heading">Save</h3><p id="pending"></p><button id="discard" type="button" class="bp-danger">Discard unsubmitted workbench input</button><label><input id="save-ack" type="checkbox"> I understand the file includes submitted text</label><button id="save" type="button">Save practice file</button><button id="report" type="button">Download learning report</button>
+      <p id="save-recovery" role="status"></p>
+      <button id="show-learning-summary" type="button">View printable learning summary</button></div>
+    </section>
+    <section aria-label="Workbench" id="workspace-panel"><p id="practice-workspace" tabindex="-1" class="bp-pane-label">Example engagement workspace — readiness reflects this draft, not your quiz score</p><div id="workbench"><!-- practice:view --></div></section>
+  </main>
+  <section id="learning-summary" aria-labelledby="learning-title" hidden>
+    <h2 id="learning-title" tabindex="-1">Learning summary</h2>
+    <p id="learning-total"></p>
+    <ol id="learning-items"></ol>
+    <div id="learning-rubric" class="bp-learning-rubric"></div>
+    <p>Practice only. This summary uses the latest task results in this lesson. It excludes answer text, notes and engagement data. Check all to refresh after changes.</p>
+    <button id="print-learning-summary" type="button">Print summary</button>
+    <button id="close-learning-summary" type="button">Return to lesson</button>
+  </section>
+</body>
+</html>

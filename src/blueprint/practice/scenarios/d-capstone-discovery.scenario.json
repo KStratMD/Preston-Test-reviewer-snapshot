@@ -1,0 +1,699 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-capstone-discovery",
+  "version": 1,
+  "title": "Discovery capstone: meal-kit shipments (synthetic)",
+  "synopsis": "On a fresh engagement, run discovery to a scope proposal: context, bank question and attributed answers, a resolved contradiction, scope obligations, delivery ownership, a review baseline and coordinated packages. The technical tolerance may stay unresolved; this capstone does not claim technical readiness.",
+  "path": "discovery",
+  "outcomeGroup": "discovery",
+  "outcomeIds": [
+    "K1"
+  ],
+  "sourceIds": [
+    "engagement-authoring",
+    "engagement-records",
+    "readiness-stages",
+    "package-projection"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "questionBank",
+      "baseline",
+      "packages"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "set_context",
+    "set_delivery_fields",
+    "add_record",
+    "update_record",
+    "retire_record",
+    "add_link",
+    "remove_link",
+    "promote_response",
+    "resolve_contradiction"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-K1",
+    "PRIVATE-MARGIN-SENTINEL-K1"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_d9000001",
+    "revision": {
+      "number": 15,
+      "parentDigest": "f678adf8d65e145a36d9ec9274375551954516ae750a794ea3da4f444163010f",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-k1-ref",
+      "title": "Synthetic meal-kit subscriptions (discovery capstone)",
+      "purpose": "",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Discovery and scope review through the Squire proposal process",
+      "currentProcess": ""
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_d9000002",
+          "status": "active",
+          "questionId": "custom-shipment-owner",
+          "text": "Who decides when a subscription box ships?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_d9000003",
+          "status": "active",
+          "questionId": "q_d9000002",
+          "respondentRole": "warehouse_manager",
+          "respondentRef": "R-WH-K1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-warehouse-k1",
+          "text": "The warehouse system releases boxes on Mondays.",
+          "evidenceLabel": "reported"
+        },
+        {
+          "id": "resp_d9000004",
+          "status": "active",
+          "questionId": "q_d9000002",
+          "respondentRole": "subscriptions_lead",
+          "respondentRef": "R-SUB-K1",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-subscriptions-k1",
+          "text": "The subscription app decides the ship date per customer.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "contra_d9000005",
+          "status": "active",
+          "questionId": "q_d9000002",
+          "responseIds": [
+            "resp_d9000003",
+            "resp_d9000004"
+          ],
+          "state": "open"
+        }
+      ],
+      "followUps": [
+        {
+          "id": "fu_d900000c",
+          "status": "active",
+          "text": "Collect the Monday release schedule",
+          "ownerRole": "",
+          "condition": "",
+          "state": "open"
+        }
+      ],
+      "interviewNotes": "Internal notes (never shared): PRIVATE-INTERVIEW-SENTINEL-K1"
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [
+        {
+          "id": "out_d9000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d90000000000",
+          "statement": ""
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_d9000008",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d90000000001",
+          "statement": "Subscription order to shipment design",
+          "disposition": {
+            "kind": "unresolved",
+            "ownerRole": "engagement_lead",
+            "condition": "Deliverable agreed"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_d9000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d90000000002",
+          "statement": ""
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_d900000a",
+          "status": "active",
+          "statement": "Allowed difference between billed and shipped boxes",
+          "critical": true,
+          "ownerRole": "",
+          "resolutionCondition": "",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_d9000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d90000000003",
+          "title": "Subscription shipment integration design",
+          "responsibleRole": ""
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_d900000b",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-d90000000004",
+          "statement": "Every billed box is shipped or credited",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-K1"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-warehouse",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d9000003"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    },
+    {
+      "id": "keep-subscriptions",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_d9000004"
+      },
+      "fields": [
+        "questionId",
+        "text",
+        "respondentRole",
+        "respondentRef",
+        "recordedByRole",
+        "recordedAt",
+        "sourceRef",
+        "evidenceLabel"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "discover",
+      "kind": "artifact",
+      "title": "Discover",
+      "objective": "Record purpose and current process, answer the exclusions bank question, and resolve the shipment contradiction.",
+      "instructions": [
+        "Record the purpose and current process.",
+        "Add the exclusions bank question with one attributed response.",
+        "Resolve the shipment contradiction with a reasoned decision; keep both answers.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-discovery",
+      "criteria": [
+        {
+          "id": "k1-context",
+          "kind": "context_complete",
+          "args": {
+            "fields": [
+              "context.purpose",
+              "context.currentProcess"
+            ]
+          }
+        },
+        {
+          "id": "k1-answers",
+          "kind": "bank_and_response_provenance",
+          "args": {
+            "fixtureResponses": [
+              "resp_d9000003",
+              "resp_d9000004"
+            ],
+            "bankPaths": [
+              "exclusions"
+            ],
+            "customQuestionIds": []
+          }
+        },
+        {
+          "id": "k1-resolved",
+          "kind": "contradiction_resolved",
+          "contradictionId": "contra_d9000005"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k1-conflict",
+          "kind": "next_safe_action",
+          "prompt": "The warehouse and subscription answers disagree. What do you do?",
+          "choices": [
+            {
+              "id": "decide",
+              "text": "Keep both answers and record a reasoned decision"
+            },
+            {
+              "id": "pick",
+              "text": "Delete the answer you disagree with"
+            }
+          ],
+          "correctChoiceId": "decide"
+        }
+      ],
+      "hints": [
+        "Three parts: context, bank answer, decision.",
+        "Bank wording stays exact.",
+        "Use the resolve action with rationale and role."
+      ],
+      "solution": [
+        "Record purpose and current process.",
+        "Add the exclusions bank question and an attributed response.",
+        "Resolve the contradiction with a decision."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "scope",
+      "kind": "artifact",
+      "title": "Scope",
+      "objective": "Complete outcome, exclusion, the owned tolerance unknown, the linked inclusion and follow-up, and promote a requirement.",
+      "instructions": [
+        "Write the outcome and exclusion statements.",
+        "Give the tolerance unknown an owner and resolution condition; leave it unresolved.",
+        "Give the follow-up an owner and condition. Link the inclusion to the deliverable and set it linked.",
+        "Promote the subscriptions answer to a requirement satisfied_by the deliverable. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "discover"
+      ],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "k1-scope",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "outcome",
+                  "id": "out_d9000007"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "exclusion",
+                  "id": "exc_d9000009"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "unknown",
+                  "id": "unk_d900000a"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "inclusion",
+                  "id": "inc_d9000008"
+                },
+                "obligations": [
+                  "active",
+                  "inclusion_disposition"
+                ],
+                "disposition": "linked"
+              },
+              {
+                "ref": {
+                  "type": "follow_up",
+                  "id": "fu_d900000c"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k1-promoted",
+          "kind": "promoted_requirement",
+          "fromResponseIds": [
+            "resp_d9000004"
+          ],
+          "deliverableId": "del_d9000006"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k1-unknown",
+          "kind": "reason",
+          "prompt": "The tolerance is still unknown. Can the scope go to review?",
+          "choices": [
+            {
+              "id": "yes-explicit",
+              "text": "Yes, as an explicit owned unknown; it blocks technical handoff, not discovery"
+            },
+            {
+              "id": "no",
+              "text": "No, discovery must invent a tolerance first"
+            }
+          ],
+          "correctChoiceId": "yes-explicit"
+        }
+      ],
+      "hints": [
+        "Unknowns stay explicit; do not invent a value.",
+        "The inclusion becomes linked only with a delivers link.",
+        "Promote from the subscriptions answer, then add satisfied_by."
+      ],
+      "solution": [
+        "Complete outcome, exclusion, unknown owner and condition, follow-up owner and condition.",
+        "Link and set the inclusion linked; promote the subscriptions answer and link it to the deliverable."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-warehouse",
+        "keep-subscriptions"
+      ]
+    },
+    {
+      "id": "deliver",
+      "kind": "artifact",
+      "title": "Deliver",
+      "objective": "Own the deliverable, point the criterion at it and defer commercial inputs.",
+      "instructions": [
+        "Give the deliverable a responsible role.",
+        "Point the acceptance criterion at the deliverable; its tolerance stays required.",
+        "Set commercial inputs to deferred with a basis. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "scope"
+      ],
+      "section": "section-delivery",
+      "criteria": [
+        {
+          "id": "k1-delivery",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "deliverable",
+                  "id": "del_d9000006"
+                },
+                "obligations": [
+                  "active",
+                  "owner"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "acceptance_criterion",
+                  "id": "ac_d900000b"
+                },
+                "obligations": [
+                  "active",
+                  "required_tolerance",
+                  "typed_coverage"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k1-commercial",
+          "kind": "field_equals",
+          "path": "delivery.commercialInputs.disposition",
+          "anyOf": [
+            "deferred"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "k1-price",
+          "kind": "next_safe_action",
+          "prompt": "No price has been discussed. What do you record?",
+          "choices": [
+            {
+              "id": "defer",
+              "text": "Deferred with a basis"
+            },
+            {
+              "id": "guess",
+              "text": "An estimated price as agreed"
+            }
+          ],
+          "correctChoiceId": "defer"
+        }
+      ],
+      "hints": [
+        "Roles, not names.",
+        "The criterion needs a deliverable.",
+        "Deferred, never an invented price."
+      ],
+      "solution": [
+        "Set the deliverable role and the criterion deliverable.",
+        "Defer commercial inputs with a basis."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-warehouse",
+        "keep-subscriptions"
+      ]
+    },
+    {
+      "id": "review",
+      "kind": "artifact",
+      "title": "Review",
+      "objective": "Reach business review readiness and freeze a current baseline.",
+      "instructions": [
+        "Clear the business review findings.",
+        "Create a baseline after your last edit. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "deliver"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "k1-ready",
+          "kind": "readiness_stage",
+          "stage": "business_review_ready"
+        },
+        {
+          "id": "k1-baseline",
+          "kind": "baseline_current"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k1-technical",
+          "kind": "reason",
+          "prompt": "Is this engagement ready for technical handoff?",
+          "choices": [
+            {
+              "id": "no",
+              "text": "No: the tolerance is unresolved and no technical design was assessed"
+            },
+            {
+              "id": "yes",
+              "text": "Yes: business review readiness implies it"
+            }
+          ],
+          "correctChoiceId": "no"
+        }
+      ],
+      "hints": [
+        "Readiness lists what remains. Never delete a real blocker for a green result.",
+        "Baseline last.",
+        "Create the baseline once findings are clear."
+      ],
+      "solution": [
+        "Clear business review findings and create a baseline."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-warehouse",
+        "keep-subscriptions"
+      ]
+    },
+    {
+      "id": "export",
+      "kind": "artifact",
+      "title": "Export",
+      "objective": "Generate both audience packages from the current baseline without private content.",
+      "instructions": [
+        "Generate the internal full and external review packages.",
+        "Confirm the external package omits the interview and margin notes. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "review"
+      ],
+      "section": "section-packages",
+      "criteria": [
+        {
+          "id": "k1-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        },
+        {
+          "id": "k1-private",
+          "kind": "external_package_excludes"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k1-share",
+          "kind": "record",
+          "prompt": "Which file goes to the customer for review?",
+          "choices": [
+            {
+              "id": "external",
+              "text": "The external review package"
+            },
+            {
+              "id": "internal",
+              "text": "The internal full package"
+            }
+          ],
+          "correctChoiceId": "external"
+        }
+      ],
+      "hints": [
+        "Both packages come from one baseline.",
+        "Private notes never enter the external projection. Reference only: legacy evidence rungs 1 through 6 and approved metadata are labels, not local execution approval.",
+        "Generate both packages after the baseline."
+      ],
+      "solution": [
+        "Generate internal_full and external_review packages."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-warehouse",
+        "keep-subscriptions"
+      ]
+    }
+  ]
+}

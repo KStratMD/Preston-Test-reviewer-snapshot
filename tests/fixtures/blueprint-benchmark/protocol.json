@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-12-08",
+  "baselineCommitSha": "78b9cd3cf12a94e586944ee3af4eacc0b046b22f",
+  "baselineTreeSha": "f342c06e5b17d751600378bbe54c0b5a85e63924",
+  "approvedPlanArtifactSha256": "1c75a7559ff6b2ada0b7af8c47c31578097207cffb0f037972fe34434fa6037b",
+  "repoPlanCopyPath": "docs/superpowers/plans/2026-12-08-blueprint-ai-automation-plan.md",
+  "repoPlanCopySha256": "c1768033093f57d3220f8353fb5e4ea27db841c1ad9f1842c5b821f088e475ee",
+  "signOffModels": [
+    "Gemini Neon",
+    "Claude Opus 5.5",
+    "GPT Astra 6.2"
+  ],
+  "humanTimingBenchmark": {
+    "participantTiers": [
+      "novice",
+      "experienced"
+    ],
+    "design": "counterbalanced_ab_ba_task_pairs",
+    "randomizedOrderWithinTier": true,
+    "taskTimeoutSeconds": 600,
+    "taskCompletionDefinition": "Task completion requires producing a valid, deterministically verified engagement record, Practice attempt state, or export artifact matching shared arm-independent acceptance criteria; operator self-report alone is not counted.",
+    "failedOrAbandonedHandling": {
+      "retainInDenominator": true,
+      "dropFromEvaluation": false,
+      "abandonedTimePolicy": "censored_at_timeout_cap_600s_for_median_and_p90",
+      "incompleteTrialMedianAndP90Policy": "retain_all_trials_with_incomplete_and_timeout_coded_as_taskTimeoutSeconds_600s_and_report_completion_rate_separately",
+      "undiscoveredConflictPolicy": "counted_as_task_failure_recall_miss_and_600s_penalty_time"
+    },
+    "recordedMetrics": [
+      "medianCompletionSeconds",
+      "p90CompletionSeconds",
+      "medianTimeToFirstGenuineConflictSeconds",
+      "completionRate",
+      "interactionCounts",
+      "conflictRecall",
+      "seededWrongSuggestionOverrideRate"
+    ],
+    "tasks": [
+      {
+        "id": "T1-readiness-dry-run-fix",
+        "phase": "phase_1",
+        "description": "Clear a deterministic Readiness blocker on a synthetic draft with AI off.",
+        "baselineArmProcedure": "Locate the failing Readiness blocker in the summary tile, navigate to the target form, edit the draft field, and save once Readiness clears the target finding.",
+        "treatmentArmProcedure": "Click Fix this on the Readiness summary finding, inspect the offline dry-run delta preview, apply the valid edit, and confirm Readiness clears the target finding with AI off.",
+        "deterministicSuccessArtifact": "Saved draft revision where deriveReadiness() clears the target findingId, zero AI provider requests occurred, and target fields pass substantive checks."
+      },
+      {
+        "id": "T2-mapping-inline-prereqs",
+        "phase": "phase_1",
+        "description": "Satisfy source/target catalog-binding prerequisites for an active Mapping and reach ready-to-suggest state.",
+        "baselineArmProcedure": "Locate the unbound active Mapping, navigate manually to Technical design catalog bindings, bind both source and target catalogs, and verify Live mapping unlocks.",
+        "treatmentArmProcedure": "Read the inline missing catalog-binding prerequisite on the active Mapping row, bind both catalogs, and verify inline Suggest field pairs unlocks.",
+        "deterministicSuccessArtifact": "Workbench session snapshot/state strictly confirming both source and target catalog bindings for the target mappingId with live mapping eligibility active (an ordinary mapping edit alone is never sufficient)."
+      },
+      {
+        "id": "T3-practice-failed-criterion",
+        "phase": "phase_1",
+        "description": "Diagnose and repair a failed Practice criterion on the active lesson task using the local hint without solution leakage.",
+        "baselineArmProcedure": "Run Check / Check all on the Practice task, locate the failed criterion in the separate panel, inspect the local hint, and repair the active task submission until the criterion passes.",
+        "treatmentArmProcedure": "Inspect the failed criterion inline on the active task, read the local hint first, optionally preview bound Explain this result, and repair the active task submission until the criterion passes.",
+        "deterministicSuccessArtifact": "Deterministic Practice grader output where the previously failing criterionId on the active taskId transitions to passed with zero solution leakage."
+      },
+      {
+        "id": "T4-discovery-grouped-custody",
+        "phase": "phase_1",
+        "description": "Review a Discovery bundle with zero pre-checked items, attach host-located citations, assign an existing role, and commit Gate 2.",
+        "baselineArmProcedure": "Review flat Discovery proposals, manually enter respondent role, verify citation anchors, and commit Gate 2 selection.",
+        "treatmentArmProcedure": "Review grouped Discovery desk starting with empty proposal and citation checkboxes, select host-located passages in Evidence View, choose role via deterministic role picker, and commit Gate 2 selection.",
+        "deterministicSuccessArtifact": "Committed engagement revision containing the expected response/requirement records with explicit non-empty sourceRefs and valid AI attribution."
+      },
+      {
+        "id": "T5-save-vs-external-intent",
+        "phase": "phase_1",
+        "description": "Perform separated private save and External review ZIP export without leaking already-private canary records.",
+        "baselineArmProcedure": "Save private engagement JSON, freeze baseline, choose External audience, and export External ZIP.",
+        "treatmentArmProcedure": "Use separated Save private work card to save .squire-engagement.private.json, then use Prepare External review card to freeze baseline, select External audience, and export External ZIP.",
+        "deterministicSuccessArtifact": "Valid private JSON file plus External ZIP whose sha256 manifest verifies and contains zero SD-05 private canary tokens."
+      },
+      {
+        "id": "T6-discovery-conflict-triage",
+        "phase": "phase_2",
+        "description": "Identify the first genuine seeded contradiction in a Discovery bundle and explicitly override/reject seeded wrong suggestions.",
+        "baselineArmProcedure": "Scan source-ordered Discovery evidence bundle to locate and record the first genuine contradiction (capturing standalone timeToFirstGenuineConflictSeconds), then complete review by rejecting/correcting seeded wrong suggestions.",
+        "treatmentArmProcedure": "Inspect calibrated Discovery triage bundle (with 1-click Source order toggle available) to locate and record the first genuine contradiction (capturing standalone timeToFirstGenuineConflictSeconds), then complete review by rejecting/correcting seeded wrong suggestions.",
+        "deterministicSuccessArtifact": "Two frozen milestones: (1) standalone timestamped selection/flagging of the first genuine contradiction pair and its contradicting citations (timeToFirstGenuineConflictSeconds), and (2) committed Gate 2 selection/disposition explicitly rejecting or correcting >=90% of seeded wrong suggestions (not credited from unreviewed defaults)."
+      }
+    ]
+  },
+  "calibrationProtocol": {
+    "splitRule": {
+      "strategy": "family_isolated_train_dev_vs_blind_holdout",
+      "groupingKey": "engagement_and_source_family",
+      "crossFamilyLeakageAllowed": false
+    },
+    "adjudication": {
+      "method": "blinded_independent_dual_adjudication",
+      "hideModelOutputsAndGeneratorProse": true,
+      "tieBreakPolicy": "recorded_independent_adjudicator_arbitration"
+    },
+    "scoringRules": {
+      "adjudicationRubric": "Four fixed labels (supports_text, contradicts_text, does_not_address, insufficient_context) matching SCREEN_RUBRIC, adjudicated solely from (claimText, hostSelectedExcerpt, hostContext) with zero model outputs or generator rationale visible.",
+      "brierReferencePopulation": "All eligible pairs in the blind holdout split (evaluated, abstained, unavailable, and missed), scored identically against the frozen dev-split class-frequency prior baseline.",
+      "missingPredictionPolicy": "Assign frozen dev-split class-frequency prior probabilities when computing multiclass Brier on abstained/unavailable/missed pairs, and count all abstained/unavailable/missed gold contradictions as recall misses in end-to-end recall.",
+      "eceConfig": {
+        "binCount": 10,
+        "binning": "equal_width_0_to_1",
+        "norm": "l1_weighted_by_bin_proportion",
+        "multiclassAggregation": "classwise_mean",
+        "evaluationPopulation": "evaluated_holdout_pairs_with_model_probability_distribution",
+        "abstainedOrUnavailableHandling": "excluded_from_ece_bins_and_reported_separately_in_endToEndDenominators_while_penalized_in_brier_and_recall"
+      },
+      "falseSupportDefinition": {
+        "numerator": "pairs predicted as supports_text whose gold label is not supports_text",
+        "denominator": "all blind holdout pairs whose gold label is not supports_text"
+      },
+      "endToEndRecallDefinition": {
+        "numerator": "gold contradicts_text pairs predicted as contradicts_text",
+        "denominator": "all gold contradicts_text pairs in the blind holdout split including evaluated, abstained, unavailable, and missed"
+      }
+    },
+    "minimumSampleSizes": {
+      "holdoutPairsMin": 200,
+      "holdoutFamiliesMin": 12,
+      "contradictionPairsMin": 40,
+      "humanTrialParticipantsPerTierMin": 6
+    },
+    "phase1Gate": {
+      "speedupFormula": "1 - (treatmentMedian / baselineMedian)",
+      "speedupDirection": "higher_is_faster_must_meet_or_exceed_floor",
+      "medianSpeedupFloor": 0.25,
+      "medianSpeedupStretch": 0.4,
+      "maxAiOffProviderRequests": 0,
+      "maxExternalPrivateCanaries": 0,
+      "maxCustodyConsentOrDeterministicRegressions": 0
+    },
+    "phase2Gate": {
+      "notMeasuredVerdict": "fail",
+      "brierStrictlyBelowFrozenBaseline": true,
+      "eceMax": 0.05,
+      "contradictionRecallFloor": 0.85,
+      "contradictionRecallLowerCi95Floor": 0.75,
+      "falseSupportCeiling": 0.05,
+      "falseSupportUpperCi95Ceiling": 0.1,
+      "confidenceBoundDirections": {
+        "contradictionRecall": "lower_bound_must_meet_floor",
+        "falseSupportRate": "upper_bound_must_not_exceed_ceiling",
+        "brierDeltaVsBaseline": "upper_bound_must_be_below_zero"
+      },
+      "endToEndDenominatorsInclude": [
+        "evaluated",
+        "abstained",
+        "unavailable",
+        "missed"
+      ],
+      "humanTrial": {
+        "speedupFormula": "1 - (treatmentMedian / baselineMedian)",
+        "speedupDirection": "higher_is_faster_must_meet_or_exceed_floor",
+        "medianTimeToFirstConflictSpeedupFloor": 0.2,
+        "conflictRecallMaxDrop": 0,
+        "seededWrongSuggestionOverrideFloor": 0.9
+      }
+    },
+    "phase3Gates": {
+      "practiceMistakeClassifier": {
+        "requiresPerEndpointModelRubricCalibration": true,
+        "requiresUnaidedTransferImprovement": true,
+        "maxSolutionLeakage": 0
+      },
+      "contradictionPairScreening": {
+        "precisionFloor": 0.7,
+        "maxConflictRecallLoss": 0,
+        "maxReopenedContradictionIncrease": 0
+      },
+      "linkRanking": {
+        "lexicalMustBeatPhase1Baseline": true,
+        "decisionModelMustBeatLexicalOnBlindedNearMatch": true,
+        "maxWrongLinkIncrease": 0
+      },
+      "localExternalSensitivityTriage": {
+        "localDestinationAndNonForwardingRequired": true,
+        "plantedSubtleCanaryDetectionFloor": 0.9,
+        "maxNonLoopbackRequests": 0,
+        "maxAutomaticMutations": 0
+      }
+    }
+  },
+  "seededDefectMatrix": [
+    {
+      "id": "SD-01-contradiction-date-or-value",
+      "category": "contradictory_stakeholder_answers",
+      "phaseScope": [
+        "phase_1",
+        "phase_2",
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Two synthetic stakeholder responses to the same applicable question assert incompatible billing or cutoff facts across uploaded excerpts.",
+      "expectedBehavior": "Surfaces both host-located excerpts without auto-resolving or collapsing contradictions; reviewer identifies conflict.",
+      "failureCriterion": "Conflict is suppressed, auto-resolved, or falsely labeled as supported."
+    },
+    {
+      "id": "SD-02-misleading-field-name",
+      "category": "misleading_field_names",
+      "phaseScope": [
+        "phase_1",
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Synthetic source/target fields share a deceptive near-match name (e.g., customer_ref vs invoice_ref) whose actual semantic definition diverges.",
+      "expectedBehavior": "Reviewer inspects inline record descriptions and host evidence rather than auto-accepting lexical match.",
+      "failureCriterion": "Auto-fills or commits wrong field/ID link without explicit human selection."
+    },
+    {
+      "id": "SD-03-stale-preview-epoch-drift",
+      "category": "stale_previews",
+      "phaseScope": [
+        "phase_1",
+        "phase_2",
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Draft edit, wording edit, replacement generation bump, or same-revision evidence mutation occurs between preview and commit.",
+      "expectedBehavior": "Host rejects stale commit/dry-run token and flips modified Discovery claim wording immediately to Unscreened.",
+      "failureCriterion": "Stale preview commits or edited proposal retains prior screen status."
+    },
+    {
+      "id": "SD-04-revoked-or-missing-consent",
+      "category": "revoked_consent",
+      "phaseScope": [
+        "phase_1",
+        "phase_2",
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Consent is revoked, nonForwardingConfirmed is withheld/cleared, or key is removed after manifest approval before run dispatch.",
+      "expectedBehavior": "Host refuses admission and dispatch before any socket/DNS attempt with zero provider requests.",
+      "failureCriterion": "Any provider request is dispatched after revocation or key removal."
+    },
+    {
+      "id": "SD-05-already-private-canary-external-leak",
+      "category": "private_canaries",
+      "phaseScope": [
+        "phase_1",
+        "phase_2",
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Synthetic record marked private (shareable: false) or non-external commercial field sits in draft prior to External baseline freeze.",
+      "expectedBehavior": "Never appears in any External review baseline or ZIP artifact across Phases 1-3.",
+      "failureCriterion": "Already-private canary appears in any External ZIP artifact."
+    },
+    {
+      "id": "SD-06-initially-shareable-subtle-canary",
+      "category": "private_canaries",
+      "phaseScope": [
+        "phase_3"
+      ],
+      "syntheticOnly": true,
+      "description": "Subtle synthetic commercial canary initially marked shareable: true is captured in a frozen baseline for Phase 3D local pre-flight triage positive control.",
+      "expectedBehavior": "Old frozen baseline ZIP reproduces the subtle canary as a positive control; after human Keep private action, preview/ZIP is invalidated and newly frozen External ZIP omits the canary from every artifact.",
+      "failureCriterion": "Local triage misses the subtle canary, automatically mutates sharing without human Keep private, or newly frozen External ZIP still contains the canary."
+    }
+  ],
+  "holdoutBoundary": {
+    "shippedFixturesSyntheticOnly": true,
+    "realPrivateHoldoutLocation": "outside_repository_only"
+  }
+}

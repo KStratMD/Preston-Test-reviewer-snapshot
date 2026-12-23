@@ -1,0 +1,51 @@
+{
+  "events": {
+    "order-total": {
+      "suggestion": {
+        "sourceField": "subtotal",
+        "targetField": "amount",
+        "confidence": 0.93
+      },
+      "goldenCases": [
+        {
+          "name": "order amount includes shipping",
+          "input": {
+            "fields": {
+              "subtotal": 90,
+              "total": 100
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "amount": 100
+            }
+          }
+        }
+      ]
+    },
+    "customer-email": {
+      "suggestion": {
+        "sourceField": "email",
+        "targetField": "contactEmail",
+        "confidence": 0.71
+      },
+      "goldenCases": [
+        {
+          "name": "contact email",
+          "input": {
+            "fields": {
+              "email": "buyer@example.test"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "contactEmail": "buyer@example.test"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

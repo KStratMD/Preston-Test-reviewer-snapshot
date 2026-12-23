@@ -1,0 +1,294 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-optional-customer",
+  "version": 1,
+  "title": "Optional: customer audience projection (practice, synthetic)",
+  "synopsis": "Freeze a baseline and compare the internal and external review packages generated from it; a customer portal is a planned connection, reference only.",
+  "path": "optional",
+  "outcomeGroup": "optional",
+  "outcomeIds": [
+    "optional-customer"
+  ],
+  "sourceIds": [
+    "package-projection",
+    "acceptance-state"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-scope",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "baseline",
+      "packages"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "update_record"
+  ],
+  "privateValues": [
+    "PRIVATE-INTERVIEW-SENTINEL-E5",
+    "PRIVATE-MARGIN-SENTINEL-E5"
+  ],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e5000001",
+    "revision": {
+      "number": 7,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-optional-customer-ref",
+      "title": "Synthetic customer review (optional customer projection)",
+      "purpose": "Share a scope review with the customer",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Scope review through the Squire proposal process",
+      "currentProcess": "Scope is emailed as a document today"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": "Internal interview notes (never shared): PRIVATE-INTERVIEW-SENTINEL-E5"
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_e5000002",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-e50000000000",
+          "statement": "Paid web orders reach the ERP before close",
+          "kind": "integration",
+          "sourceResponseIds": []
+        }
+      ],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_e5000003",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-e50000000001",
+          "title": "Order flow design",
+          "responsibleRole": "integration_architect"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "deferred",
+        "internalNotes": "Internal margin note: PRIVATE-MARGIN-SENTINEL-E5"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_e5000004",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_e5000002"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_e5000003"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [],
+  "tasks": [
+    {
+      "id": "compare-projections",
+      "kind": "artifact",
+      "title": "Compare the two audiences",
+      "objective": "Freeze a baseline and generate both packages from it.",
+      "instructions": [
+        "Create a review baseline.",
+        "Generate the internal package and the external review package from that baseline and compare them: the private notes appear only internally.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-packages",
+      "criteria": [
+        {
+          "id": "cust-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "cust-private",
+          "kind": "record",
+          "prompt": "Which field may appear in the external review package?",
+          "choices": [
+            {
+              "id": "requirement",
+              "text": "A shareable requirement statement"
+            },
+            {
+              "id": "interview",
+              "text": "The internal interview notes"
+            },
+            {
+              "id": "margin",
+              "text": "The internal margin note"
+            }
+          ],
+          "correctChoiceId": "requirement"
+        }
+      ],
+      "hints": [
+        "Both packages come from one baseline.",
+        "Private fields never enter the external projection.",
+        "Create a baseline, then generate internal and external packages."
+      ],
+      "solution": [
+        "Create a baseline.",
+        "Generate the internal and external review packages from it."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "portal-boundary",
+      "kind": "reasoning_only",
+      "title": "What a portal would not change",
+      "objective": "Separate staff-recorded acceptance from customer authentication.",
+      "instructions": [
+        "A customer portal is a planned connection, reference only; it is not available in this workbench.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-packages",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "cust-auth",
+          "kind": "reason",
+          "prompt": "Staff recorded that the customer accepted the review package. What does that prove?",
+          "choices": [
+            {
+              "id": "assertion",
+              "text": "An operator-asserted record; not an authenticated customer action"
+            },
+            {
+              "id": "authenticated",
+              "text": "The customer signed in and accepted"
+            },
+            {
+              "id": "execution",
+              "text": "The integration may run"
+            }
+          ],
+          "correctChoiceId": "assertion"
+        },
+        {
+          "id": "cust-portal",
+          "kind": "record",
+          "prompt": "How is the customer portal described?",
+          "choices": [
+            {
+              "id": "planned",
+              "text": "A planned connection, reference only"
+            },
+            {
+              "id": "available",
+              "text": "Available in this workbench"
+            },
+            {
+              "id": "live",
+              "text": "Live for customers"
+            }
+          ],
+          "correctChoiceId": "planned"
+        }
+      ],
+      "hints": [
+        "Recorded acceptance is an operator assertion.",
+        "Planned connections have no operational completion.",
+        "Assertion, not authentication; the portal is planned only."
+      ],
+      "solution": [
+        "Recorded acceptance is an operator assertion.",
+        "The portal is a planned connection, reference only."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

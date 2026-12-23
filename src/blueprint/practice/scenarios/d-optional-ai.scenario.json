@@ -1,0 +1,403 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-optional-ai",
+  "version": 1,
+  "title": "Optional: AI field suggestions (simulation, synthetic)",
+  "synopsis": "An AI suggestion was accepted without evidence and the golden case fails. Repair the mapping by hand, then judge two canned suggestions by their golden output, not their confidence. No AI service is called.",
+  "path": "optional",
+  "outcomeGroup": "optional",
+  "outcomeIds": [
+    "optional-ai"
+  ],
+  "sourceIds": [
+    "ai-field-mapping-service",
+    "mapping-contract",
+    "transformation-kernel"
+  ],
+  "suppliedCheckpoint": true,
+  "disclosure": "Supplied: systems, objects, ownership and the amount mapping are provided so the activity can focus on judging suggestions; they earn no core technical credit.",
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-technical",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit",
+      "testMappings"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "update_record"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e1000001",
+    "revision": {
+      "number": 9,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-optional-ai-ref",
+      "title": "Synthetic order amounts (optional AI assistance)",
+      "purpose": "Map the order amount into the ERP invoice",
+      "profile": "integration_design",
+      "responsibleStaffRole": "integration_architect",
+      "deliveryProcess": "Technical handoff through the Squire delivery process",
+      "currentProcess": "A vendor connector copies orders hourly"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": []
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_e1000002",
+          "status": "active",
+          "role": "commerce",
+          "vendor": "Storefront (synthetic)",
+          "authModel": "oauth",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_e1000003",
+          "status": "active",
+          "role": "erp",
+          "vendor": "ERP (synthetic)",
+          "authModel": "oauth2_m2m",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_e1000004",
+          "status": "active",
+          "fromSystemId": "sys_e1000002",
+          "toSystemId": "sys_e1000003",
+          "owner": "existing_vendor_connector",
+          "product": "Vendor connector (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_e1000005",
+          "status": "active",
+          "systemId": "sys_e1000002",
+          "apiObject": "Order",
+          "keyFields": [
+            "id",
+            "name"
+          ]
+        },
+        {
+          "id": "obj_e1000006",
+          "status": "active",
+          "systemId": "sys_e1000003",
+          "apiObject": "salesorder",
+          "keyFields": [
+            "externalId"
+          ]
+        }
+      ],
+      "ownership": [
+        {
+          "id": "own_e1000007",
+          "status": "active",
+          "objectId": "obj_e1000006",
+          "ownerSystemId": "sys_e1000003",
+          "consumerSystemIds": [
+            "sys_e1000002"
+          ],
+          "conflictPolicy": "source_wins",
+          "fieldOverrides": []
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map_e1000008",
+          "status": "active",
+          "sourceObjectId": "obj_e1000005",
+          "targetObjectId": "obj_e1000006",
+          "fieldMappings": [
+            {
+              "sourceField": "subtotal",
+              "targetField": "amount",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "order amount includes shipping",
+              "input": {
+                "fields": {
+                  "subtotal": 90,
+                  "total": 100
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "amount": 100
+                }
+              }
+            },
+            {
+              "name": "missing total",
+              "input": {
+                "fields": {
+                  "subtotal": 90
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field total is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "amount-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_e1000008",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "subtotal": 90,
+              "total": 100
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "amount": 100
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "subtotal": 90
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field total is missing"
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "repair-manually",
+      "kind": "artifact",
+      "title": "Repair the accepted suggestion by hand",
+      "objective": "Map the order amount from the source field the golden case proves, then run Test mappings.",
+      "instructions": [
+        "An AI suggestion mapped subtotal to amount and was accepted. The golden case says the invoice amount includes shipping.",
+        "Change the amount mapping source field to total. Leave the golden inputs and expected results unchanged.",
+        "Run Test mappings.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "ai-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "amount-inputs"
+        },
+        {
+          "id": "ai-tests",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_e1000008"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-evidence",
+          "kind": "reason",
+          "prompt": "What decides whether a suggested mapping is right?",
+          "choices": [
+            {
+              "id": "golden",
+              "text": "Its output against the fixed golden cases, run by the real kernel"
+            },
+            {
+              "id": "confidence",
+              "text": "A confidence score above 0.9"
+            },
+            {
+              "id": "ai-said",
+              "text": "The explanation the suggestion gives"
+            }
+          ],
+          "correctChoiceId": "golden"
+        }
+      ],
+      "hints": [
+        "Compare the golden input fields with the expected amount.",
+        "Changing the expected result to match the suggestion never passes.",
+        "Set sourceField to total, then run Test mappings."
+      ],
+      "solution": [
+        "Set the amount mapping source field to total.",
+        "Run Test mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "judge-suggestions",
+      "kind": "artifact",
+      "title": "Judge two canned suggestions",
+      "objective": "Run each canned suggestion against its golden case and record whether to accept it or map manually.",
+      "instructions": [
+        "Open the AI suggestion activity. Each event runs a canned suggestion through the real transformation kernel against a bundled golden case.",
+        "Choose accept only when the golden case passes; otherwise reject and map manually.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "ai-order-total",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "ai-suggestion",
+            "eventId": "order-total",
+            "outcomeId": "reject-and-map-manually"
+          }
+        },
+        {
+          "id": "ai-customer-email",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "ai-suggestion",
+            "eventId": "customer-email",
+            "outcomeId": "accept-after-golden-pass"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-confidence",
+          "kind": "reason",
+          "prompt": "A suggestion has confidence 0.93 but its golden case fails. What does that confidence prove?",
+          "choices": [
+            {
+              "id": "nothing",
+              "text": "Nothing about the output: the failing golden case decides"
+            },
+            {
+              "id": "likely-right",
+              "text": "The mapping is probably right and the golden case is wrong"
+            },
+            {
+              "id": "auto-accept",
+              "text": "It may be accepted automatically"
+            }
+          ],
+          "correctChoiceId": "nothing"
+        }
+      ],
+      "hints": [
+        "Run each event before choosing.",
+        "Confidence is not evidence of output.",
+        "Order amount: reject and map manually. Contact email: accept after its golden case passes."
+      ],
+      "solution": [
+        "Reject the order-total suggestion and map manually.",
+        "Accept the customer-email suggestion only because its golden case passes."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "amount-inputs"
+      ]
+    }
+  ]
+}

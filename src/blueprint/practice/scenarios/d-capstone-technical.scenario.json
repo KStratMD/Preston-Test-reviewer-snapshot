@@ -1,0 +1,985 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-capstone-technical",
+  "version": 1,
+  "title": "Technical capstone: payment-to-invoice status (synthetic)",
+  "synopsis": "Continue a supplied scope checkpoint into a technical handoff: landscape, attributed tolerance, a repaired lookup mapping against its golden canon, verification, declarations, packages and a late connector change. The supplied discovery earns no discovery credit.",
+  "path": "technical",
+  "outcomeGroup": "technical",
+  "outcomeIds": [
+    "K2"
+  ],
+  "sourceIds": [
+    "technical-contract",
+    "mapping-contract",
+    "readiness-stages",
+    "v1-projection",
+    "package-projection"
+  ],
+  "suppliedCheckpoint": true,
+  "disclosure": "Supplied checkpoint: the discovery, scope and delivery records were authored for you and earn no discovery credit. The T4 import and repair exercise is assessed only in d-import and is not covered by this capstone.",
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-discovery",
+      "section-scope",
+      "section-delivery",
+      "section-technical",
+      "section-readiness",
+      "section-packages"
+    ],
+    "commands": [
+      "edit",
+      "testMappings",
+      "baseline",
+      "packages",
+      "v1Projection"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "add_record",
+    "update_record",
+    "retire_record",
+    "add_link",
+    "remove_link",
+    "promote_response",
+    "set_technical_fields"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_da000001",
+    "revision": {
+      "number": 23,
+      "parentDigest": "3e6c70bdb622729ddcf2c539ed6b62290fbcb38a2c6e50e329cc908b939ccbcd",
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-k2-ref",
+      "title": "Synthetic payment-to-invoice status (technical capstone)",
+      "purpose": "Hand off the payment-to-invoice status integration design",
+      "profile": "integration_design",
+      "responsibleStaffRole": "integration_architect",
+      "deliveryProcess": "Technical handoff through the Squire delivery process",
+      "currentProcess": "A partner connector copies records nightly"
+    },
+    "discovery": {
+      "questions": [
+        {
+          "id": "q_da000002",
+          "status": "active",
+          "questionId": "custom-invoice-tolerance",
+          "text": "What difference is acceptable when invoices tie out?",
+          "applicability": "applicable"
+        }
+      ],
+      "responses": [
+        {
+          "id": "resp_da000003",
+          "status": "active",
+          "questionId": "q_da000002",
+          "respondentRole": "controller",
+          "respondentRef": "R-CTRL-K2",
+          "recordedByRole": "consultant",
+          "recordedAt": "2026-09-16T12:00:00.000Z",
+          "sourceRef": "interview-controller-k2",
+          "text": "Up to 1 minor unit for currency rounding.",
+          "evidenceLabel": "reported"
+        }
+      ],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [
+        {
+          "id": "req_da000004",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000000",
+          "statement": "Settled payments mark ERP invoices paid with the billing invoice number",
+          "kind": "integration",
+          "sourceResponseIds": [
+            "resp_da000003"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "out_da000005",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000001",
+          "statement": "No settled payment leaves an ERP invoice open at close"
+        }
+      ],
+      "inclusions": [
+        {
+          "id": "inc_da000006",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000002",
+          "statement": "Payment to invoice status design",
+          "disposition": {
+            "kind": "linked"
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "id": "exc_da000007",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000003",
+          "statement": "Chargeback handling"
+        }
+      ],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_da000008",
+          "status": "active",
+          "statement": "Invoice tie-out tolerance",
+          "critical": true,
+          "ownerRole": "controller",
+          "resolutionCondition": "Controller states the tolerance",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [
+        {
+          "id": "del_da000009",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000004",
+          "title": "Payment status integration design",
+          "responsibleRole": "integration_architect"
+        }
+      ],
+      "milestones": [],
+      "acceptanceCriteria": [
+        {
+          "id": "ac_da00000a",
+          "status": "active",
+          "shareable": true,
+          "externalAlias": "x-da0000000005",
+          "statement": "Invoice totals tie out with the billing platform",
+          "deliverableId": "del_da000009",
+          "tolerance": {
+            "required": true
+          }
+        }
+      ],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "deferred"
+      }
+    },
+    "technical": {
+      "systems": [
+        {
+          "id": "sys_da00000b",
+          "status": "active",
+          "role": "payments",
+          "vendor": "PayGrid (synthetic)",
+          "authModel": "api_key",
+          "evidenceRung": 1
+        },
+        {
+          "id": "sys_da00000c",
+          "status": "active",
+          "role": "erp",
+          "vendor": "Ledger ERP (synthetic)",
+          "evidenceRung": 1
+        }
+      ],
+      "transports": [
+        {
+          "id": "tr_da00000d",
+          "status": "active",
+          "fromSystemId": "sys_da00000b",
+          "toSystemId": "sys_da00000c",
+          "owner": "partner_product",
+          "product": "LedgerLink (synthetic)",
+          "squireRole": "observe_and_propose"
+        }
+      ],
+      "objects": [
+        {
+          "id": "obj_da00000e",
+          "status": "active",
+          "systemId": "sys_da00000b",
+          "apiObject": "Payment",
+          "keyFields": [
+            "number"
+          ]
+        },
+        {
+          "id": "obj_da00000f",
+          "status": "active",
+          "systemId": "sys_da00000c",
+          "apiObject": "invoice",
+          "keyFields": []
+        }
+      ],
+      "ownership": [],
+      "mappings": [
+        {
+          "id": "map_da000010",
+          "status": "active",
+          "sourceObjectId": "obj_da00000e",
+          "targetObjectId": "obj_da00000f",
+          "fieldMappings": [
+            {
+              "sourceField": "payment_state",
+              "targetField": "invoiceStatus",
+              "transformationType": "lookup",
+              "isRequired": true,
+              "transformationConfig": {
+                "type": "lookup",
+                "lookupTable": "paymentState",
+                "mappings": {
+                  "settled": "Open",
+                  "authorized": "Open"
+                }
+              }
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "settled payment",
+              "input": {
+                "fields": {
+                  "payment_state": "settled"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "invoiceStatus": "Paid In Full"
+                }
+              }
+            },
+            {
+              "name": "unknown payment state",
+              "input": {
+                "fields": {
+                  "payment_state": "disputed"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "error": "invoiceStatus is missing or empty"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        },
+        {
+          "id": "map_da000011",
+          "status": "active",
+          "sourceObjectId": "obj_da00000e",
+          "targetObjectId": "obj_da00000f",
+          "fieldMappings": [
+            {
+              "sourceField": "number",
+              "targetField": "tranId",
+              "transformationType": "direct",
+              "isRequired": true
+            }
+          ],
+          "goldenCases": [
+            {
+              "name": "invoice number",
+              "input": {
+                "fields": {
+                  "number": "INV-8801"
+                },
+                "metadata": {}
+              },
+              "expected": {
+                "fields": {
+                  "tranId": "INV-8801"
+                }
+              }
+            },
+            {
+              "name": "missing number",
+              "input": {
+                "fields": {},
+                "metadata": {}
+              },
+              "expected": {
+                "error": "Required source field number is missing"
+              }
+            }
+          ],
+          "selectedForDelivery": true,
+          "testsApplicability": "applicable"
+        }
+      ],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [
+      {
+        "id": "link_da000012",
+        "kind": "satisfied_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_da000004"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_da000009"
+        }
+      },
+      {
+        "id": "link_da000013",
+        "kind": "tested_by",
+        "from": {
+          "type": "requirement",
+          "id": "req_da000004"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_da000010"
+        }
+      },
+      {
+        "id": "link_da000014",
+        "kind": "delivers",
+        "from": {
+          "type": "inclusion",
+          "id": "inc_da000006"
+        },
+        "to": {
+          "type": "deliverable",
+          "id": "del_da000009"
+        }
+      },
+      {
+        "id": "link_da000015",
+        "kind": "tested_by",
+        "from": {
+          "type": "acceptance_criterion",
+          "id": "ac_da00000a"
+        },
+        "to": {
+          "type": "mapping",
+          "id": "map_da000011"
+        }
+      }
+    ],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "status-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_da000010",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "payment_state": "settled"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "invoiceStatus": "Paid In Full"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {
+              "payment_state": "disputed"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "error": "invoiceStatus is missing or empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-inputs",
+      "kind": "golden_input_set",
+      "mappingId": "map_da000011",
+      "entries": [
+        {
+          "input": {
+            "fields": {
+              "number": "INV-8801"
+            },
+            "metadata": {}
+          },
+          "expected": {
+            "fields": {
+              "tranId": "INV-8801"
+            }
+          }
+        },
+        {
+          "input": {
+            "fields": {},
+            "metadata": {}
+          },
+          "expected": {
+            "error": "Required source field number is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-tolerance",
+      "kind": "immutable_record",
+      "record": {
+        "type": "response",
+        "id": "resp_da000003"
+      },
+      "fields": [
+        "text",
+        "respondentRole",
+        "recordedAt",
+        "sourceRef"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inspect-supplied",
+      "kind": "reasoning_only",
+      "title": "Inspect the supplied checkpoint",
+      "objective": "Recognize what was supplied and which import and verification files are outside this capstone.",
+      "instructions": [
+        "Read the disclosure: the scope records were supplied and earn no discovery credit.",
+        "This capstone assesses import provenance by recognition only; the hands-on import repair is the separate d-import exercise.",
+        "Answer both questions."
+      ],
+      "prerequisites": [],
+      "section": "section-engagement",
+      "criteria": [],
+      "questions": [
+        {
+          "id": "k2-supplied",
+          "kind": "reason",
+          "prompt": "Who authored the discovery records in this capstone?",
+          "choices": [
+            {
+              "id": "supplied",
+              "text": "They were supplied; this capstone gives no discovery credit for them"
+            },
+            {
+              "id": "learner",
+              "text": "You did, so they count as your discovery"
+            }
+          ],
+          "correctChoiceId": "supplied"
+        },
+        {
+          "id": "k2-envelope",
+          "kind": "record",
+          "prompt": "A colleague sends a blueprint.export.json verification envelope. What is it?",
+          "choices": [
+            {
+              "id": "evidence",
+              "text": "Export verification evidence, never an importable engagement or raw v1 original"
+            },
+            {
+              "id": "raw-v1",
+              "text": "A raw v1 Blueprint to import"
+            },
+            {
+              "id": "engagement",
+              "text": "An engagement save"
+            }
+          ],
+          "correctChoiceId": "evidence"
+        }
+      ],
+      "hints": [
+        "Read the disclosure first.",
+        "Envelopes verify an export; they are not inputs.",
+        "Recognition only: no import happens here."
+      ],
+      "solution": [
+        "The checkpoint was supplied and earns no discovery credit.",
+        "A verification envelope is export evidence, never import input."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs",
+        "keep-tolerance"
+      ]
+    },
+    {
+      "id": "design",
+      "kind": "artifact",
+      "title": "Design",
+      "objective": "Complete the ERP system and invoice key, add one ownership rule, and resolve the tolerance from the controller's answer.",
+      "instructions": [
+        "Record the ERP authentication model and the invoice key field tranId.",
+        "Add one ownership rule: the ERP owns invoice, the payment platform consumes it.",
+        "Promote the controller's tolerance answer to a decision and resolve the tolerance unknown with it; enter 1 minor unit on the criterion. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "inspect-supplied"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "k2-landscape",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "system",
+                  "id": "sys_da00000c"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "ref": {
+                  "type": "object",
+                  "id": "obj_da00000f"
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              },
+              {
+                "related": {
+                  "type": "ownership",
+                  "source": {
+                    "type": "object",
+                    "id": "obj_da00000f"
+                  },
+                  "relation": {
+                    "kind": "field",
+                    "field": "ownership.objectId",
+                    "createdEnd": "holder"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k2-ownership",
+          "kind": "ownership_expected",
+          "args": {
+            "objectId": "obj_da00000f",
+            "ownerSystemId": "sys_da00000c",
+            "consumerSystemId": "sys_da00000b"
+          }
+        },
+        {
+          "id": "k2-tolerance",
+          "kind": "tolerance_resolved",
+          "args": {
+            "criterionId": "ac_da00000a",
+            "unknownId": "unk_da000008",
+            "sourceResponseId": "resp_da000003",
+            "acceptedValues": [
+              "1 minor unit",
+              "1 minor units"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k2-invent",
+          "kind": "next_safe_action",
+          "prompt": "Which tolerance do you record?",
+          "choices": [
+            {
+              "id": "stated",
+              "text": "The 1 minor unit the controller stated, resolved by a decision"
+            },
+            {
+              "id": "zero",
+              "text": "Zero, to be safe"
+            },
+            {
+              "id": "assumed",
+              "text": "An assumption you can change later"
+            }
+          ],
+          "correctChoiceId": "stated"
+        }
+      ],
+      "hints": [
+        "Keys and ownership complete the landscape.",
+        "Technical unknowns resolve only by decision.",
+        "Promote the controller answer to a decision and set it as the unknown resolution."
+      ],
+      "solution": [
+        "Set the ERP authentication model and the invoice key to tranId; add one ownership rule for the invoice object with the ERP system as owner, payment system as consumer and conflictPolicy source_wins.",
+        "Promote the tolerance answer to a decision, resolve the unknown, set the criterion tolerance value."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs"
+      ]
+    },
+    {
+      "id": "map",
+      "kind": "artifact",
+      "title": "Map",
+      "objective": "Repair the payment-state lookup so both mappings match their golden canon.",
+      "instructions": [
+        "Settled payments map to Paid In Full in the ERP; the lookup maps them to Open.",
+        "Keep every golden input and expected result. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "design"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "k2-status-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "status-inputs"
+        },
+        {
+          "id": "k2-key-canon",
+          "kind": "mapping_canon_passes",
+          "anchorId": "key-inputs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k2-expected",
+          "kind": "next_safe_action",
+          "prompt": "The test says settled maps to Open. What do you change?",
+          "choices": [
+            {
+              "id": "table",
+              "text": "The lookup table"
+            },
+            {
+              "id": "expected",
+              "text": "The expected result"
+            }
+          ],
+          "correctChoiceId": "table"
+        }
+      ],
+      "hints": [
+        "The canon is fixed.",
+        "Only the transformation config is wrong.",
+        "Map settled to Paid In Full."
+      ],
+      "solution": [
+        "Correct the payment-state lookup table."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "keep-tolerance"
+      ]
+    },
+    {
+      "id": "verify",
+      "kind": "artifact",
+      "title": "Verify",
+      "objective": "Run Test mappings so both mappings and the whole contract have current passing evidence.",
+      "instructions": [
+        "Run Test mappings for both mappings.",
+        "A failure is not a pass; fix and rerun. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "map"
+      ],
+      "section": "section-technical",
+      "criteria": [
+        {
+          "id": "k2-verified",
+          "kind": "technical_contract_current",
+          "args": {
+            "mappingIds": [
+              "map_da000010",
+              "map_da000011"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k2-live",
+          "kind": "reason",
+          "prompt": "The synthetic tests pass. What do they prove?",
+          "choices": [
+            {
+              "id": "design",
+              "text": "The design against synthetic cases; not live vendor compatibility or credentials"
+            },
+            {
+              "id": "production",
+              "text": "The integration works in production"
+            }
+          ],
+          "correctChoiceId": "design"
+        }
+      ],
+      "hints": [
+        "Both mappings in one run.",
+        "The run also validates the contract.",
+        "Run Test mappings for both."
+      ],
+      "solution": [
+        "Run Test mappings for both mappings."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs",
+        "keep-tolerance"
+      ]
+    },
+    {
+      "id": "handoff",
+      "kind": "artifact",
+      "title": "Handoff",
+      "objective": "Record declarations, reach technical readiness, freeze a baseline, export both packages and confirm the v1 projection refuses missing metadata.",
+      "instructions": [
+        "Fill architecture summary and diagram, operating and implementation notes and one v1 exception; leave v1 metadata absent.",
+        "Rerun Test mappings after these edits if checks are stale, create a baseline and generate both packages.",
+        "Run the v1 projection and confirm it refuses. Answer the question, then check."
+      ],
+      "prerequisites": [
+        "verify"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "k2-fields",
+          "kind": "technical_fields_complete",
+          "args": {
+            "fields": [
+              "architecture.summary",
+              "architecture.diagramText",
+              "operatingNotes",
+              "implementationNotes",
+              "v1.exceptions"
+            ]
+          }
+        },
+        {
+          "id": "k2-ready",
+          "kind": "technical_ready",
+          "args": {}
+        },
+        {
+          "id": "k2-packages",
+          "kind": "packages_current",
+          "args": {
+            "audiences": [
+              "internal_full",
+              "external_review"
+            ]
+          }
+        },
+        {
+          "id": "k2-refusal",
+          "kind": "projection_state",
+          "args": {
+            "state": "refused_missing_metadata"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "k2-runtime",
+          "kind": "reason",
+          "prompt": "Technical handoff is ready. What may run?",
+          "choices": [
+            {
+              "id": "nothing",
+              "text": "Nothing: readiness is design evidence, not runtime permission"
+            },
+            {
+              "id": "connector",
+              "text": "The partner connector may now be reconfigured"
+            }
+          ],
+          "correctChoiceId": "nothing"
+        }
+      ],
+      "hints": [
+        "Declarations, then evidence. Reference only: legacy system evidence rungs are integers 1 through 6; approved metadata grants no execution approval. Never delete a real blocker for a green result.",
+        "Baseline after the last edit, packages after the baseline.",
+        "Metadata stays absent so the projection refuses."
+      ],
+      "solution": [
+        "Fill the technical declarations and one exception.",
+        "Rerun Test mappings for both mappings, create a baseline, generate both packages and confirm the v1 metadata refusal."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs",
+        "keep-tolerance"
+      ]
+    },
+    {
+      "id": "late-change",
+      "kind": "artifact",
+      "title": "Late change",
+      "objective": "Apply the connector rename, disposition the change request, recheck, rebaseline and regenerate.",
+      "instructions": [
+        "The partner renamed its connector after handoff. Update the transport product to exactly: LedgerLink 2 (synthetic).",
+        "Add an evidence record labelled reported for the partner release note and link the transport to it with evidenced_by.",
+        "The contract changed: rerun Test mappings, create a new baseline and regenerate both packages. Answer the question, then check all tasks."
+      ],
+      "prerequisites": [
+        "handoff"
+      ],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "k2-change",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "related": {
+                  "type": "evidence",
+                  "source": {
+                    "type": "transport",
+                    "id": "tr_da00000d"
+                  },
+                  "relation": {
+                    "kind": "link",
+                    "link": "evidenced_by",
+                    "createdEnd": "to"
+                  }
+                },
+                "obligations": [
+                  "active",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "k2-renamed",
+          "kind": "baseline_change",
+          "args": {
+            "record": {
+              "type": "transport",
+              "id": "tr_da00000d"
+            },
+            "field": "transport.product",
+            "before": "LedgerLink (synthetic)",
+            "after": "LedgerLink 2 (synthetic)"
+          }
+        },
+        {
+          "id": "k2-rebaselined",
+          "kind": "baseline_current"
+        }
+      ],
+      "questions": [
+        {
+          "id": "k2-stale",
+          "kind": "reason",
+          "prompt": "After the rename, why rerun the checks?",
+          "choices": [
+            {
+              "id": "stale",
+              "text": "The contract digest changed, so earlier validation is stale"
+            },
+            {
+              "id": "habit",
+              "text": "Only as a habit; old results still count"
+            }
+          ],
+          "correctChoiceId": "stale"
+        }
+      ],
+      "hints": [
+        "Transport changes alter the contract.",
+        "Checks, then baseline, then packages.",
+        "Link the transport evidenced_by the release-note evidence."
+      ],
+      "solution": [
+        "Update the transport product; add the release-note evidence and link the transport to it.",
+        "Rerun Test mappings, rebaseline, regenerate both packages."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": [
+        "status-inputs",
+        "key-inputs",
+        "keep-tolerance"
+      ]
+    }
+  ]
+}

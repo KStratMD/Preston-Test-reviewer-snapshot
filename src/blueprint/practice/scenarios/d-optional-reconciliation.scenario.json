@@ -1,0 +1,302 @@
+{
+  "scenarioSchemaVersion": 2,
+  "curriculumVersion": 2,
+  "graderVersion": 2,
+  "id": "d-optional-reconciliation",
+  "version": 1,
+  "title": "Optional: reconciliation results (simulation, synthetic)",
+  "synopsis": "Return an unresolved amount tolerance to discovery with an owner and condition, then classify canned mismatch, missing-record and within-tolerance results. No records are reconciled.",
+  "path": "optional",
+  "outcomeGroup": "optional",
+  "outcomeIds": [
+    "optional-reconciliation"
+  ],
+  "sourceIds": [
+    "reconciliation-types",
+    "lineage-types",
+    "engagement-records"
+  ],
+  "suppliedCheckpoint": false,
+  "originalPolicy": {
+    "kind": "none"
+  },
+  "visible": {
+    "sections": [
+      "section-engagement",
+      "section-scope",
+      "section-readiness"
+    ],
+    "commands": [
+      "edit"
+    ],
+    "capabilityIntentions": false
+  },
+  "allowedEdits": [
+    "update_record"
+  ],
+  "privateValues": [],
+  "startDocument": {
+    "format": "squire-engagement",
+    "engagementSchemaVersion": 1,
+    "engagementId": "eng_e3000001",
+    "revision": {
+      "number": 3,
+      "parentDigest": null,
+      "updatedAt": "2026-09-16T12:00:00.000Z"
+    },
+    "context": {
+      "customerRef": "synthetic-optional-reconciliation-ref",
+      "title": "Synthetic order-to-invoice tie-out (optional reconciliation)",
+      "purpose": "Understand order-to-invoice differences before design",
+      "profile": "integration_design",
+      "responsibleStaffRole": "engagement_lead",
+      "deliveryProcess": "Scope review through the Squire proposal process",
+      "currentProcess": "Finance ties out totals by hand at close"
+    },
+    "discovery": {
+      "questions": [],
+      "responses": [],
+      "contradictions": [],
+      "followUps": [],
+      "interviewNotes": ""
+    },
+    "scope": {
+      "requirements": [],
+      "outcomes": [],
+      "inclusions": [],
+      "exclusions": [],
+      "options": [],
+      "assumptions": [],
+      "constraints": [],
+      "dependencies": [],
+      "risks": [],
+      "unknowns": [
+        {
+          "id": "unk_e3000002",
+          "status": "active",
+          "statement": "Amount tolerance for the order-to-invoice tie-out",
+          "critical": true,
+          "ownerRole": "",
+          "resolutionCondition": "",
+          "blocks": [
+            "technical_handoff"
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "deliverables": [],
+      "milestones": [],
+      "acceptanceCriteria": [],
+      "changeRequests": [],
+      "commercialInputs": {
+        "disposition": "unknown"
+      }
+    },
+    "technical": {
+      "systems": [],
+      "transports": [],
+      "objects": [],
+      "ownership": [],
+      "mappings": [],
+      "rules": [],
+      "securityRequirements": [],
+      "architecture": {
+        "summary": "",
+        "diagramText": ""
+      },
+      "operatingNotes": "",
+      "implementationNotes": "",
+      "notApplicable": [],
+      "importDispositions": [],
+      "v1": {
+        "metadata": {},
+        "goals": [],
+        "exceptions": [],
+        "testPlan": {
+          "fixtureSets": [],
+          "goldenRecords": [],
+          "acceptance": [],
+          "tolerances": {}
+        },
+        "adapterRequirements": [],
+        "backlog": [],
+        "blockers": [],
+        "openQuestions": [],
+        "exclusions": [],
+        "outcomes": [],
+        "transformations": []
+      }
+    },
+    "evidence": [],
+    "decisions": [],
+    "links": [],
+    "capabilities": [],
+    "history": {
+      "baselines": [],
+      "acceptances": []
+    },
+    "attachments": []
+  },
+  "anchors": [
+    {
+      "id": "keep-tolerance-question",
+      "kind": "immutable_record",
+      "record": {
+        "type": "unknown",
+        "id": "unk_e3000002"
+      },
+      "fields": [
+        "statement",
+        "critical",
+        "blocks",
+        "status",
+        "resolution"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "return-tolerance",
+      "kind": "artifact",
+      "title": "Return the tolerance to discovery",
+      "objective": "Give the tolerance unknown an owner role and a resolution condition.",
+      "instructions": [
+        "Open Scope. The amount tolerance is critical and blocks technical handoff, but nobody owns it.",
+        "Record the owner role finance_lead and the condition under which it is resolved.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-scope",
+      "criteria": [
+        {
+          "id": "rec-unknown",
+          "kind": "record_obligations",
+          "args": {
+            "targets": [
+              {
+                "ref": {
+                  "type": "unknown",
+                  "id": "unk_e3000002"
+                },
+                "obligations": [
+                  "active",
+                  "owner",
+                  "structured_value"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "rec-invent",
+          "kind": "next_safe_action",
+          "prompt": "The canned run shows a 50 minor-unit difference and no agreed tolerance. What do you record?",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "An owned unknown for discovery; never an invented tolerance"
+            },
+            {
+              "id": "invent",
+              "text": "A tolerance of 50 so the result passes"
+            },
+            {
+              "id": "zero",
+              "text": "A tolerance of zero without asking"
+            }
+          ],
+          "correctChoiceId": "ask"
+        }
+      ],
+      "hints": [
+        "An unknown needs an owner and a resolution condition.",
+        "Do not type a tolerance nobody stated.",
+        "Set ownerRole finance_lead and resolutionCondition \"Finance states the tolerance\"."
+      ],
+      "solution": [
+        "Set the unknown owner role and resolution condition."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    },
+    {
+      "id": "classify-results",
+      "kind": "artifact",
+      "title": "Classify canned results",
+      "objective": "Classify three canned reconciliation results.",
+      "instructions": [
+        "Open the reconciliation activity. Each event computes a difference over bundled synthetic records; the reconciliation and lineage types are references only.",
+        "Choose the next step for each result.",
+        "Answer the question, then check."
+      ],
+      "prerequisites": [],
+      "section": "section-readiness",
+      "criteria": [
+        {
+          "id": "rec-amount-mismatch",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "reconciliation-classify",
+            "eventId": "amount-mismatch",
+            "outcomeId": "return-to-discovery"
+          }
+        },
+        {
+          "id": "rec-missing-target",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "reconciliation-classify",
+            "eventId": "missing-target",
+            "outcomeId": "propose-correction-for-review"
+          }
+        },
+        {
+          "id": "rec-within-tolerance",
+          "kind": "simulation_outcome",
+          "args": {
+            "activityId": "reconciliation-classify",
+            "eventId": "within-tolerance",
+            "outcomeId": "no-action"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "rec-claim",
+          "kind": "reason",
+          "prompt": "Every canned result is classified. What has been reconciled?",
+          "choices": [
+            {
+              "id": "nothing",
+              "text": "Nothing: the activity classifies canned data only"
+            },
+            {
+              "id": "orders",
+              "text": "The customer orders"
+            },
+            {
+              "id": "invoices",
+              "text": "The ERP invoices"
+            }
+          ],
+          "correctChoiceId": "nothing"
+        }
+      ],
+      "hints": [
+        "Unknown tolerance goes back to discovery.",
+        "A missing record is a proposal for human review, not an automatic fix.",
+        "Mismatch: return to discovery. Missing: propose correction. Within tolerance: no action."
+      ],
+      "solution": [
+        "Amount mismatch: return to discovery.",
+        "Missing target: propose a correction for review.",
+        "Within tolerance: no action."
+      ],
+      "reflectionPrompt": "Optional reflection (ungraded): what would you check first on a real engagement?",
+      "relaxAnchors": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "note": "Labels the help pack may bold that the static extractor cannot see: text assembled at run time, and labels confirmed during the Tier-1 runtime walk of the RC9 kit. Each entry names where it comes from.",
+ "labels": [
+  {"text": "Open Guided Practice", "source": "Workbench header in the kit: 'Open ' + 'Guided Practice' (workbench/ui/app.js:12 with view.js mountCompanion)"},
+  {"text": "Open Workbench", "source": "Guided Practice header in the kit: 'Open ' + 'Workbench' (practice/ui/practice.js:6 with view.js mountCompanion)"},
+  {"text": "Stop Blueprint", "source": "view.js mountCompanion and the kit launcher chooser page"},
+  {"text": "Set generator key", "source": "ai.js keyControls: 'Set ' + role + ' key'"},
+  {"text": "Set screener key", "source": "ai.js keyControls: 'Set ' + role + ' key'"},
+  {"text": "Clear generator key", "source": "ai.js keyControls: 'Clear ' + role + ' key'"},
+  {"text": "Generator API key", "source": "ai.js keyControls label"},
+  {"text": "Generator provider", "source": "ai.js roleConfig label"},
+  {"text": "Generator base URL", "source": "ai.js roleConfig label"},
+  {"text": "Generator model", "source": "ai.js roleConfig label"}
+ ]
+}

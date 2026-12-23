@@ -1,0 +1,25 @@
+{
+  "launch": {
+    "requests": 300,
+    "bodyBytes": 41943040,
+    "estimatedTokens": 6000000
+  },
+  "request": {
+    "maxOutputTokens": 8000,
+    "bodyBytes": 1048576,
+    "responseBytes": 4194304,
+    "wallTimeMs": 180000
+  },
+  "discovery": {
+    "wallTimeMs": 900000,
+    "modelTurnMs": 120000,
+    "modelTurns": 30,
+    "toolCalls": 80,
+    "screeningCalls": 120
+  },
+  "sources": {
+    "count": 12,
+    "bytesPerSource": 8388608,
+    "totalBytes": 25165824
+  }
+}

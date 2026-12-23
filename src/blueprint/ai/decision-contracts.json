@@ -1,0 +1,97 @@
+{
+  "openai_decisions": {
+    "kind": "openai_decisions",
+    "operator": "OpenAI",
+    "framing": "openai_decisions",
+    "reference": "https://developers.openai.com/api/reference/resources/decisions/methods/create",
+    "version": "v1 (public beta)",
+    "origin": "https://api.openai.com",
+    "path": "/v1/decisions",
+    "auth": "bearer",
+    "precision": null,
+    "modelField": "required",
+    "confidenceField": "required",
+    "usage": {
+      "input": "input_tokens",
+      "output": "output_tokens"
+    },
+    "capability": "decision_choice",
+    "billing": "tokens"
+  },
+  "typesafe_jev": {
+    "kind": "typesafe_jev",
+    "operator": "TypeSafe",
+    "framing": "system_one",
+    "reference": "https://api.typesafe.ai/openapi.json",
+    "version": "0.2.0",
+    "origin": "https://api.typesafe.ai",
+    "path": "/v1/systemone",
+    "auth": "bearer",
+    "precision": null,
+    "modelField": "required",
+    "confidenceField": "required",
+    "usage": {
+      "input": "input_tokens",
+      "output": "output_tokens"
+    },
+    "capability": "decision_choice",
+    "billing": "tokens"
+  },
+  "openrouter_decisions": {
+    "kind": "openrouter_decisions",
+    "operator": "OpenRouter",
+    "framing": "openrouter_decisions",
+    "reference": "https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request",
+    "version": "alpha",
+    "origin": "https://openrouter.ai",
+    "path": "/api/alpha/decisions",
+    "auth": "bearer",
+    "precision": null,
+    "modelField": "required",
+    "confidenceField": "optional",
+    "usage": {
+      "input": "input_tokens",
+      "output": "output_tokens"
+    },
+    "capability": "decision_choice",
+    "billing": "variable"
+  },
+  "local_decisions": {
+    "kind": "local_decisions",
+    "operator": "This computer",
+    "framing": "system_one",
+    "reference": "https://github.com/jaredpalmer/kev/blob/0588f85f17efe63b02b759afce26e2a40e5fad52/kev/serve.py",
+    "version": "0588f85f17efe63b02b759afce26e2a40e5fad52",
+    "origin": null,
+    "path": "/v1/systemone",
+    "auth": "optional_bearer",
+    "precision": 4,
+    "modelField": "required",
+    "confidenceField": "optional",
+    "usage": {
+      "input": "input_tokens",
+      "output": "output_tokens"
+    },
+    "capability": "decision_choice",
+    "billing": "tokens"
+  },
+  "contradiction_screening": {
+    "task": "contradiction_screening",
+    "capability": "contradiction_screening",
+    "rubricVersion": 1,
+    "labels": [
+      "consistent",
+      "conflicting",
+      "different_scope",
+      "insufficient"
+    ],
+    "dateEnvironmentNote": "Different dates or environments may explain a difference without contradiction; classify those cases as different_scope rather than conflicting.",
+    "maxProjectionBytes": 4096,
+    "supportedProviders": [
+      "openai_decisions",
+      "typesafe_jev",
+      "openrouter_decisions",
+      "local_decisions"
+    ]
+  }
+}

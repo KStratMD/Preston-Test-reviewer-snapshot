@@ -1,0 +1,404 @@
+{
+  "attachments": [],
+  "capabilities": [],
+  "context": {
+    "currentProcess": "Procurement emails approved purchase orders and scans vendor bills; accounts payable reconciles three-way matches manually in the ERP.",
+    "customerRef": "alder-p2p-synthetic-001",
+    "deliveryProcess": "Discovery -> Scope review -> Technical design -> Golden case proof -> Baseline & packages",
+    "profile": "integration_design",
+    "purpose": "",
+    "responsibleStaffRole": "engagement_lead",
+    "title": "Alder Supply Purchase to Pay (Synthetic Onboarding)"
+  },
+  "decisions": [
+    {
+      "decidedAt": "2026-12-06T12:00:00.000Z",
+      "externalAlias": "x-00000000d201",
+      "id": "dec_b000000000000001",
+      "rationale": "Reconciled with accounts payable and procurement leads during synthetic discovery workshop.",
+      "responsibleRole": "engagement_lead",
+      "selectedValue": "ERP owns posted vendor bills and AP ledger balances",
+      "shareable": true,
+      "statement": "ERP owns posted vendor bills and AP ledger balances; procurement portal retains requisition and initial PO approval.",
+      "status": "active"
+    }
+  ],
+  "delivery": {
+    "acceptanceCriteria": [
+      {
+        "deliverableId": "del_b000000000000001",
+        "externalAlias": "x-00000000c201",
+        "id": "ac_b000000000000001",
+        "shareable": true,
+        "statement": "All synthetic test examples must match the expected vendor bill external ID, approval status, and total exactly.",
+        "status": "active",
+        "tolerance": {
+          "required": true,
+          "value": "0 minor units"
+        }
+      }
+    ],
+    "changeRequests": [],
+    "commercialInputs": {
+      "disposition": "deferred",
+      "internalNotes": "SYNTHETIC-INTERNAL-NOTE: Commercial estimate deferred until purchase-to-pay discovery sign-off."
+    },
+    "deliverables": [
+      {
+        "description": "Verified field mappings, golden cases, and handoff controls for approved vendor bill sync.",
+        "externalAlias": "x-00000000d202",
+        "id": "del_b000000000000001",
+        "responsibleRole": "integration_architect",
+        "shareable": true,
+        "status": "active",
+        "title": "Procurement-to-ERP Vendor Bill Integration Blueprint"
+      }
+    ],
+    "milestones": []
+  },
+  "discovery": {
+    "contradictions": [
+      {
+        "decisionId": "dec_b000000000000001",
+        "id": "contra_b000000000000001",
+        "questionId": "q_b000000000000001",
+        "responseIds": [
+          "resp_b000000000000001",
+          "resp_b000000000000002"
+        ],
+        "state": "resolved",
+        "status": "active"
+      }
+    ],
+    "followUps": [
+      {
+        "condition": "Before technical handoff baseline freeze",
+        "id": "fu_b000000000000001",
+        "ownerRole": "integration_architect",
+        "state": "open",
+        "status": "active",
+        "text": "Confirm synthetic GL expense-account and freight-variance mapping before technical handoff review."
+      }
+    ],
+    "interviewNotes": "",
+    "questions": [
+      {
+        "applicability": "applicable",
+        "id": "q_b000000000000001",
+        "questionId": "ownership",
+        "status": "active",
+        "text": "Which system owns each vendor bill, purchase order, and supplier record?"
+      },
+      {
+        "applicability": "applicable",
+        "id": "q_b000000000000002",
+        "questionId": "squire.p2p.v1.payment-cutoff",
+        "status": "active",
+        "text": "When must approved vendor bills appear in the ERP before the daily AP payment run?"
+      }
+    ],
+    "responses": [
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_b000000000000001",
+        "questionId": "q_b000000000000001",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic AP Manager",
+        "respondentRole": "finance_lead",
+        "status": "active",
+        "text": "The ERP owns the authoritative posted vendor bill and accounts payable ledger."
+      },
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_b000000000000002",
+        "questionId": "q_b000000000000001",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic Procurement Lead",
+        "respondentRole": "operations_lead",
+        "status": "active",
+        "text": "The procurement portal owns purchase requisitions and initial three-way match review before posting."
+      },
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_b000000000000003",
+        "questionId": "q_b000000000000002",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic Controller",
+        "respondentRole": "finance_lead",
+        "status": "active",
+        "text": "Approved vendor bills must create ERP AP bills within 30 minutes of three-way match sign-off."
+      }
+    ]
+  },
+  "engagementId": "eng_0000000000000002",
+  "engagementSchemaVersion": 1,
+  "evidence": [
+    {
+      "id": "ev_b000000000000001",
+      "label": "reported",
+      "sourceRef": "interview-p2p-1",
+      "statement": "Synthetic procurement export currently moves approved bills once per evening.",
+      "status": "active"
+    }
+  ],
+  "format": "squire-engagement",
+  "history": {
+    "acceptances": [],
+    "baselines": []
+  },
+  "links": [
+    {
+      "from": {
+        "id": "inc_b000000000000001",
+        "type": "inclusion"
+      },
+      "id": "link_b000000000000001",
+      "kind": "delivers",
+      "to": {
+        "id": "del_b000000000000001",
+        "type": "deliverable"
+      }
+    },
+    {
+      "from": {
+        "id": "req_b000000000000001",
+        "type": "requirement"
+      },
+      "id": "link_b000000000000002",
+      "kind": "satisfied_by",
+      "to": {
+        "id": "del_b000000000000001",
+        "type": "deliverable"
+      }
+    },
+    {
+      "from": {
+        "id": "req_b000000000000001",
+        "type": "requirement"
+      },
+      "id": "link_b000000000000003",
+      "kind": "tested_by",
+      "to": {
+        "id": "map_b000000000000001",
+        "type": "mapping"
+      }
+    }
+  ],
+  "revision": {
+    "number": 1,
+    "parentDigest": null,
+    "savedAt": "2026-12-06T12:00:00.000Z",
+    "updatedAt": "2026-12-06T12:00:00.000Z"
+  },
+  "scope": {
+    "assumptions": [],
+    "constraints": [],
+    "dependencies": [],
+    "exclusions": [
+      {
+        "externalAlias": "x-00000000f203",
+        "id": "exc_b000000000000001",
+        "shareable": true,
+        "statement": "Employee expense reimbursements and fixed-asset capitalization remain out of scope.",
+        "status": "active"
+      }
+    ],
+    "inclusions": [
+      {
+        "disposition": {
+          "kind": "linked"
+        },
+        "externalAlias": "x-00000000f202",
+        "id": "inc_b000000000000001",
+        "shareable": true,
+        "statement": "Approved vendor bill to ERP AP bill synchronization after three-way match",
+        "status": "active"
+      }
+    ],
+    "options": [],
+    "outcomes": [
+      {
+        "externalAlias": "x-00000000f201",
+        "id": "out_b000000000000001",
+        "shareable": true,
+        "statement": "Zero approved vendor bills missing from the daily AP payment cutoff.",
+        "status": "active"
+      }
+    ],
+    "requirements": [
+      {
+        "externalAlias": "x-00000000a201",
+        "id": "req_b000000000000001",
+        "kind": "integration",
+        "shareable": true,
+        "sourceResponseIds": [
+          "resp_b000000000000003"
+        ],
+        "statement": "Approved vendor bills create ERP AP bills using the vendor invoice key and verified freight total.",
+        "status": "active"
+      }
+    ],
+    "risks": [
+      {
+        "id": "risk_b000000000000001",
+        "severity": "medium",
+        "statement": "Vendor bank-account fields stay private and require separate authorization outside Blueprint.",
+        "status": "active"
+      }
+    ],
+    "unknowns": []
+  },
+  "technical": {
+    "architecture": {
+      "diagramText": "",
+      "summary": ""
+    },
+    "implementationNotes": "",
+    "importDispositions": [],
+    "mappings": [
+      {
+        "fieldMappings": [
+          {
+            "isRequired": true,
+            "sourceField": "vendorInvoiceKey",
+            "targetField": "externalId",
+            "transformationType": "direct"
+          },
+          {
+            "isRequired": true,
+            "sourceField": "matchStatus",
+            "targetField": "billStatus",
+            "transformationConfig": {
+              "lookupTable": "{\"approved\":\"Open\",\"hold\":\"Pending Approval\"}",
+              "type": "lookup"
+            },
+            "transformationType": "lookup"
+          },
+          {
+            "isRequired": true,
+            "sourceField": "netAmount",
+            "targetField": "billTotal",
+            "transformationConfig": {
+              "expression": "netAmount + freightAmount",
+              "type": "calculation"
+            },
+            "transformationType": "calculation"
+          }
+        ],
+        "goldenCases": [
+          {
+            "expected": {
+              "fields": {
+                "billStatus": "Open",
+                "billTotal": 265,
+                "externalId": "INV-8001"
+              }
+            },
+            "input": {
+              "fields": {
+                "freightAmount": 15,
+                "matchStatus": "approved",
+                "netAmount": 250,
+                "vendorInvoiceKey": "INV-8001"
+              },
+              "metadata": {}
+            },
+            "name": "approved vendor bill maps externalId, status, and total"
+          }
+        ],
+        "id": "map_b000000000000001",
+        "selectedForDelivery": true,
+        "sourceObjectId": "obj_b000000000000001",
+        "status": "active",
+        "targetObjectId": "obj_b000000000000002",
+        "testsApplicability": "applicable"
+      }
+    ],
+    "notApplicable": [],
+    "objects": [
+      {
+        "apiObject": "VendorInvoice",
+        "id": "obj_b000000000000001",
+        "keyFields": [
+          "id",
+          "vendorInvoiceKey"
+        ],
+        "status": "active",
+        "systemId": "sys_b000000000000001"
+      },
+      {
+        "apiObject": "vendorbill",
+        "id": "obj_b000000000000002",
+        "keyFields": [
+          "externalId"
+        ],
+        "status": "active",
+        "systemId": "sys_b000000000000002"
+      }
+    ],
+    "operatingNotes": "",
+    "ownership": [
+      {
+        "conflictPolicy": "source_wins",
+        "consumerSystemIds": [
+          "sys_b000000000000001"
+        ],
+        "fieldOverrides": [],
+        "id": "own_b000000000000001",
+        "objectId": "obj_b000000000000002",
+        "ownerSystemId": "sys_b000000000000002",
+        "status": "active"
+      }
+    ],
+    "rules": [],
+    "securityRequirements": [],
+    "systems": [
+      {
+        "authModel": "oauth",
+        "id": "sys_b000000000000001",
+        "role": "other",
+        "status": "active",
+        "vendor": "Alder Procurement Portal (synthetic)"
+      },
+      {
+        "authModel": "oauth2_m2m",
+        "id": "sys_b000000000000002",
+        "role": "erp",
+        "status": "active",
+        "vendor": "Alder ERP (synthetic)"
+      }
+    ],
+    "transports": [
+      {
+        "fromSystemId": "sys_b000000000000001",
+        "id": "tr_b000000000000001",
+        "owner": "existing_vendor_connector",
+        "product": "Synthetic AP Bill Bridge",
+        "squireRole": "observe_and_propose",
+        "status": "active",
+        "toSystemId": "sys_b000000000000002"
+      }
+    ],
+    "v1": {
+      "adapterRequirements": [],
+      "backlog": [],
+      "blockers": [],
+      "exceptions": [],
+      "exclusions": [],
+      "goals": [],
+      "metadata": {},
+      "openQuestions": [],
+      "outcomes": [],
+      "testPlan": {
+        "acceptance": [],
+        "fixtureSets": [],
+        "goldenRecords": [],
+        "tolerances": {}
+      },
+      "transformations": []
+    }
+  }
+}

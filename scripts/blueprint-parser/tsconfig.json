@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../src",
+    "types": ["node"],
+    "newLine": "lf",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": [],
+  "files": [
+    "../../src/blueprint/discovery/extraction/packetBuilder.ts",
+    "../../src/blueprint/discovery/extraction/workerHost.ts",
+    "../../src/blueprint/discovery/extraction/workerJob.ts"
+  ]
+}

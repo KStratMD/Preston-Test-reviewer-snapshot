@@ -1,0 +1,26 @@
+# Bold terms allowed in the help pack that are not Blueprint RC9 on-screen labels.
+# Operating-system, browser and kit terms the user sees outside Blueprint itself.
+Finder
+System Settings
+System Settings > Privacy & Security
+Privacy & Security
+Open Anyway
+Open
+Done
+Move to Trash
+Terminal
+Extract All
+Start Blueprint.cmd
+Start Blueprint.command
+Chrome
+Edge
+Safari
+Control-click
+Downloads
+Learn with fictional data
+Work on an engagement
+Stop Blueprint
+FICTIONAL EXAMPLE
+Not available in RC9
+Windows
+Mac

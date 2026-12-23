@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256(path + NUL + fileSha256 + newline), paths sorted",
+  "parserWorker": {
+    "dependencies": ["papaparse", "pdfjs-dist", "pend", "sax", "xml2js", "xmlbuilder", "yauzl"],
+    "runtimeImport": "pdfjs-dist/legacy/build/pdf.mjs"
+  },
+  "dependencies": {
+    "zod": {
+      "version": "4.6.7",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+      "source": {
+        "count": 840,
+        "sha256": "2448693342bd42ca59a12b7589106bd432189efc92e6b7e8195be96b9c28a113"
+      },
+      "shipped": {
+        "count": 508,
+        "sha256": "ae59dc858017b1a250239076c5e479c7ea725d268d1acb273530d5d3a34a62a2"
+      }
+    },
+    "lodash": {
+      "version": "4.18.1",
+      "integrity": "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==",
+      "source": {
+        "count": 1051,
+        "sha256": "cc8b4989de46e7a020bc5eabf719357bbfd2edcf4089b70990cbb321b5e66b70"
+      },
+      "shipped": {
+        "count": 1051,
+        "sha256": "cc8b4989de46e7a020bc5eabf719357bbfd2edcf4089b70990cbb321b5e66b70"
+      }
+    },
+    "papaparse": {
+      "version": "5.7.2",
+      "integrity": "sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==",
+      "source": {
+        "count": 27,
+        "sha256": "370ae27ba0c848bd3793d6ad249b405d44d4f5d41471f40d5593cbfda3e6d234"
+      },
+      "shipped": {
+        "count": 3,
+        "sha256": "b2486f3b24c7e95c4df334c2abe25b2193851c8fd0fdd643b698ded8cc135ba7"
+      }
+    },
+    "pdfjs-dist": {
+      "version": "6.5.438",
+      "integrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
+      "source": {
+        "count": 570,
+        "sha256": "54d013eae801c7d807c28c446870bdc5af3122a486b6a59ad8e12efe905726c0"
+      },
+      "shipped": {
+        "count": 4,
+        "sha256": "f7c948c465661fc188053c2ab884bf066e92c5b643297bcbb8a46f47348039ba"
+      },
+      "loaders": {
+        "legacy/build/pdf.mjs": {
+          "dynamic": ["./pdf.worker.mjs"],
+          "builtins": ["url", "fs/promises", "fs", "stream", "fs/promises"]
+        },
+        "legacy/build/pdf.worker.mjs": {
+          "dynamic": [],
+          "builtins": []
+        }
+      }
+    },
+    "pend": {
+      "version": "1.2.0",
+      "integrity": "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==",
+      "source": {
+        "count": 5,
+        "sha256": "06478e2365e78ab65d3275b2f5d98d39c3a1b448564cc48fdc6458911a9dbd8f"
+      },
+      "shipped": {
+        "count": 3,
+        "sha256": "b887959d69c78ea00bbd41952b7e55c00485bdcef79bab2994d6f82884704fc1"
+      }
+    },
+    "sax": {
+      "version": "1.6.1",
+      "integrity": "sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==",
+      "source": {
+        "count": 4,
+        "sha256": "a5af14b4bc1fecc5bf3d759fd29ed9bd824434beaa55937ad82dfc45be93aa9d"
+      },
+      "shipped": {
+        "count": 3,
+        "sha256": "d362f24565e0f086b64c321843439b967acdafada2bee9944d429209cbeeb25f"
+      }
+    },
+    "xml2js": {
+      "version": "0.6.2",
+      "integrity": "sha512-T4rieHaC1EXcES0Kxxj4JWgaUQHDk+qwHcYOCFHfiwKz7tOVPLq7Hjq9dM1WCMhylqMEfP7hMcOIChvotiZegA==",
+      "source": {
+        "count": 10,
+        "sha256": "05a46fba2092e6334aa080141cbe69b52d57adfbbe099e1a8fe1221365a5ad0d"
+      },
+      "shipped": {
+        "count": 9,
+        "sha256": "7cae7744595f353ac810c896a0a5bf852269f755950ee660da557fc579221ff8"
+      }
+    },
+    "xmlbuilder": {
+      "version": "11.0.1",
+      "integrity": "sha512-fDlsI/kFEx7gLvbecc0/ohLG50fugQp8ryHzMTuW9vSa1GJ0XYWKnhsUx7oie3G98+r56aTQIUB4kht42R3JvA==",
+      "source": {
+        "count": 45,
+        "sha256": "9a71f6a33a61456d5dc070d7d2c60b6ad2d4468bc3068d8665b3fa3af3be38d5"
+      },
+      "shipped": {
+        "count": 41,
+        "sha256": "1f173bdbe7c816dd3e002cbaaf41b160a364d2dc99d5d2827449247bff148c9a"
+      }
+    },
+    "yauzl": {
+      "version": "3.4.0",
+      "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
+      "source": {
+        "count": 6,
+        "sha256": "4cacc9b037d6a78bef7a611a57c3b5cc6dadd326f74a59b01f61dd5d2bb1d0aa"
+      },
+      "shipped": {
+        "count": 5,
+        "sha256": "a6dc4f24c578ae05063364ec6e9ed8ccc2ef4574aad16c1ecaa0f6b24f61f984"
+      }
+    }
+  }
+}

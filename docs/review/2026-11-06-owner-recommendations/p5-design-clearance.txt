@@ -1,0 +1,121 @@
+**Verdict: CLEAR for owner design decisions. No blocker or should-fix finding remains.**
+
+This is not implementation approval. Nothing was executed and no tests ran. All D0–D11 rows remain open (Q:168–181).
+
+## 1. Scope and method
+
+This was a static, read-only review using only file-read, list and search tools.
+
+**Current drafts, read in full:**
+- **D** = `P5/docs/superpowers/specs/2026-11-01-blueprint-p5-connected-pilot-design.md` (192 lines)
+- **P** = `P5/docs/superpowers/plans/2026-11-01-blueprint-p5-connected-pilot.md` (188 lines)
+- **Q** = `P5/docs/superpowers/plans/2026-11-01-blueprint-p5-decisions.md` (181 lines)
+
+**`draft.patch`:** it adds exactly these three files. The hunk sizes (`+1,188`, `+1,181`, `+1,192`) and sampled lines (patch :178, :185, :445) match the current drafts.
+
+**Prior evidence read:**
+- `historical-sol-review.md`
+- the initial `/workspace/preston-continuation-review/P5-review.txt`
+- `P5-r2-review.txt`
+- `P5-r3-review.txt`, which contains only a usage-limit message and no review content
+
+**Base facts re-checked this round:**
+- **Engagement imports:**
+  - `authoring.ts:1–12` imports `node:util/types` and `zod`.
+  - `contract.ts:1–8` imports `blueprintSpec`, `v1ContentHash` and `MappingContract`.
+  - `readiness.ts:1–6,12,121–129` shows the two-argument `ReadinessInputs` with `baselineId`, `technicalChecks`, `contractValidation` and `audienceDigestFor`.
+  - `baselines.ts:80` has the `acceptanceState` callback signature.
+- **`packages/projection.ts:1–5,10,199,209`:** its imports, `ProjectionError`, `projectBaseline` and `audienceProjectionDigest`.
+- **`MappingContract.ts:25–36`:** imports `lodash`, `safeExprEval` and `src/types`, and holds both transformation constants.
+- **`fixtures.ts:3–19`:** exports `T0`, `hex`, `emptyEngagement` and `syntheticEngagement`, and no `AuthoringDeps`.
+- **`portability.test.ts:5–8`:** the `Module._load` trap exists.
+
+Every base fact the drafts cite in these areas matches the source.
+
+## 2. Revision-4 findings (`P5-r2-review.txt`)
+
+| Finding | Status | Evidence in current drafts |
+|---|---|---|
+| **SF1** Evidence unavailable while cleanup is unresolved | **Resolved** | The matrix now admits `observe` as evidence from `activation_pending`, `active`, `deactivation_pending`, `indeterminate` and `deactivated` (D:58). Evidence is exempt from drift and the kill switch, preserves state, and is never inferred as success (D:63, D:65). The `observed` status label is extended and an uncertainty gap is mandatory (D:111). The O3 test covers unknown predecessor → observe and both pending states (P:99). D6, D7 and D10 agree (Q:100, Q:108–110, Q:144). The trigger in the earlier review (L4 error → `unknown` → L5 import refused) no longer occurs. |
+| **SF2** Coordinator raw writes and forged authority | **Resolved** | There is now an explicit write trust boundary (D:84): closure-backed owner, command and read-only handles only, and no raw `registerPrepared`/`append`/`begin`/`finalize` or capability minting exported. Private writes require unforgeable capabilities bound to the instance, command and head. `registerPrepared` enforces prepare origin, readiness/acceptance, tenant and brand; `append` enforces transitions, references and self-review. Internal `begin` calls its own configured `AuthorityPort`, keeps the decision privately and rechecks it in a no-await section (D:86, D:92). Invariant 2 is strengthened (D:165), with matching tests (P:36, P:39, P:61, P:69, P:86) and Q:80 alignment. The bypass sequence from the earlier review (hand-sealed prepare → self-review append → forged decision → stage) is now ruled out by the spec and tested through production exports. A deliberately modified library is explicitly placed outside the trust boundary (D:84), which is an acceptable offline scope. |
+| **E-a** Matrix vs lookup-first replay | Resolved | D:50, P:76, P:102 |
+| **E-b** Adapter brand/identity envelope | Resolved | D:46, D:100, D:146, P:87 |
+| **E-c** Refused status implied a record | Resolved | D:46, D:100, D:148 |
+| **E-d** Two different "D10"s | Resolved | Q:4, Q:131 |
+| **E-e** Predecessor kinds | Resolved | Stage, activation and deactivation predecessors are each covered with effect, no-effect and unknown outcomes (D:78, P:102). |
+
+## 3. Earlier dispositions
+
+**Opus revision-3 findings (B1, S1–S8, E1–E6; P:152–168):**
+- I re-checked the corrected text. B1's effect-boundary revocation before inspection is still stated (D:74) and tested in both race orderings (P:84, P:104, D:171).
+- E1 (fixture exports) and E2 (import roots) match the source.
+- S7's offline trust boundary for the caller-supplied document is still stated (D:44, P:105), and the live requirement remains in L1 (D:184).
+- No regression found.
+
+**Sol round 2 (findings 1–16, NEW-1 to NEW-5):**
+- Closure baseline from P2 roots: D:21, D:174, P:44.
+- `{document, inputs}` fixture with a two-argument readiness call: P:42.
+- Deactivation pending state and reconciliation: D:58–60, P:100–101.
+- Grant-free operation keys with coordinator-allocated generations: D:94.
+- Lookup projection with config `type` and the original inline `lookupTable` string: D:136, P:37.
+- Rehashed semantic chain tests: D:172, P:50.
+- Document-aware projection: D:135.
+- Read phases and `adapter_result_invalid`: D:146, D:148.
+
+All remain resolved.
+
+## 4. Independent pass for introduced contradictions
+
+I found no contradiction between D, P and Q in the revision-5 changes. These were checked specifically:
+- Matrix `observe` cells against the `observed` status list (D:111).
+- Invariant 4 (D:167).
+- O3 test 3 (P:99) and Q D6/D7/D10.
+- Response-only codes, listed consistently at D:46, D:100 and D:148.
+- Status and review-record lines (D:4, P:3, P:6, P:174–188, Q:4).
+- The `fence predecessor first` cells against the D:76–78 sequences, including stage-to-`reviewed`, where deactivate correctly becomes invalid.
+
+## 5. Non-blocking editorial notes (optional; none blocks owner decisions)
+
+1. **Type-only imports vs the direct-import list.**
+   - **Where:** D:21.
+   - **Issue:** D:21 limits direct engagement imports to seven roots. But `EngagementDocument`, `MappingRecord`, `BaselineRecord` and `AcceptanceRecord` are exported only by `document.ts:103–109`, which is not on that list.
+   - **Impact:** the closure test (D:174) would still pass, because `document.ts` is already in the baseline closure. However, a literal executor would have to derive types through `Parameters<typeof …>` or stop and report.
+   - **Smallest fix:** add "type-only imports from engagement `document`/`records`, which are already in the baseline closure, are permitted".
+2. **Ambiguous "bounded decision".**
+   - **Where:** D:92 and P:71 call the authority decision "bounded", while D:174 forbids `setTimeout`.
+   - **Smallest fix:** if "bounded" means schema- or size-bounded, say so. If it means time-bounded, state that the timeout belongs to the injected port.
+3. **Run-identity sentence in the wrong bullet.**
+   - **Where:** P:38, the `prepare.ts` bullet.
+   - **Issue:** it carries a wrong-tenant/unknown-run `run_not_admitted` sentence, but no run exists at prepare. That rule belongs to later-command preflight (D:146, P:87).
+   - **Smallest fix:** move or delete the sentence.
+4. **Ports heading vs coordinator trust boundary.**
+   - **Where:** the D:150 heading "Ports (all injected; defaults refuse)" and the coordinator row (D:155) suggest a caller may substitute a coordinator implementation. D:84 says it is not caller-supplied.
+   - **Impact:** practical risk is limited, because the inert adapter rejects fabricated dispatch tokens (P:86).
+   - **Smallest fix:** "commands accept only shipped coordinator instances (identity-checked)".
+5. **Source of the trusted tenant context.**
+   - **Where:** D:86 and P:38 say `trustedTenantContext` is "injected synthetic trusted context", but not whether it is fixed in the coordinator configuration or passed per prepare call.
+   - **Impact:** this is acceptable offline under the stated synthetic trust boundary; live authentication is L1.
+   - **Smallest fix:** a sentence naming where it comes from.
+
+## 6. Owner choices and future proofs (not drafting defects)
+
+- **P5-D0:** approve the offline plan, including the provisional offline rule admitting both audiences (Q:33). D11 stays open for live use (Q:148–158).
+- **P5-D1 to P5-D11:** these govern only the live gates and may remain open. D3 option B is a recorded amendment to the GACP §9 gate.
+- **Business-readiness policy:** whether a future live preparation must require `business_review_ready` when an ownership contradiction is open (Q:160).
+- **Copilot request route:** the GraphQL-versus-REST conflict reported at P:24. `AGENTS.md` governs meanwhile.
+- **L1 policy:** whether a precautionary live deactivation may be dispatched when predecessor inspection stays `unknown` (D:78, Q:162).
+- **L1 engineering proofs:** durable cross-process coordinator, authenticated authoritative engagement revision source, and effect-boundary revocation or quiescence in a real adapter (D:184).
+
+## 7. Limits
+
+- Nothing was executed. Kernel error-text equivalence, the readiness fixture repairs, closure contents and mutant kills are reasoned from source, not tested.
+- **Not verified this round:**
+  - `BASE-MANIFEST.json`, so the base SHA is as stated in the request
+  - Astra's verdicts and fingerprints (P:146)
+  - GACP §§9–11
+  - credential-rotation status
+  - connector tier counts (accepted from the earlier verified review)
+  - `TransformationKernel.ts`
+  - the full `IntegrationConfig` type
+- `ZOD-EXPORTS-EVIDENCE.json` was not needed: P5 relies only on standard strict `zod` objects.
+- I did not read P6 or other lanes.

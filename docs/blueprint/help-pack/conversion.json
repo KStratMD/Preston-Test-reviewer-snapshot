@@ -1,0 +1,283 @@
+{
+ "about": "Learning Hub pages converted into the help pack by scripts/blueprint-help-pack/convert-hub.mjs. Paths are relative to the Hub site folder; outputs are relative to pack/.",
+ "rules": {
+  "dropLines": [
+   "^← Learning Hub",
+   "^This run AI off With optional AI$",
+   "^\\*\\*?\\d+ done\\*\\*?$",
+   "^Each visit starts empty\\.",
+   "^\\*On this page\\*$",
+   "^Desk Checklist · Blueprint Factory$",
+   "^\\| RC[5-8] \\|",
+   "^Print / Save PDF$"
+  ],
+  "subs": [
+   [
+    " Otherwise follow `?START-HERE\\.txt`? or use `?npm run blueprint:workbench`? from a checkout\\.",
+    ""
+   ],
+   [
+    " This guide covers the pilot kit and it describes RC7, the Dec 13, 2026 pilot build\\. See Which build do I need\\?",
+    " This guide was written for the RC7 pilot build and is kept here for its explanations. Where it differs from RC9, the operational files 02-11 are correct."
+   ],
+   [
+    "First client run · RC7",
+    "First client run (written for RC7)"
+   ],
+   [
+    " In RC7 the message doesn’t say so\\. It reads “Storage was not confirmed\\. Apply pending edits and retry\\.”",
+    " In RC9 the message reads “Storage was not confirmed.” and, when fields are still waiting, names them."
+   ],
+   [
+    "^\\| Intake file \\| A short JSON form about an order-to-cash project,",
+    "| Intake file | A short form (JSON or two-column CSV) for an order-to-cash or purchase-to-pay project,"
+   ],
+   [
+    "\\*Prepare a meeting from an intake file\\* turns it",
+    "**Prepare a meeting from an intake file or form** turns it"
+   ],
+   [
+    "^\\| Draft preservable \\| Readiness check 1:",
+    "| Draft can be saved | Readiness check 1 (called *Draft preservable* in older guides):"
+   ],
+   [
+    "Under \\*Readiness and traceability\\* open",
+    "In the **Readiness** section (*What is blocking the next milestone?*) open"
+   ],
+   [
+    "Keep patient information out",
+    "Keep regulated personal information (such as health records) out"
+   ],
+   [
+    "Can I use it with patient data\\?",
+    "Can I use it with regulated personal data, such as health records?"
+   ],
+   [
+    "Ask your compliance team about any healthcare use\\.",
+    "Ask your compliance team before any use with regulated personal data."
+   ],
+   [
+    "\\[([^\\]]+)\\]\\((?!https?:)[^)]+\\)",
+    "$1"
+   ],
+   [
+    " Archive alone\\? See \\W?package/README\\.md\\W?\\.",
+    " Archive alone? Ask Kerry or IT."
+   ],
+   [
+    "See \\W?package/README\\.md\\W?\\. If IT has already done a global install, the commands are \\W?squire-blueprint-workbench\\W? and \\W?squire-blueprint-practice\\W?\\. ",
+    "If IT installed Blueprint for you, ask IT how to start it. "
+   ],
+   [
+    "Workbench is where you write a real or practice engagement\\.",
+    "Workbench is where you work on an engagement (in the RC9 pilot kit, with made-up data only)."
+   ],
+   [
+    "Use made-up data unless authorized\\.",
+    "Use made-up data only; ask Kerry before any real use."
+   ],
+   [
+    "then send the customer ZIP yourself\\.",
+    "then, only after approval from Preston or his delegate, send the customer ZIP yourself."
+   ],
+   [
+    "Send only the reviewed ZIP through your approved channel\\.",
+    "Send only the reviewed ZIP through your approved channel, only after approval from Preston or his delegate."
+   ],
+   [
+    "^No\\. Send only the checked External review ZIP\\.",
+    "No. Send only the checked External review ZIP, only after approval from Preston or his delegate."
+   ],
+   [
+    "Send a package generated for the External review audience instead\\.",
+    "Send a package generated for the External review audience instead, only after approval from Preston or his delegate."
+   ],
+   [
+    "^2\\. Before sending, open ",
+    "2. Before sending (only after approval from Preston or his delegate), open "
+   ],
+   [
+    "You send the reviewed ZIP\\.",
+    "You send the reviewed ZIP, only after approval from Preston or his delegate."
+   ],
+   [
+    "Check the shared wording before sending\\.",
+    "Check the shared wording before sending, only after approval from Preston or his delegate."
+   ],
+   [
+    "Review the wording before sending it yourself\\.",
+    "Review the wording before sending it yourself, only after approval from Preston or his delegate."
+   ],
+   [
+    "You check them, send them yourself and record the reply\\.",
+    "You check them, send them yourself (only after approval from Preston or his delegate) and record the reply."
+   ],
+   [
+    "Generate and inspect the External review package",
+    "Generate and inspect the External review package, and get approval from Preston or his delegate before sending"
+   ],
+   [
+    "^(Ava: I check the customer version and send it myself\\.)$",
+    "$1 [Only after approval from Preston or his delegate.]"
+   ],
+   [
+    "^(Ava: Then I send the External review package myself\\.)$",
+    "$1 [Only after approval from Preston or his delegate.]"
+   ],
+   [
+    "^(Ava: I’ll send the ZIP through our ticket\\. Blueprint sends nothing\\.)$",
+    "$1 [Only after approval from Preston or his delegate.]"
+   ],
+   [
+    "so check with the release lead before you send one\\. If you don’t know who the release lead is, ask your manager\\.",
+    "so get approval from Preston or his delegate before you send one."
+   ],
+   [
+    "report it to the release lead\\. Ask your manager who that is if unsure\\.",
+    "report it to Kerry (who supports the RC9 pilot)."
+   ],
+   [
+    "\\*Prepare a meeting from an intake file\\*",
+    "**Prepare a meeting from an intake file or form**"
+   ],
+   [
+    "Under \\*\\*Tie the response to a formal issue\\*\\*,",
+    "Under **Tie the response to a formal issue (optional, private)**,"
+   ]
+  ]
+ },
+ "outputs": [
+  {
+   "out": "knowledge/12-ten-stages-and-concepts.md",
+   "inputs": [
+    "tutorial/blueprint-factory-whiteboard.html"
+   ],
+   "includeHidden": true,
+   "title": "The ten stages of a Blueprint engagement, and the main ideas",
+   "app": "Both",
+   "authority": "concepts and training (from the Learning Hub's ten-stage whiteboard). For exact steps and button names, files 02-11 win; for AI, consent and privacy, file 10 wins. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "How an engagement moves from client files to a customer reply in ten stages: what you do, what AI can do, and what Blueprint does at each stage, with and without AI. The worked examples follow Acme, a fictional company. This page was written for the RC7 pilot build; where it mentions RC7 limits or differs from RC9, the operational files 02-11 are correct.",
+   "shift": 1
+  },
+  {
+   "out": "knowledge/13-faq-and-glossary.md",
+   "inputs": [
+    "tutorial/faq-glossary.html"
+   ],
+   "title": "Frequently asked questions and glossary",
+   "app": "Both",
+   "authority": "concepts and training (from the Learning Hub FAQ and glossary). For exact steps and button names, files 02-11 win; for installing and starting, file 02 wins; for AI, consent and privacy, file 10 wins. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "Short answers to common questions about Blueprint, and definitions of the terms the apps use.",
+   "dropHeadings": [
+    "^How do I start each app\\?",
+    "^Which build do I need\\?"
+   ],
+   "shift": 1
+  },
+  {
+   "out": "knowledge/14-checklists.md",
+   "inputs": [
+    "tutorial/first-30-minutes-card.html",
+    "tutorial/checklist-first-client-run.html",
+    "tutorial/reviewer-guide.html"
+   ],
+   "title": "Checklists: first 30 minutes, first client run, and the customer's reviewer guide",
+   "app": "Both",
+   "authority": "checklists and training (from the Learning Hub). For exact steps and button names, files 02-11 win; for AI, consent and privacy, file 10 wins. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "Three checklists from the Learning Hub: the Steps 1-5 card for your first half hour, the desk checklist for your first client run (first written for RC7; where a step differs in RC9, files 02-11 are correct), and the one-page guide a customer reviewer receives with a package.",
+   "shift": 1
+  },
+  {
+   "out": "knowledge/15-acme-worked-example.md",
+   "inputs": [
+    "starter-sandbox/acme-worked-answer-key.md"
+   ],
+   "title": "FICTIONAL EXAMPLE: the Acme worked example and answer key",
+   "app": "Both",
+   "authority": "fictional example only. Acme is made up for practice. Nothing here is a rule for real engagements.",
+   "intro": "Acme is a fictional company used in the Learning Hub's practice case. This file is the worked answer key for that case. Everything about Acme is invented.",
+   "shift": 1
+  },
+  {
+   "out": "supplemental/video-transcripts-getting-started.md",
+   "inputs": [
+    "tutorial/videos/overview.html",
+    "tutorial/videos/start.html",
+    "tutorial/videos/ways.html",
+    "tutorial/videos/kinds.html",
+    "tutorial/videos/fits.html",
+    "tutorial/videos/core.html",
+    "tutorial/videos/records.html",
+    "tutorial/videos/optional.html"
+   ],
+   "title": "Video transcripts: getting started and core ideas",
+   "app": "Both",
+   "authority": "supplemental (spoken narration; lowest authority). Narration may skip steps the viewer can see on screen. For exact steps and button names, files 02-11 win. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "Transcripts of the Learning Hub's short introductory videos.",
+   "shift": 1
+  },
+  {
+   "out": "supplemental/video-transcripts-ten-stages.md",
+   "inputs": [
+    "tutorial/videos/stage1.html",
+    "tutorial/videos/stage2.html",
+    "tutorial/videos/stage3.html",
+    "tutorial/videos/stage4.html",
+    "tutorial/videos/stage5.html",
+    "tutorial/videos/stage6.html",
+    "tutorial/videos/stage7.html",
+    "tutorial/videos/stage8.html",
+    "tutorial/videos/stage9.html",
+    "tutorial/videos/stage10.html",
+    "tutorial/videos/package.html",
+    "tutorial/videos/reply.html"
+   ],
+   "title": "Video transcripts: the ten stages, packages and replies",
+   "app": "Both",
+   "authority": "supplemental (spoken narration; lowest authority). For exact steps and button names, files 02-11 win. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "Transcripts of the ten stage videos (the fictional Acme case) and the package and reply videos.",
+   "shift": 1
+  },
+  {
+   "out": "supplemental/video-transcripts-long-walkthroughs.md",
+   "inputs": [
+    "tutorial/videos/part1.html",
+    "tutorial/videos/part2.html"
+   ],
+   "title": "Video transcripts: the two long walkthroughs (Part 1 and Part 2)",
+   "app": "Both",
+   "authority": "supplemental (spoken narration; lowest authority). For exact steps and button names, files 02-11 win. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "Transcripts of the two longer recordings that follow the fictional Acme case end to end.",
+   "shift": 1
+  },
+  {
+   "out": "supplemental/learning-path.md",
+   "inputs": [
+    "start-here.html",
+    "tutorial/tutorial-plan.html"
+   ],
+   "dropHeadings": [
+    "^Download for offline use",
+    "^Open the two apps"
+   ],
+   "title": "Learning path: the Learning Hub start page and tutorial plan",
+   "app": "Both",
+   "authority": "supplemental (training plan; lowest authority). For exact steps and button names, files 02-11 win. RC9 pilot kit: made-up data only, and nothing goes to a client without approval from Preston or his delegate.",
+   "intro": "The Learning Hub's start page and the full tutorial plan, for people who want the guided course.",
+   "shift": 1
+  },
+  {
+   "out": "supplemental/acme-practice-materials.md",
+   "inputs": [
+    "starter-sandbox/acme-kickoff-transcript.md",
+    "starter-sandbox/acme-kickoff-transcript-natural.md",
+    "starter-sandbox/acme-sow-excerpt.md"
+   ],
+   "title": "FICTIONAL EXAMPLE: Acme practice materials (kickoff transcripts and SOW excerpt)",
+   "app": "Both",
+   "authority": "fictional practice input only.",
+   "intro": "Made-up meeting transcripts and a statement-of-work excerpt to practice with. Everything about Acme is invented.",
+   "shift": 1
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+{
+  "attachments": [],
+  "capabilities": [],
+  "context": {
+    "currentProcess": "Storefront exports CSV batches nightly; finance reconciles orders manually in the ERP.",
+    "customerRef": "northwind-synthetic-001",
+    "deliveryProcess": "Discovery -> Scope review -> Technical design -> Golden case proof -> Baseline & packages",
+    "profile": "integration_design",
+    "purpose": "",
+    "responsibleStaffRole": "engagement_lead",
+    "title": "Northwind Storefront to ERP (Synthetic Onboarding)"
+  },
+  "decisions": [
+    {
+      "decidedAt": "2026-12-06T12:00:00.000Z",
+      "externalAlias": "x-00000000d001",
+      "id": "dec_a000000000000001",
+      "rationale": "Reconciled with finance and ecommerce leads during synthetic discovery workshop.",
+      "responsibleRole": "engagement_lead",
+      "selectedValue": "ERP owns settled sales orders",
+      "shareable": true,
+      "statement": "ERP owns settled sales orders and customer billing records; storefront retains pre-settlement cart capture.",
+      "status": "active"
+    }
+  ],
+  "delivery": {
+    "acceptanceCriteria": [
+      {
+        "deliverableId": "del_a000000000000001",
+        "externalAlias": "x-00000000c101",
+        "id": "ac_a000000000000001",
+        "shareable": true,
+        "statement": "All synthetic test examples must match the expected external order ID and order total exactly.",
+        "status": "active",
+        "tolerance": {
+          "required": true,
+          "value": "0 minor units"
+        }
+      }
+    ],
+    "changeRequests": [],
+    "commercialInputs": {
+      "disposition": "deferred",
+      "internalNotes": "SYNTHETIC-INTERNAL-NOTE: Commercial estimate deferred until discovery sign-off."
+    },
+    "deliverables": [
+      {
+        "description": "Verified field mappings, golden cases, and handoff controls for paid order sync.",
+        "externalAlias": "x-00000000d101",
+        "id": "del_a000000000000001",
+        "responsibleRole": "integration_architect",
+        "shareable": true,
+        "status": "active",
+        "title": "Storefront-to-ERP Sales Order Integration Blueprint"
+      }
+    ],
+    "milestones": []
+  },
+  "discovery": {
+    "contradictions": [
+      {
+        "decisionId": "dec_a000000000000001",
+        "id": "contra_a000000000000001",
+        "questionId": "q_a000000000000001",
+        "responseIds": [
+          "resp_a000000000000001",
+          "resp_a000000000000002"
+        ],
+        "state": "resolved",
+        "status": "active"
+      }
+    ],
+    "followUps": [
+      {
+        "condition": "Before technical handoff baseline freeze",
+        "id": "fu_a000000000000001",
+        "ownerRole": "integration_architect",
+        "state": "open",
+        "status": "active",
+        "text": "Confirm synthetic tax-code and shipping-item mapping before technical handoff review."
+      }
+    ],
+    "interviewNotes": "",
+    "questions": [
+      {
+        "applicability": "applicable",
+        "id": "q_a000000000000001",
+        "questionId": "ownership",
+        "status": "active",
+        "text": "Which system owns each order and customer record?"
+      },
+      {
+        "applicability": "applicable",
+        "id": "q_a000000000000002",
+        "questionId": "cutover_timing",
+        "status": "active",
+        "text": "When must paid storefront orders appear as ERP sales orders?"
+      }
+    ],
+    "responses": [
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_a000000000000001",
+        "questionId": "q_a000000000000001",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic Finance Lead",
+        "respondentRole": "finance_lead",
+        "status": "active",
+        "text": "The ERP owns the authoritative customer billing and sales order record."
+      },
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_a000000000000002",
+        "questionId": "q_a000000000000001",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic Ecommerce Lead",
+        "respondentRole": "ecommerce_manager",
+        "status": "active",
+        "text": "The storefront owns initial order capture before payment settlement."
+      },
+      {
+        "evidenceLabel": "reported",
+        "id": "resp_a000000000000003",
+        "questionId": "q_a000000000000002",
+        "recordedAt": "2026-12-06T12:00:00.000Z",
+        "recordedByRole": "consultant",
+        "respondentRef": "Synthetic Operations Lead",
+        "respondentRole": "operations_lead",
+        "status": "active",
+        "text": "Paid storefront orders must create ERP sales orders within 15 minutes of settlement."
+      }
+    ]
+  },
+  "engagementId": "eng_0000000000000001",
+  "engagementSchemaVersion": 1,
+  "evidence": [
+    {
+      "id": "ev_a000000000000001",
+      "label": "reported",
+      "sourceRef": "interview-1",
+      "statement": "Synthetic order bridge currently moves orders nightly.",
+      "status": "active"
+    },
+    {
+      "id": "ev_a000000000000002",
+      "label": "reported",
+      "sourceRef": "blueprint-ai-consent:v1:consent_a000000000000001:eng_0000000000000001:generator:openai_compatible:http%3A%2F%2F127.0.0.1%3A9%2Fv1:synthetic-onboarding-model:988eaba704f1ea0a8228d49fb242feee7f2706f93d173d0f6ac9a3e849d236fb:1:0:2026-12-06T12%3A00%3A00.000Z",
+      "statement": "Blueprint AI consent v1\nAuthorizer \"Synthetic Engagement Reviewer\"\nBasis \"Synthetic onboarding fixture consent\"\nFeature {\"feature\":\"verification\",\"roles\":[\"generator\"],\"dataClasses\":[\"D1\",\"D2\"],\"optIns\":[]}\nGenerator {\"generation\":1,\"model\":\"synthetic-onboarding-model\",\"versionLabel\":null,\"operator\":\"local endpoint\",\"restrictions\":{\"processing\":\"no restriction\",\"provider\":\"no restriction\",\"onwardTransfer\":\"no restriction\"},\"nonForwardingConfirmed\":true}",
+      "status": "active"
+    }
+  ],
+  "format": "squire-engagement",
+  "history": {
+    "acceptances": [],
+    "baselines": []
+  },
+  "links": [
+    {
+      "from": {
+        "id": "inc_a000000000000001",
+        "type": "inclusion"
+      },
+      "id": "link_a000000000000001",
+      "kind": "delivers",
+      "to": {
+        "id": "del_a000000000000001",
+        "type": "deliverable"
+      }
+    },
+    {
+      "from": {
+        "id": "req_a000000000000001",
+        "type": "requirement"
+      },
+      "id": "link_a000000000000002",
+      "kind": "satisfied_by",
+      "to": {
+        "id": "del_a000000000000001",
+        "type": "deliverable"
+      }
+    },
+    {
+      "from": {
+        "id": "req_a000000000000001",
+        "type": "requirement"
+      },
+      "id": "link_a000000000000003",
+      "kind": "tested_by",
+      "to": {
+        "id": "map_a000000000000001",
+        "type": "mapping"
+      }
+    }
+  ],
+  "revision": {
+    "number": 1,
+    "parentDigest": null,
+    "savedAt": "2026-12-06T12:00:00.000Z",
+    "updatedAt": "2026-12-06T12:00:00.000Z"
+  },
+  "scope": {
+    "assumptions": [],
+    "constraints": [],
+    "dependencies": [],
+    "exclusions": [
+      {
+        "externalAlias": "x-00000000f003",
+        "id": "exc_a000000000000001",
+        "shareable": true,
+        "statement": "Refunds, chargebacks, and warehouse inventory adjustments remain out of scope.",
+        "status": "active"
+      }
+    ],
+    "inclusions": [
+      {
+        "disposition": {
+          "kind": "linked"
+        },
+        "externalAlias": "x-00000000f002",
+        "id": "inc_a000000000000001",
+        "shareable": true,
+        "statement": "Paid storefront order to ERP sales order synchronization",
+        "status": "active"
+      }
+    ],
+    "options": [],
+    "outcomes": [
+      {
+        "externalAlias": "x-00000000f001",
+        "id": "out_a000000000000001",
+        "shareable": true,
+        "statement": "Zero settled storefront orders missing from ERP close reconciliation.",
+        "status": "active"
+      }
+    ],
+    "requirements": [
+      {
+        "externalAlias": "x-00000000a001",
+        "id": "req_a000000000000001",
+        "kind": "integration",
+        "shareable": true,
+        "sourceResponseIds": [
+          "resp_a000000000000003"
+        ],
+        "statement": "Paid storefront orders create ERP sales orders using the external order ID and verified shipping total.",
+        "status": "active"
+      }
+    ],
+    "risks": [
+      {
+        "id": "risk_a000000000000001",
+        "severity": "medium",
+        "statement": "Protected customer contact fields require external authorization before any live run.",
+        "status": "active"
+      }
+    ],
+    "unknowns": []
+  },
+  "technical": {
+    "architecture": {
+      "diagramText": "",
+      "summary": ""
+    },
+    "implementationNotes": "",
+    "importDispositions": [],
+    "mappings": [
+      {
+        "fieldMappings": [
+          {
+            "isRequired": true,
+            "sourceField": "orderNumber",
+            "targetField": "externalId",
+            "transformationType": "direct"
+          },
+          {
+            "isRequired": true,
+            "sourceField": "financialStatus",
+            "targetField": "orderStatus",
+            "transformationConfig": {
+              "lookupTable": "{\"paid\":\"Billed\",\"pending\":\"Pending Billing\"}",
+              "type": "lookup"
+            },
+            "transformationType": "lookup"
+          },
+          {
+            "isRequired": true,
+            "sourceField": "subtotalAmount",
+            "targetField": "orderTotal",
+            "transformationConfig": {
+              "expression": "subtotalAmount + shippingAmount",
+              "type": "calculation"
+            },
+            "transformationType": "calculation"
+          }
+        ],
+        "goldenCases": [
+          {
+            "expected": {
+              "fields": {
+                "externalId": "#6001",
+                "orderStatus": "Billed",
+                "orderTotal": 105
+              }
+            },
+            "input": {
+              "fields": {
+                "financialStatus": "paid",
+                "orderNumber": "#6001",
+                "shippingAmount": 5,
+                "subtotalAmount": 100
+              },
+              "metadata": {}
+            },
+            "name": "paid order maps externalId, status, and total"
+          }
+        ],
+        "id": "map_a000000000000001",
+        "selectedForDelivery": true,
+        "sourceObjectId": "obj_a000000000000001",
+        "status": "active",
+        "targetObjectId": "obj_a000000000000002",
+        "testsApplicability": "applicable"
+      }
+    ],
+    "notApplicable": [],
+    "objects": [
+      {
+        "apiObject": "Order",
+        "id": "obj_a000000000000001",
+        "keyFields": [
+          "id",
+          "orderNumber"
+        ],
+        "status": "active",
+        "systemId": "sys_a000000000000001"
+      },
+      {
+        "apiObject": "salesorder",
+        "id": "obj_a000000000000002",
+        "keyFields": [
+          "externalId"
+        ],
+        "status": "active",
+        "systemId": "sys_a000000000000002"
+      }
+    ],
+    "operatingNotes": "",
+    "ownership": [
+      {
+        "conflictPolicy": "source_wins",
+        "consumerSystemIds": [
+          "sys_a000000000000001"
+        ],
+        "fieldOverrides": [],
+        "id": "own_a000000000000001",
+        "objectId": "obj_a000000000000002",
+        "ownerSystemId": "sys_a000000000000002",
+        "status": "active"
+      }
+    ],
+    "rules": [],
+    "securityRequirements": [],
+    "systems": [
+      {
+        "authModel": "oauth",
+        "id": "sys_a000000000000001",
+        "role": "commerce",
+        "status": "active",
+        "vendor": "Northwind Storefront (synthetic)"
+      },
+      {
+        "authModel": "oauth2_m2m",
+        "id": "sys_a000000000000002",
+        "role": "erp",
+        "status": "active",
+        "vendor": "Northwind ERP (synthetic)"
+      }
+    ],
+    "transports": [
+      {
+        "fromSystemId": "sys_a000000000000001",
+        "id": "tr_a000000000000001",
+        "owner": "existing_vendor_connector",
+        "product": "Synthetic Order Bridge",
+        "squireRole": "observe_and_propose",
+        "status": "active",
+        "toSystemId": "sys_a000000000000002"
+      }
+    ],
+    "v1": {
+      "adapterRequirements": [],
+      "backlog": [],
+      "blockers": [],
+      "exceptions": [],
+      "exclusions": [],
+      "goals": [],
+      "metadata": {},
+      "openQuestions": [],
+      "outcomes": [],
+      "testPlan": {
+        "acceptance": [],
+        "fixtureSets": [],
+        "goldenRecords": [],
+        "tolerances": {}
+      },
+      "transformations": []
+    }
+  }
+}
